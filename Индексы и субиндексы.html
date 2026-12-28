@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Личная энциклопедическая справка по индексам и субиндексам: BDI, BCI, BPI, BSI, BHSI, WCI, SCFI, FBX, FAX, ERAI.">
+<title>Индексы и субиндексы: сводная справка — RightNow</title>
+<style>
+:root{
+  --bg:#0a0b0e;
+  --panel:#111318;
+  --line:#232733;
+  --text:#e8eaf0;
+  --muted:#98a1b3;
+  --accent:#9945FF;
+  --accent-2:#2DE1C2;
+  --warn:#f0b24a;
+  --radius:16px;
+  --topbar-h:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(153,69,255,.16), transparent 60%),
+    radial-gradient(700px 460px at 100% 0, rgba(45,225,194,.09), transparent 55%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+
+/* Шапка */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1140px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.logo{display:block;width:80px;height:80px;object-fit:contain;border-radius:14px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em;color:var(--text)}
+.brand-meta{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:10px}
+.progress{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.print-btn{font:inherit;font-size:12px;color:var(--text);background:#151821;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+/* Контент */
+.wrap{max-width:1120px;margin:0 auto;padding:30px 22px 70px}
+.kicker{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-2)}
+.page-title{margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.lead{margin:0;max-width:860px;font-size:18px;color:#cfd5e1}
+.note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);font-size:14px;color:#d7dbe6}
+.search-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.search-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.search-panel input{flex:1 1 260px;min-width:0;font:inherit;font-size:14px;color:var(--text);background:#0f1218;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.search-panel input::placeholder{color:#6f7787}
+.search-panel input:focus{border-color:var(--accent)}
+#found{font-size:12px;color:var(--muted);white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;text-decoration:none}
+.toc a:hover{color:var(--text);border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.1)}
+.toc a b{color:var(--accent-2);font-weight:600;font-variant-numeric:tabular-nums}
+
+section{scroll-margin-top:calc(var(--topbar-h) + 18px)}
+article[id],.glossary-item[id]{scroll-margin-top:calc(var(--topbar-h) + 20px)}
+.section-title{margin:44px 0 6px;font-size:clamp(22px,2.5vw,29px);letter-spacing:-.01em;line-height:1.2}
+.section-sub{margin:0 0 12px;max-width:860px;color:var(--muted);font-size:14px}
+.subhead{margin:28px 0 8px;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.hint{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.small-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+
+/* Алфавитный указатель */
+.alpha-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:10px}
+.alpha-index a{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);color:var(--text);font-size:13px;text-decoration:none}
+.alpha-index a:hover{border-color:var(--accent);background:rgba(153,69,255,.08)}
+.alpha-index b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;color:var(--accent-2);flex:0 0 auto}
+.alpha-index span{color:var(--muted);font-size:12px;line-height:1.35}
+
+/* Таблица */
+.table-wrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1120px;font-size:13px}
+caption{text-align:left}
+thead th{background:#161a23;color:var(--text);text-align:left;font-weight:600;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody th,tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+tbody th{font-weight:600;color:var(--text)}
+tbody td{color:#cfd5e1}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+tbody tr:hover{background:rgba(153,69,255,.08)}
+tbody th a{color:var(--text);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.3)}
+tbody th a:hover{color:var(--accent-2);border-color:var(--accent-2)}
+.table-compact table{min-width:760px}
+.table-compact th,.table-compact td{padding:8px 10px}
+@media (min-width:900px){
+  .table-wrap thead th:first-child{position:sticky;left:0;z-index:3;background:#161a23}
+  .table-wrap tbody th:first-child{position:sticky;left:0;z-index:2;background:#11141b}
+  .table-wrap tbody tr:nth-child(even) th:first-child{background:#12151c}
+  .table-wrap tbody tr:hover th:first-child{background:#1a1730}
+}
+
+/* Семейства и карточки */
+.family{margin-top:46px}
+.family > .section-title{margin-top:0}
+.card{margin-top:20px;padding:24px 24px 22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sec-idx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.12em;color:var(--accent-2);text-transform:uppercase}
+.entry-title{margin:2px 0 3px;font-size:clamp(21px,2.4vw,28px);line-height:1.2;letter-spacing:-.01em}
+.source{margin:0;font-size:12px;color:var(--muted);word-break:break-word;overflow-wrap:anywhere}
+.source a{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.28)}
+.source a:hover{color:var(--accent-2);border-color:var(--accent-2)}
+.done{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent-2)}
+.done input:checked + span{color:var(--accent-2)}
+.what{margin:14px 0 0;font-size:15.5px}
+.what strong{color:var(--text)}
+
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:16px 0 0}
+.meta-item{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.meta-item dt{margin:0 0 2px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.meta-item dd{margin:0;font-size:13px;line-height:1.4;color:var(--text)}
+
+.block{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.block-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:11.5px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.block-title::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.block.key .block-title{color:var(--accent-2)}
+.block.key .block-title::before{background:var(--accent-2)}
+.block.use .block-title{color:#c4a2ff}
+.block.use .block-title::before{background:var(--accent)}
+.block.warn{padding:12px 14px;border:1px solid rgba(240,178,74,.28);border-radius:12px;background:rgba(240,178,74,.06)}
+.block.warn .block-title{color:#f5c56d}
+.block.warn .block-title::before{background:var(--warn)}
+.block.access .block-title{color:var(--muted)}
+.block.access .block-title::before{background:#6b7280}
+.block p{margin:0}
+.block ul{margin:0;padding-left:20px}
+.block li{margin:3px 0}
+.block li::marker{color:#7c869a}
+code{padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.05);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em;white-space:normal}
+.see-also{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.see-also a{text-decoration:none;border-bottom:1px dotted rgba(45,225,194,.45)}
+.see-also a:hover{border-color:var(--accent-2)}
+
+/* Глоссарий */
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;margin:12px 0 0;padding:0}
+.glossary-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.glossary-item dt{font-weight:700;font-size:14px;line-height:1.3;color:var(--text)}
+.glossary-item dd{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* Источники и подвал */
+.source-list{margin:10px 0 0;padding-left:22px}
+.source-list li{margin:6px 0;font-size:14px}
+.source-list a{word-break:break-word}
+.footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.footer p{margin:0 0 8px}
+.is-hidden{display:none !important}
+
+@media (max-width:640px){
+  :root{--topbar-h:72px}
+  .topbar-inner{padding:8px 14px}
+  .logo{width:56px;height:56px}
+  .brand-name{font-size:18px}
+  .brand-meta{font-size:9.5px}
+  .wrap{padding:22px 14px 48px}
+  .card{padding:18px 16px;border-radius:14px}
+  .lead{font-size:16px}
+  .block.warn{padding:10px 12px}
+  #found{white-space:normal}
+  .glossary-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .progress{display:none}
+}
+@media print{
+  :root{--bg:#ffffff;--panel:#ffffff;--line:#b9b9b9;--text:#111111;--muted:#555555;--accent:#5b2ea6;--accent-2:#0e6e63}
+  html{scroll-behavior:auto}
+  body{background:#fff !important;color:#111}
+  .topbar,.no-print,.toc,.done,.progress,.search-panel,.skip{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card{border:1px solid #999;background:#fff;box-shadow:none;padding:14px 16px;break-inside:auto}
+  .meta-item,.note,.glossary-item{background:#fff;border-color:#bbb}
+  .block.warn{background:#fff;border-color:#999}
+  .table-wrap{overflow:visible;border-color:#999}
+  table{min-width:0;font-size:8.5pt}
+  thead th{background:#eee !important;color:#111}
+  tbody th,tbody td{color:#111}
+  a{color:#111;text-decoration:none}
+  .block-title{color:#111 !important}
+  .block-title::before{background:#111 !important}
+  .page-title{font-size:26pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div class="brand-text">
+        <h1 class="brand-name">RightNow</h1>
+        <span class="brand-meta">личная энциклопедия · индексы</span>
+      </div>
+    </div>
+    <div class="tools no-print">
+      <span class="progress" id="progress" aria-live="polite">изучено 0 из 15</span>
+      <button class="print-btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="kicker">Личное пользование · справочное издание</p>
+  <h2 class="page-title">Индексы и субиндексы: сводная справка</h2>
+  <p class="lead">Энциклопедический разбор кодов, которыми измеряют морской, железнодорожный и авиационный фрахт: что означает каждая аббревиатура, из чего состоит индекс, как его читать и с чем не путать.</p>
+
+  <div class="note">
+    <strong>Как устроена справка.</strong> Сначала — алфавитный указатель и сводная таблица. Дальше — статьи по семействам: «Определение» отвечает, что это; «Ключевое» — состав и отличия; «Как использовать» — практический смысл; «Осторожно» — типичные ошибки сравнения. В конце — глоссарий и первоисточники. Поиск ниже фильтрует статьи и термины.
+  </div>
+
+  <div class="search-panel no-print">
+    <label class="search-label" for="q">Поиск</label>
+    <input id="q" type="search" placeholder="Например: BCI, TCE, backhaul, Panamax…" autocomplete="off">
+    <span id="found" aria-live="polite">Статей и терминов: —</span>
+  </div>
+
+  <nav class="toc" aria-label="Разделы справки">
+    <a href="#index">Указатель и таблица</a>
+    <a href="#family-bdi">BDI</a>
+    <a href="#family-wci">WCI</a>
+    <a href="#family-scfi">SCFI</a>
+    <a href="#family-fbx">FBX</a>
+    <a href="#family-erai">ERAI</a>
+    <a href="#family-services">Сопутствующие сервисы</a>
+    <a href="#glossary">Глоссарий</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="index" aria-labelledby="index-title">
+    <h2 class="section-title" id="index-title">Указатель и сводная таблица</h2>
+    <p class="section-sub">Все коды в одном месте. Сравнивать можно только сопоставимое: балкерные индексы — с балкерными, контейнерные — с контейнерными, железнодорожные — с железнодорожными.</p>
+
+    <h3 class="subhead">Алфавитный указатель</h3>
+    <div class="alpha-index" aria-label="Алфавитный указатель терминов">
+      <a href="#bci"><b>BCI</b><span>Baltic Capesize Index</span></a>
+      <a href="#bdi"><b>BDI</b><span>Baltic Dry Index</span></a>
+      <a href="#bhsi"><b>BHSI</b><span>Baltic Handysize Index</span></a>
+      <a href="#bpi"><b>BPI</b><span>Baltic Panamax Index</span></a>
+      <a href="#bsi"><b>BSI</b><span>Baltic Supramax Index</span></a>
+      <a href="#erai"><b>ERAI</b><span>Eurasian Rail Alliance Index</span></a>
+      <a href="#erai-east"><b>ERAI East</b><span>Восточное направление</span></a>
+      <a href="#erai-composite"><b>ERAI Composite</b><span>Сводный по направлениям</span></a>
+      <a href="#erai-west"><b>ERAI West</b><span>Западное направление</span></a>
+      <a href="#fax"><b>FAX</b><span>Freightos Air Index</span></a>
+      <a href="#fbx"><b>FBX</b><span>Freightos Baltic Index</span></a>
+      <a href="#investing"><b>Investing.com</b><span>Личный портфель</span></a>
+      <a href="#oilpriceapi"><b>OilPriceAPI</b><span>Котировки сырья</span></a>
+      <a href="#scfi"><b>SCFI</b><span>Shanghai Containerized Freight Index</span></a>
+      <a href="#wci"><b>WCI</b><span>World Container Index</span></a>
+    </div>
+
+    <h3 class="subhead">Индексы и субиндексы</h3>
+    <div class="table-wrap" role="region" aria-label="Сводная таблица индексов и субиндексов" tabindex="0">
+      <table>
+        <caption class="sr-only">Сводная таблица: код, расшифровка, семейство, сегмент, единица измерения, периодичность</caption>
+        <thead>
+          <tr>
+            <th scope="col">Код</th>
+            <th scope="col">Расшифровка</th>
+            <th scope="col">Семейство / уровень</th>
+            <th scope="col">Сегмент / охват</th>
+            <th scope="col">Единица</th>
+            <th scope="col">Периодичность</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="#bdi">BDI</a></th>
+            <td>Baltic Dry Index</td>
+            <td>Baltic Exchange · композит</td>
+            <td>Балкеры: Capesize / Panamax / Supramax</td>
+            <td><code>пункты</code>; TCE — <code>$/сутки</code></td>
+            <td>Ежедневно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#bci">BCI</a></th>
+            <td>Baltic Capesize Index</td>
+            <td>BDI · субиндекс</td>
+            <td>Capesize; корзина 5TC</td>
+            <td><code>пункты</code>; TCE — <code>$/сутки</code></td>
+            <td>Ежедневно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#bpi">BPI</a></th>
+            <td>Baltic Panamax Index</td>
+            <td>BDI · субиндекс</td>
+            <td>Panamax; корзина 4TC</td>
+            <td><code>пункты</code>; TCE — <code>$/сутки</code></td>
+            <td>Ежедневно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#bsi">BSI</a></th>
+            <td>Baltic Supramax Index</td>
+            <td>BDI · субиндекс</td>
+            <td>Supramax; корзина 10TC</td>
+            <td><code>пункты</code>; TCE — <code>$/сутки</code></td>
+            <td>Ежедневно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#bhsi">BHSI</a></th>
+            <td>Baltic Handysize Index</td>
+            <td>Вне BDI · самостоятельный</td>
+            <td>Handysize; корзина 7TC</td>
+            <td><code>пункты</code>; TCE — <code>$/сутки</code></td>
+            <td>Ежедневно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#wci">WCI</a></th>
+            <td>World Container Index</td>
+            <td>Drewry · композит</td>
+            <td>8 маршрутов Восток—Запад</td>
+            <td><code>USD/FEU</code></td>
+            <td>Еженедельно, чт</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#scfi">SCFI</a></th>
+            <td>Shanghai Containerized Freight Index</td>
+            <td>Shanghai Shipping Exchange · композит</td>
+            <td>13–15 направлений, экспорт из Шанхая</td>
+            <td><code>USD/TEU</code>; США — <code>USD/FEU</code></td>
+            <td>Еженедельно, пт</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#fbx">FBX</a></th>
+            <td>Freightos Baltic Index</td>
+            <td>Freightos + Baltic Exchange · композит</td>
+            <td>12 морских маршрутов</td>
+            <td><code>USD/FEU</code></td>
+            <td>Ежедневно; публикация — еженедельно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#fax">FAX</a></th>
+            <td>Freightos Air Index</td>
+            <td>Freightos · авиа</td>
+            <td>Авиамаршруты Freightos</td>
+            <td><code>USD/кг</code></td>
+            <td>Уточнять на Freightos</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#erai">ERAI</a></th>
+            <td>Eurasian Rail Alliance Index</td>
+            <td>Index1520 · композит</td>
+            <td>16 физ. маршрутов Китай—Европа—Китай</td>
+            <td><code>USD/FEU</code></td>
+            <td>Еженедельно / ежемесячно</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#erai-east">ERAI East</a></th>
+            <td>Eurasian Rail Alliance Index — East</td>
+            <td>ERAI · субиндекс</td>
+            <td>Восточное направление: Европа → Китай</td>
+            <td><code>USD/FEU</code></td>
+            <td>То же</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#erai-west">ERAI West</a></th>
+            <td>Eurasian Rail Alliance Index — West</td>
+            <td>ERAI · субиндекс</td>
+            <td>Западное направление: Китай → Европа</td>
+            <td><code>USD/FEU</code></td>
+            <td>То же</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#erai-composite">ERAI Composite</a></th>
+            <td>Eurasian Rail Alliance Index — Composite</td>
+            <td>ERAI · композит</td>
+            <td>Сводный по двум направлениям</td>
+            <td><code>USD/FEU</code></td>
+            <td>То же</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Таблица — навигационная: значения и методология меняются, перед расчётом сверяйтесь с первоисточником. На телефоне таблицу можно прокручивать по горизонтали.</p>
+
+    <h3 class="subhead">Сопутствующие сервисы (не индексы)</h3>
+    <div class="table-wrap table-compact" role="region" aria-label="Сопутствующие сервисы" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">Сервис</th><th scope="col">Тип</th><th scope="col">Что даёт</th><th scope="col">Единицы</th><th scope="col">Доступ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="#oilpriceapi">OilPriceAPI</a></th>
+            <td>API рыночных данных</td>
+            <td>Нефть, газ, бункер, углеродные разрешения, US Rig Count</td>
+            <td><code>USD/барр.</code>, <code>USD/MMBtu</code>, <code>USD/т</code></td>
+            <td>50 запросов/день; триал 7 дней / 10 000 запросов</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#investing">Investing.com</a></th>
+            <td>Агрегатор, личный портфель</td>
+            <td>Мониторинг выбранных активов в одном окне</td>
+            <td>Зависит от инструмента</td>
+            <td>Личный портфель — бесплатно</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="family" id="family-bdi" aria-labelledby="family-bdi-title">
+    <h2 class="section-title" id="family-bdi-title">Семейство BDI — балкерные индексы</h2>
+    <p class="section-sub">BDI — композит; его субиндексы различаются по классу судна. BCI, BPI и BSI входят в BDI, BHSI — отдельный индекс и в композит не входит. Число перед TC в названии корзины — количество маршрутов, по которым усредняется TCE.</p>
+
+    <article class="card entry" id="bdi" aria-labelledby="bdi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Baltic Exchange · композит</div>
+          <h3 class="entry-title" id="bdi-title">BDI — Балтийский индекс сухих грузов (Baltic Dry Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="bdi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> Сводный индекс стоимости морской перевозки сухих массовых грузов (dry bulk): угля, железной руды, зерна, удобрений. Рассчитывается Baltic Exchange и публикуется ежедневно по рабочим дням. Включает три субиндекса: BCI, BPI и BSI; Handysize (BHSI) в композит не входит.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Baltic Exchange · композит</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Балкеры: Capesize, Panamax, Supramax</dd></div>
+        <div class="meta-item"><dt>Состав</dt><dd>BCI 40% + BPI 30% + BSI 30%</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>пункты</code>; база — TCE, <code>$/сутки</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>BDI — композит, а не отдельная ставка: три субиндекса взвешиваются (BCI 40%, BPI 30%, BSI 30%).</li>
+          <li>BHSI (Handysize) — самостоятельный индекс Baltic Exchange; в расчёт BDI не входит.</li>
+          <li>Внутри индекса — TCE: тайм-чартерный эквивалент в <code>$/сутки</code>.</li>
+          <li>Рост композита может дать один сегмент — проверяйте BCI, BPI, BSI по отдельности.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>В переговорах по балкеру ссылайтесь на субиндекс и период: «BCI 5TC вырос на X% за неделю» точнее, чем «BDI вырос».</li>
+          <li>Для бюджета: BDI → TCE → ваша ставка + порт, топливо, демередж.</li>
+          <li>Смотрите тренд за 3–6 месяцев и волатильность, а не одну дневную точку.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Это не контейнерный индекс: не сравнивайте BDI с WCI, SCFI или FBX. Одно значение BDI — индикатор рынка, а не оферта по вашему конкретному грузу.</p>
+      </div>
+
+      <div class="block access">
+        <h4 class="block-title">Доступ и цена</h4>
+        <p>Описание и методология на Baltic Exchange — бесплатно; значения — по подписке. Для быстрого просмотра используют агрегаторы, но проверяйте дату и единицы.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#bci">BCI</a> · <a href="#bpi">BPI</a> · <a href="#bsi">BSI</a> · <a href="#bhsi">BHSI</a> · <a href="#term-dry-bulk">dry bulk</a> · <a href="#term-tce">TCE</a></p>
+    </article>
+
+    <article class="card entry" id="bci" aria-labelledby="bci-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">BDI · субиндекс · Capesize</div>
+          <h3 class="entry-title" id="bci-title">BCI — Балтийский индекс Capesize (Baltic Capesize Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="bci"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> BCI — субиндекс BDI для судов типа Capesize: самых крупных балкеров (ориентир — от 100 000 dwt), которые обычно не проходят Панамский канал и работают на маршрутах вокруг мыса Доброй Надежды (Cape). Основные грузы — железная руда и уголь.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>BDI → субиндекс</dd></div>
+        <div class="meta-item"><dt>Сегмент</dt><dd>Capesize; от ~100 000 dwt</dd></div>
+        <div class="meta-item"><dt>Корзина</dt><dd>BCI 5TC — пять маршрутов</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>пункты</code>; TCE — <code>$/сутки</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>BCI 5TC — среднее пяти тайм-чартерных эквивалентов (TCE) по пяти маршрутам корзины; число перед TC — количество маршрутов.</li>
+          <li>Маршрутные коды Capesize (C2, C3, C5 и др.) — в глоссарии; полные условия — в методологии Baltic Exchange.</li>
+          <li>Самый волатильный сегмент BDI; вес BCI в композите — 40%.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Ориентир для переговоров по железной руде и углю: смотрите BCI 5TC и динамику за 3–6 месяцев.</li>
+          <li>Для сопоставления со своей ставкой в <code>$/сутки</code> используйте TCE; фрахт за тонну пересчитывайте отдельно.</li>
+          <li>Сравнивая с другими классами судов, проверяйте не только индекс, но и размер судна и условия рейса.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не путайте BCI с ценой конкретного рейса: это среднее по корзине маршрутов. Не используйте BCI для контейнеров и не сравнивайте с WCI/SCFI/FBX.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#bdi">BDI</a> · <a href="#bpi">BPI</a> · <a href="#bsi">BSI</a> · <a href="#term-baskets">5TC / 4TC / 10TC / 7TC</a> · <a href="#term-route-codes">C-/P-/S-коды</a> · <a href="#term-tce">TCE</a></p>
+    </article>
+
+    <article class="card entry" id="bpi" aria-labelledby="bpi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">BDI · субиндекс · Panamax</div>
+          <h3 class="entry-title" id="bpi-title">BPI — Балтийский индекс Panamax (Baltic Panamax Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="bpi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> BPI — субиндекс BDI для судов типа Panamax: балкеров, рассчитанных на проход Панамского канала (классический Panamax — примерно 60–80 тыс. dwt; New Panamax — крупнее). Основные грузы — зерно, уголь, железная руда, удобрения.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>BDI → субиндекс</dd></div>
+        <div class="meta-item"><dt>Сегмент</dt><dd>Panamax; ~60–80 тыс. dwt</dd></div>
+        <div class="meta-item"><dt>Корзина</dt><dd>BPI 4TC — четыре маршрута</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>пункты</code>; TCE — <code>$/сутки</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>BPI 4TC — среднее TCE по четырём маршрутам корзины; число перед TC — количество маршрутов.</li>
+          <li>Вес BPI в композите BDI — 30%.</li>
+          <li>Panamax — «средний» балкер: чувствителен и к зерновым, и к угольным потокам.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Ориентир для переговоров по зерну, углю и удобрениям на направлениях, доступных Panamax.</li>
+          <li>Сравнивайте BPI 4TC с вашей ставкой TCE за тот же период и ту же неделю.</li>
+          <li>Проверяйте, какой класс судна предложил подрядчик: BPI не заменяет BCI или BSI.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>BPI — не ставка по вашему рейсу и не «индекс всех балкеров». Не сравнивайте с контейнерными индексами и с другими классами судов напрямую.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#bdi">BDI</a> · <a href="#bci">BCI</a> · <a href="#bsi">BSI</a> · <a href="#term-baskets">4TC</a> · <a href="#term-tce">TCE</a></p>
+    </article>
+
+    <article class="card entry" id="bsi" aria-labelledby="bsi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">BDI · субиндекс · Supramax</div>
+          <h3 class="entry-title" id="bsi-title">BSI — Балтийский индекс Supramax (Baltic Supramax Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="bsi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> BSI — субиндекс BDI для судов типа Supramax: универсальных балкеров примерно 50–60 тыс. dwt, часто с судовыми кранами. Основные грузы — уголь, руда, зерно, строительные материалы; суда работают на большом числе маршрутов малой и средней дальности.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>BDI → субиндекс</dd></div>
+        <div class="meta-item"><dt>Сегмент</dt><dd>Supramax; ~50–60 тыс. dwt</dd></div>
+        <div class="meta-item"><dt>Корзина</dt><dd>BSI 10TC — десять маршрутов</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>пункты</code>; TCE — <code>$/сутки</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>BSI 10TC — среднее TCE по десяти маршрутам корзины.</li>
+          <li>Вес BSI в композите BDI — 30%.</li>
+          <li>Supramax — самый гибкий балкерный сегмент: много портов, много грузов.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Ориентир для переговоров по небольшим партиям угля, руды, зерна и стройматериалов.</li>
+          <li>Если подрядчик работает с Supramax — смотрите BSI 10TC, а не общий BDI.</li>
+          <li>Сравнивайте процент изменения BSI с изменением вашего счёта за тот же период.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не путайте BSI с BHSI: это разные классы судов. BSI входит в BDI, BHSI — нет. BSI не является ставкой по конкретному рейсу.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#bdi">BDI</a> · <a href="#bci">BCI</a> · <a href="#bpi">BPI</a> · <a href="#bhsi">BHSI</a> · <a href="#term-baskets">10TC</a></p>
+    </article>
+
+    <article class="card entry" id="bhsi" aria-labelledby="bhsi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">вне BDI · самостоятельный · Handysize</div>
+          <h3 class="entry-title" id="bhsi-title">BHSI — Балтийский индекс Handysize (Baltic Handysize Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="bhsi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> BHSI — индекс Baltic Exchange для судов типа Handysize: небольших балкеров примерно 15–35 тыс. dwt. Это самостоятельный индекс; в композит BDI он не входит. Корзина — BHSI 7TC.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Вне BDI · самостоятельный</dd></div>
+        <div class="meta-item"><dt>Сегмент</dt><dd>Handysize; ~15–35 тыс. dwt</dd></div>
+        <div class="meta-item"><dt>Корзина</dt><dd>BHSI 7TC — семь маршрутов</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>пункты</code>; TCE — <code>$/сутки</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>BHSI 7TC — среднее TCE по семи маршрутам корзины.</li>
+          <li>В BDI не входит: BDI считается только по BCI, BPI и BSI.</li>
+          <li>Handysize — малые балкеры для коротких и «тонких» грузопотоков.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Для переговоров по небольшим партиям зерна, угля, удобрений и строительных грузов.</li>
+          <li>Сравнивайте BHSI 7TC с предложениями операторов Handysize, а не общий BDI.</li>
+          <li>Помните, что BHSI не влияет на значение BDI.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не ищите BHSI в составе BDI и не путайте его с BSI (Supramax). Это разные индексы и разные классы судов.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#bsi">BSI</a> · <a href="#bdi">BDI</a> · <a href="#term-baskets">7TC</a> · <a href="#term-dwt">DWT</a></p>
+    </article>
+  </section>
+
+  <section class="family" id="family-wci" aria-labelledby="family-wci-title">
+    <h2 class="section-title" id="family-wci-title">Семейство WCI — контейнерные морские ставки</h2>
+    <p class="section-sub">WCI — композит и восемь маршрутных оценок, которые Drewry публикует по четвергам. Это главный ориентир по спотовым ставкам на контейнеры Восток—Запад.</p>
+
+    <article class="card entry" id="wci" aria-labelledby="wci-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Drewry · композит · 8 маршрутов</div>
+          <h3 class="entry-title" id="wci-title">WCI — Мировой контейнерный индекс (World Container Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry — World Container Index</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="wci"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> WCI — еженедельная оценка спотовых ставок на перевозку 40-футового контейнера (FEU) по восьми маршрутам между Азией, Европой и США. Публикует Drewry (Drewry Shipping Consultants). WCI состоит из композита и восьми маршрутных оценок.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Drewry · контейнерные</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Контейнеровозы (море)</dd></div>
+        <div class="meta-item"><dt>Покрытие</dt><dd>8 маршрутов + композит</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code> (40 футов)</dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно, четверг</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>WCI = композит + 8 маршрутных оценок. Композит — средневзвешенный по объёмам перевозок.</li>
+          <li>Методика: опрос экспедиторов и NVOCC; медиана, выбросы за ±30% отсекаются.</li>
+          <li>Обратные направления (backhaul) обычно дешевле — это норма, а не ошибка.</li>
+          <li>WCI — оценка, а не биржевая котировка.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Ищите строку своего направления: Шанхай—Роттердам и Роттердам—Шанхай — разные ставки.</li>
+          <li>Сравнивайте свою ставку с WCI по тому же маршруту за ту же неделю; композит для этого не подходит.</li>
+          <li>Аргумент для переговоров: «WCI по Шанхай—Роттердам — $X/FEU, ваша ставка на 15% выше — из чего надбавка?»</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не берите композит как свою ставку. Не называйте WCI биржевым индексом — это опрос. Сверяйте, какие надбавки включены в вашу ставку и в оценку WCI.</p>
+      </div>
+
+      <div class="block access">
+        <h4 class="block-title">Доступ и цена</h4>
+        <p>Полная таблица по восьми маршрутам на сайте Drewry — бесплатно, без регистрации.</p>
+      </div>
+
+      <div class="block key">
+        <h4 class="block-title">Маршрутные оценки WCI</h4>
+        <div class="table-wrap table-compact">
+          <table>
+            <thead><tr><th scope="col">Маршрут</th><th scope="col">Направление</th></tr></thead>
+            <tbody>
+              <tr><td>Шанхай — Роттердам</td><td>Азия → Северная Европа</td></tr>
+              <tr><td>Шанхай — Генуя</td><td>Азия → Средиземноморье</td></tr>
+              <tr><td>Шанхай — Лос-Анджелес</td><td>Азия → Западное побережье США</td></tr>
+              <tr><td>Шанхай — Нью-Йорк</td><td>Азия → Восточное побережье США</td></tr>
+              <tr><td>Роттердам — Шанхай</td><td>Северная Европа → Азия</td></tr>
+              <tr><td>Лос-Анджелес — Шанхай</td><td>Западное побережье США → Азия</td></tr>
+              <tr><td>Роттердам — Нью-Йорк</td><td>Северная Европа → Восточное побережье США</td></tr>
+              <tr><td>Нью-Йорк — Роттердам</td><td>Восточное побережье США → Северная Европа</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">У маршрутных оценок нет отдельных буквенных кодов: это строки WCI. Прочерк «—» в сообщениях означает отсутствие изменения, а не отсутствие данных.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#scfi">SCFI</a> · <a href="#fbx">FBX</a> · <a href="#term-feu">FEU</a> · <a href="#term-nvocc">NVOCC</a> · <a href="#term-backhaul">backhaul</a></p>
+    </article>
+  </section>
+
+  <section class="family" id="family-scfi" aria-labelledby="family-scfi-title">
+    <h2 class="section-title" id="family-scfi-title">Семейство SCFI — экспортные контейнерные ставки из Шанхая</h2>
+    <p class="section-sub">SCFI показывает спотовый экспорт из Шанхая. Это композит плюс набор маршрутных индексов; большинство считается в TEU, направления США — в FEU.</p>
+
+    <article class="card entry" id="scfi" aria-labelledby="scfi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Shanghai Shipping Exchange · композит</div>
+          <h3 class="entry-title" id="scfi-title">SCFI — Шанхайский контейнерный индекс (Shanghai Containerized Freight Index)</h3>
+          <p class="source">Первоисточник: <a href="https://www.sse.net.cn/index/singleIndex?indexType=scfi" target="_blank" rel="noopener">Shanghai Shipping Exchange — SCFI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="scfi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> SCFI — индекс экспортных спотовых ставок из Шанхая по 13–15 направлениям. Публикует Shanghai Shipping Exchange (SSE) по пятницам. Сводный SCFI (SCFI Composite) — композит; отдельные маршрутные индексы — самостоятельные строки.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Shanghai Shipping Exchange</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Контейнеровозы (море), экспорт из Шанхая</dd></div>
+        <div class="meta-item"><dt>Покрытие</dt><dd>13–15 направлений; композит + маршрутные индексы</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/TEU</code>; США — <code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно, пятница</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>SCFI — только экспорт из Шанхая: не импорт, не «общекитайский» индекс.</li>
+          <li>Сводный SCFI — композит; направления — отдельные маршрутные индексы.</li>
+          <li>База разная: большинство направлений — <code>USD/TEU</code> (20 футов), США — <code>USD/FEU</code> (40 футов).</li>
+          <li>Без подписки виден сводный индекс; маршрутные данные — платно.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>SCFI — ранний сигнал, а не обязательная ставка: смотрите процент изменения по своему направлению.</li>
+          <li>Сравнивайте с изменением в счёте экспедитора: счёт вырос сильнее индекса — просите обоснование.</li>
+          <li>Формулировка: «SCFI по направлению X за пятницу: +8% за 4 недели — почему у вас +20%?»</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>SCFI — только экспорт из Шанхая; не путайте его с WCI и FBX. Не сравнивайте <code>USD/TEU</code> и <code>USD/FEU</code> напрямую — только после пересчёта.</p>
+      </div>
+
+      <div class="block access">
+        <h4 class="block-title">Доступ и цена</h4>
+        <p>Без подписки — только сводный индекс (его можно смотреть по датам на sse.net.cn вручную). Данные по направлениям — платно.</p>
+      </div>
+
+      <div class="block key">
+        <h4 class="block-title">Маршрутные составляющие</h4>
+        <p>Точный перечень направлений меняется; в обычном наборе встречаются Европа, Средиземноморье, США (западное и восточное побережье), Персидский залив, Австралия / Новая Зеландия, Южная Америка, Восточная и Западная Африка, ЮАР, Япония, Корея, Юго-Восточная Азия. Актуальный список — на sse.net.cn.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#wci">WCI</a> · <a href="#fbx">FBX</a> · <a href="#term-teu">TEU</a> · <a href="#term-feu">FEU</a></p>
+    </article>
+  </section>
+
+  <section class="family" id="family-fbx" aria-labelledby="family-fbx-title">
+    <h2 class="section-title" id="family-fbx-title">Семейство FBX — Freightos Baltic Index и авиационный FAX</h2>
+    <p class="section-sub">FBX — 12 морских маршрутных индексов от Freightos и Baltic Exchange; FAX — отдельный авиационный индекс Freightos, он не входит в FBX.</p>
+
+    <article class="card entry" id="fbx" aria-labelledby="fbx-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Freightos + Baltic Exchange · 12 маршрутов</div>
+          <h3 class="entry-title" id="fbx-title">FBX — Freightos Baltic Index</h3>
+          <p class="source">Первоисточник: <a href="https://app.terminal.freightos.com/fbx?ticker=FBX&amp;frequency=%22weekly%22" target="_blank" rel="noopener">Freightos Terminal — FBX</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="fbx"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> FBX (Freightos Baltic Index) — спотовые ставки по 12 основным морским контейнерным маршрутам. Совместный продукт Freightos и Baltic Exchange, стандарт IOSCO; фьючерсы торгуются на CME и SGX. Расчёт ежедневный, публикация — еженедельная.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Freightos + Baltic Exchange</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Контейнеровозы (море)</dd></div>
+        <div class="meta-item"><dt>Покрытие</dt><dd>12 морских маршрутов</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Ежедневно; публикация — еженедельно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>FBX — 12 морских маршрутных индексов, ежедневный расчёт на основе реальных транзакций.</li>
+          <li>Отличие от WCI: FBX — 12 маршрутов и ежедневно; WCI — 8 маршрутов и еженедельный опрос.</li>
+          <li>Стандарт IOSCO и торги на CME/SGX — признанный бенчмарк для фрахтовых деривативов.</li>
+          <li>После бесплатной регистрации — 2 морских маршрута (выбор фиксируется) и 3 месяца истории.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Выбирайте два маршрута под свои перевозки: например, Шанхай—Роттердам и Роттердам—Шанхай.</li>
+          <li>Сравнивайте с WCI по той же строке: расхождение — повод уточнить дату и методику.</li>
+          <li>Смотрите не только абсолют, но и процент изменения за недели.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Бесплатный выбор двух маршрутов изменить нельзя — выбирайте осознанно. Не путайте FBX с WCI: разные маршруты, частота и методика. Не путайте FBX с авиационным FAX.</p>
+      </div>
+
+      <div class="block access">
+        <h4 class="block-title">Доступ и цена</h4>
+        <p>После бесплатной регистрации — 2 морских маршрута и 3 месяца истории; больше маршрутов и глубины — платно.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#fax">FAX</a> · <a href="#wci">WCI</a> · <a href="#term-iosco">IOSCO</a> · <a href="#term-cme">CME</a> · <a href="#term-sgx">SGX</a></p>
+    </article>
+
+    <article class="card entry" id="fax" aria-labelledby="fax-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Freightos · авиа · не субиндекс FBX</div>
+          <h3 class="entry-title" id="fax-title">FAX — Freightos Air Index</h3>
+          <p class="source">Первоисточник: <a href="https://www.freightos.com/" target="_blank" rel="noopener">Freightos</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="fax"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> FAX (Freightos Air Index) — авиационный индекс Freightos: спотовые ставки на воздушную перевозку по отдельным направлениям. Это отдельный продукт; он не входит в морской FBX и не является его субиндексом.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Freightos · авиа</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Авиа</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/кг</code>; уточнять на Freightos</dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Уточнять на Freightos</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>FAX дополняет морской FBX, но не входит в его 12 морских маршрутов.</li>
+          <li>Единица — <code>USD/кг</code>, а не <code>USD/FEU</code>: это другой транспорт и другая база.</li>
+          <li>Используется для авиационного плеча и срочных партий, когда море не подходит по сроку.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не путайте FAX (Freightos Air Index) с аббревиатурой факсимильной связи и не подставляйте его в морской FBX. Не сравнивайте <code>USD/кг</code> и <code>USD/FEU</code> без пересчёта.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#fbx">FBX</a> · <a href="#term-fax">FAX</a></p>
+    </article>
+  </section>
+
+  <section class="family" id="family-erai" aria-labelledby="family-erai-title">
+    <h2 class="section-title" id="family-erai-title">Семейство ERAI — железнодорожные контейнерные индексы</h2>
+    <p class="section-sub">ERAI (Index1520) — индекс стоимости железнодорожных контейнерных перевозок по колее 1520 мм на направлении Китай—Европа—Китай. Два направления и композит; только железнодорожная составляющая.</p>
+
+    <article class="card entry" id="erai" aria-labelledby="erai-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">Index1520 · композит · колея 1520 мм</div>
+          <h3 class="entry-title" id="erai-title">ERAI — индекс Евразийского железнодорожного альянса (Eurasian Rail Alliance Index)</h3>
+          <p class="source">Первоисточник: <a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="erai"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> ERAI — индекс стоимости железнодорожных контейнерных перевозок по колее 1520 мм на направлении Китай—Европа—Китай. Его рассчитывает платформа Index1520. Геометрия: 16 физических маршрутов (2 пункта выхода из Казахстана × 4 пункта входа в Европу), которые сводятся в два направления — ERAI East и ERAI West — и композит.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>Index1520 · железная дорога</dd></div>
+        <div class="meta-item"><dt>Транспорт</dt><dd>Железная дорога, колея 1520 мм</dd></div>
+        <div class="meta-item"><dt>Покрытие</dt><dd>16 физических маршрутов Китай—Европа—Китай</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно / ежемесячно — уточнять на сайте</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>16 физических маршрутов → два направления (ERAI East, ERAI West) → композит.</li>
+          <li>Композит — агрегат. Для переговоров берите своё направление и свою дату.</li>
+          <li>В индекс входит только железнодорожная составляющая Китай—Европа—Китай: море, порты и «последняя миля» — нет.</li>
+          <li>Колея 1520 мм — ширококолейный стандарт СНГ; это не железная дорога колеи 1435 мм.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Для бюджета ж/д плеча: сравните ставку оператора с ERAI East/West за нужную неделю или месяц.</li>
+          <li>Смотрите динамику в процентах, а не абсолют: у операторов разные надбавки и условия.</li>
+          <li>Если подрядчик говорит «по индексу» — уточните: композит или направление и какая дата.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>ERAI — только железная дорога и колея 1520 мм. Не сравнивайте его с WCI, SCFI и FBX (море) или BDI (балкеры). Не путайте композит с нужным вам направлением.</p>
+      </div>
+
+      <div class="block access">
+        <h4 class="block-title">Доступ и цена</h4>
+        <p>На index1520.com графики и значения ERAI East, ERAI West и композита — бесплатно. Частота публикаций — еженедельно и ежемесячно; актуальный график смотрите на сайте.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#erai-east">ERAI East</a> · <a href="#erai-west">ERAI West</a> · <a href="#erai-composite">ERAI Composite</a></p>
+    </article>
+
+    <article class="card entry" id="erai-west" aria-labelledby="erai-west-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">ERAI · субиндекс · западное направление</div>
+          <h3 class="entry-title" id="erai-west-title">ERAI West — западное направление (Китай → Европа)</h3>
+          <p class="source">Первоисточник: <a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="erai-west"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> ERAI West — субиндекс ERAI для западного направления железнодорожных контейнерных перевозок: из Китая в Европу. Сводит 16 физических маршрутов Китай—Европа—Китай к одной ставке за <code>USD/FEU</code>.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>ERAI → субиндекс</dd></div>
+        <div class="meta-item"><dt>Направление</dt><dd>Китай → Европа (запад)</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно / ежемесячно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>Западное направление: движение на запад, Китай → Европа.</li>
+          <li>Используется для сверки ставки вашего ж/д оператора на этом же направлении.</li>
+          <li>Не путайте с ERAI East (Европа → Китай).</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Проверяйте, что подрядчик считает по вашему направлению, а не по композиту. При сомнениях смотрите методологию на index1520.com.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#erai">ERAI</a> · <a href="#erai-east">ERAI East</a> · <a href="#erai-composite">ERAI Composite</a></p>
+    </article>
+
+    <article class="card entry" id="erai-east" aria-labelledby="erai-east-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">ERAI · субиндекс · восточное направление</div>
+          <h3 class="entry-title" id="erai-east-title">ERAI East — восточное направление (Европа → Китай)</h3>
+          <p class="source">Первоисточник: <a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="erai-east"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> ERAI East — субиндекс ERAI для восточного направления железнодорожных контейнерных перевозок: из Европы в Китай. Сводит 16 физических маршрутов Китай—Европа—Китай к одной ставке за <code>USD/FEU</code>.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>ERAI → субиндекс</dd></div>
+        <div class="meta-item"><dt>Направление</dt><dd>Европа → Китай (восток)</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно / ежемесячно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>Восточное направление: движение на восток, Европа → Китай.</li>
+          <li>Для обратного Китай → Европа используйте ERAI West.</li>
+          <li>Сверяйте именно со своим направлением, а не с композитом.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не перепутайте направление: ERAI East и ERAI West — разные ставки. Проверяйте дату публикации.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#erai">ERAI</a> · <a href="#erai-west">ERAI West</a> · <a href="#erai-composite">ERAI Composite</a></p>
+    </article>
+
+    <article class="card entry" id="erai-composite" aria-labelledby="erai-composite-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">ERAI · композит</div>
+          <h3 class="entry-title" id="erai-composite-title">ERAI Composite — сводный индекс двух направлений</h3>
+          <p class="source">Первоисточник: <a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="erai-composite"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> ERAI Composite — сводный агрегат по двум направлениям (ERAI East и ERAI West). Показывает общий тренд, но не заменяет ставку по конкретному направлению.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Семейство</dt><dd>ERAI · композит</dd></div>
+        <div class="meta-item"><dt>Охват</dt><dd>ERAI East + ERAI West</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd><code>USD/FEU</code></dd></div>
+        <div class="meta-item"><dt>Периодичность</dt><dd>Еженедельно / ежемесячно</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>Нужен для оценки общего тренда, а не для подстановки в расчёт по маршруту.</li>
+          <li>Для переговоров используйте ERAI East или ERAI West по своему направлению.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Композит может скрывать разницу направлений. Не берите его как ставку по вашему маршруту.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#erai">ERAI</a> · <a href="#erai-east">ERAI East</a> · <a href="#erai-west">ERAI West</a></p>
+    </article>
+  </section>
+
+  <section class="family" id="family-services" aria-labelledby="family-services-title">
+    <h2 class="section-title" id="family-services-title">Сопутствующие сервисы</h2>
+    <p class="section-sub">Эти сервисы не являются индексами фрахта, но полезны для расчёта топливной составляющей и мониторинга связанных активов.</p>
+
+    <article class="card entry" id="oilpriceapi" aria-labelledby="oilpriceapi-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">СОПУТСТВУЮЩИЙ СЕРВИС · НЕ ИНДЕКС</div>
+          <h3 class="entry-title" id="oilpriceapi-title">OilPriceAPI — котировки сырья и топлива</h3>
+          <p class="source">Первоисточник: <a href="https://www.oilpriceapi.com/" target="_blank" rel="noopener">OilPriceAPI</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="oilpriceapi"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> OilPriceAPI — REST API с рыночными котировками: нефть (WTI, Brent, Murban, Dubai), газ (Henry Hub, TTF, JKM), судовое топливо (VLSFO, MGO), углеродные разрешения (EUA, UKA), число буровых установок (US Rig Count). Это не индекс фрахта.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Тип</dt><dd>API, рыночные данные</dd></div>
+        <div class="meta-item"><dt>Покрытие</dt><dd>Глобальные котировки, без маршрутов</dd></div>
+        <div class="meta-item"><dt>Единицы</dt><dd><code>USD/баррель</code>, <code>USD/MMBtu</code>, <code>USD/тонна</code></dd></div>
+        <div class="meta-item"><dt>Доступ</dt><dd>50 запросов/день; триал 7 дней / 10 000 запросов</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>Это не фрахтовый индекс, а поток котировок — прежде всего для топливной составляющей ставки.</li>
+          <li>Связка для расчёта: нефть → бункер (VLSFO, MGO) → BAF и себестоимость рейса.</li>
+          <li>Проверяйте единицы: нефть — <code>USD/баррель</code>, газ — <code>USD/MMBtu</code>, бункер — <code>USD/тонна</code>.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Считайте BAF: рост VLSFO на X% → пересчёт топливной надбавки в ставке.</li>
+          <li>Фиксируйте дату и источник котировки в переписке: «Brent, 12.12, 74,2 USD/барр.».</li>
+          <li>Используйте как аргумент, если подрядчик ссылается на рост топлива.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>API — не истина в последней инстанции: смотрите timestamp, валюту и единицы. Котировка может быть с задержкой или последней доступной ценой.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#term-baf">BAF</a> · <a href="#term-vlsfo">VLSFO</a> · <a href="#term-mgo">MGO</a></p>
+    </article>
+
+    <article class="card entry" id="investing" aria-labelledby="investing-title">
+      <div class="card-head">
+        <div>
+          <div class="sec-idx">СОПУТСТВУЮЩИЙ СЕРВИС · АГРЕГАТОР</div>
+          <h3 class="entry-title" id="investing-title">Investing.com — личный портфель</h3>
+          <p class="source">Первоисточник: <a href="https://ru.investing.com/portfolio/?portfolioID=YGQ1ZmM3NWg%2FamlnN2IwOjVn" target="_blank" rel="noopener">Investing.com — ваш портфель</a></p>
+        </div>
+        <label class="done no-print"><input type="checkbox" data-done="investing"><span>изучено</span></label>
+      </div>
+
+      <p class="what"><strong>Определение.</strong> Ваш личный портфель на Investing.com: один экран, где собраны выбранные индексы, акции, товары и валюты. Это не самостоятельный индекс, а инструмент мониторинга и агрегатор чужих данных.</p>
+
+      <dl class="meta">
+        <div class="meta-item"><dt>Тип</dt><dd>Портфель, агрегатор</dd></div>
+        <div class="meta-item"><dt>Состав</dt><dd>Выбранные вами активы</dd></div>
+        <div class="meta-item"><dt>Единица</dt><dd>Зависит от инструмента</dd></div>
+        <div class="meta-item"><dt>Обновление</dt><dd>По инструменту, обычно онлайн</dd></div>
+      </dl>
+
+      <div class="block key">
+        <h4 class="block-title">Ключевое</h4>
+        <ul>
+          <li>Не индекс и не первоисточник: Investing.com перепродаёт котировки провайдеров.</li>
+          <li>Удобно держать в одном окне связанные активы: акции линий, нефть, сырьё, валютную пару.</li>
+          <li>Портфель — про динамику и настроение рынка, а не про официальные ставки.</li>
+        </ul>
+      </div>
+
+      <div class="block use">
+        <h4 class="block-title">Как использовать</h4>
+        <ul>
+          <li>Добавьте 5–10 связанных активов: акции судоходных линий, Brent, прокси по бункеру, USD/CNY.</li>
+          <li>Цифры для переговоров берите из первоисточника (Baltic, Drewry, SCFI, Freightos), а портфель — для быстрого взгляда.</li>
+          <li>Смотрите время последнего обновления на виджете.</li>
+        </ul>
+      </div>
+
+      <div class="block warn">
+        <h4 class="block-title">Осторожно</h4>
+        <p>Не ссылайтесь на Investing.com как на первоисточник в переговорах: данные могут запаздывать и отличаться от Baltic/Drewry/SCFI. Это агрегатор.</p>
+      </div>
+
+      <p class="see-also">См. также: <a href="#wci">WCI</a> · <a href="#scfi">SCFI</a> · <a href="#fbx">FBX</a></p>
+    </article>
+  </section>
+
+  <section id="glossary" aria-labelledby="glossary-title">
+    <h2 class="section-title" id="glossary-title">Глоссарий</h2>
+    <p class="section-sub">Расшифровки терминов и кодов, которые встречаются в статьях. Русские названия — с английскими оригиналами в скобках.</p>
+
+    <dl class="glossary-grid">
+      <div class="glossary-item" id="term-tc">
+        <dt>TC — Time Charter (тайм-чартер)</dt>
+        <dd>Аренда судна на время: судовладелец получает плату за сутки, фрахтователь использует судно. В индексах Baltic Exchange «TC» — ставка по условиям тайм-чартера.</dd>
+      </div>
+      <div class="glossary-item" id="term-tce">
+        <dt>TCE — Time Charter Equivalent (тайм-чартерный эквивалент)</dt>
+        <dd>Ставка в <code>$/сутки</code>, к которой приводят фрахт рейса: вычитают рейсовые расходы (топливо, портовые, каналы) и делят на дни. Позволяет сравнивать маршруты и типы судов.</dd>
+      </div>
+      <div class="glossary-item" id="term-feu">
+        <dt>FEU — Forty-foot Equivalent Unit</dt>
+        <dd>Сорокафутовый эквивалент, 40-футовый контейнер. Ставки WCI и FBX — за FEU.</dd>
+      </div>
+      <div class="glossary-item" id="term-teu">
+        <dt>TEU — Twenty-foot Equivalent Unit</dt>
+        <dd>Двадцатифутовый эквивалент, 20-футовый контейнер. SCFI — в основном <code>USD/TEU</code>; США — <code>USD/FEU</code>. 1 FEU = 2 TEU по вместимости, но ставка за FEU не равна двум ставкам TEU.</dd>
+      </div>
+      <div class="glossary-item" id="term-nvocc">
+        <dt>NVOCC — Non-Vessel Operating Common Carrier</dt>
+        <dd>Несудовой перевозчик: компания не владеет флотом, а покупает места у судоходных линий и продаёт перевозку. WCI опрашивает экспедиторов и NVOCC.</dd>
+      </div>
+      <div class="glossary-item" id="term-iosco">
+        <dt>IOSCO — International Organization of Securities Commissions</dt>
+        <dd>Международная организация комиссий по ценным бумагам; задаёт стандарты для бенчмарков. FBX сертифицирован по IOSCO.</dd>
+      </div>
+      <div class="glossary-item" id="term-cme">
+        <dt>CME — Chicago Mercantile Exchange</dt>
+        <dd>Чикагская товарная биржа; на ней торгуются фрахтовые фьючерсы на FBX.</dd>
+      </div>
+      <div class="glossary-item" id="term-sgx">
+        <dt>SGX — Singapore Exchange</dt>
+        <dd>Сингапурская биржа; площадка для фрахтовых деривативов на FBX.</dd>
+      </div>
+      <div class="glossary-item" id="term-baf">
+        <dt>BAF — Bunker Adjustment Factor</dt>
+        <dd>Топливная надбавка: часть ставки, меняющаяся вместе с ценой бункера (VLSFO / MGO).</dd>
+      </div>
+      <div class="glossary-item" id="term-vlsfo">
+        <dt>VLSFO — Very Low Sulphur Fuel Oil</dt>
+        <dd>Судовое топливо с очень низким содержанием серы (≤0,50% S). Ключевая бункерная марка для расчёта BAF.</dd>
+      </div>
+      <div class="glossary-item" id="term-mgo">
+        <dt>MGO — Marine Gas Oil</dt>
+        <dd>Морской газойль; дистиллятное судовое топливо, обычно с низким содержанием серы.</dd>
+      </div>
+      <div class="glossary-item" id="term-fax">
+        <dt>FAX — Freightos Air Index</dt>
+        <dd>Индекс авиационных ставок Freightos (в <code>USD/кг</code>). Отдельный продукт, не субиндекс FBX.</dd>
+      </div>
+      <div class="glossary-item" id="term-backhaul">
+        <dt>backhaul — бэкхол</dt>
+        <dd>Обратное направление, обратный грузопоток. Обычно ставка ниже, чем в «голову» (headhaul).</dd>
+      </div>
+      <div class="glossary-item" id="term-dry-bulk">
+        <dt>dry bulk — сухие массовые грузы</dt>
+        <dd>Сыпучие грузы: уголь, железная руда, зерно, удобрения; сегмент балкерных перевозок и семейство BDI.</dd>
+      </div>
+      <div class="glossary-item" id="term-baskets">
+        <dt>5TC / 4TC / 10TC / 7TC — корзины</dt>
+        <dd>Число перед TC — сколько маршрутов в корзине субиндекса: BCI 5TC, BPI 4TC, BSI 10TC, BHSI 7TC. Ставка — среднее TCE по этим маршрутам, <code>$/сутки</code>.</dd>
+      </div>
+      <div class="glossary-item" id="term-route-codes">
+        <dt>C- / P- / S-коды — коды маршрутов Baltic Exchange</dt>
+        <dd>Буквенно-цифровые коды: C — Capesize, P — Panamax, S — Supramax. Пример: C5 — Западная Австралия → Циндао (железная руда), C3 — Тубаран → Циндао. Полный перечень — в Baltic Exchange Methodology.</dd>
+      </div>
+      <div class="glossary-item" id="term-composite">
+        <dt>Composite — композит</dt>
+        <dd>Сводный индекс семейства (один или несколько субиндексов). Не равен ставке по вашей строке: смотрите методику и веса.</dd>
+      </div>
+      <div class="glossary-item" id="term-dwt">
+        <dt>DWT — Deadweight Tonnage (дедвейт)</dt>
+        <dd>Полная грузоподъёмность судна в тоннах: груз, бункер, вода и запасы. Ориентир для классов Capesize, Panamax, Supramax, Handysize.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 class="section-title" id="sources-title">Источники и методология</h2>
+    <p class="section-sub">Первоисточники, с которых сверялись определения, единицы и методики. Дата сборки: 28.12.2026.</p>
+    <ol class="source-list">
+      <li><a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices &amp; market data</a> — BDI, BCI, BPI, BSI, BHSI, методология.</li>
+      <li><a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry — World Container Index</a> — WCI, 8 маршрутов, методика.</li>
+      <li><a href="https://www.sse.net.cn/index/singleIndex?indexType=scfi" target="_blank" rel="noopener">Shanghai Shipping Exchange — SCFI</a> — SCFI, маршрутные индексы.</li>
+      <li><a href="https://app.terminal.freightos.com/fbx?ticker=FBX&amp;frequency=%22weekly%22" target="_blank" rel="noopener">Freightos Terminal — FBX</a> — FBX, 12 маршрутов, история.</li>
+      <li><a href="https://www.freightos.com/" target="_blank" rel="noopener">Freightos</a> — Freightos Air Index (FAX).</li>
+      <li><a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a> — ERAI, ERAI East / West, композит.</li>
+      <li><a href="https://www.oilpriceapi.com/" target="_blank" rel="noopener">OilPriceAPI</a> — котировки нефти, газа, бункера, EUA/UKA, US Rig Count.</li>
+      <li><a href="https://ru.investing.com/portfolio/?portfolioID=YGQ1ZmM3NWg%2FamlnN2IwOjVn" target="_blank" rel="noopener">Investing.com — личный портфель</a>.</li>
+    </ol>
+    <p class="small-note">Перед сделкой сверяйте значения, единицы и дату публикации на сайте первоисточника: методики и веса могут меняться.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Правовая оговорка.</strong> Личная справочная. Это не официальный документ, не юридическая и не финансовая консультация и не оферта. Данные взяты из открытых источников и могут меняться.</p>
+    <p>Названия индексов, сервисов и товарные знаки принадлежат их правообладателям; памятка с ними не связана. По вопросам правообладателей: info@rightnow-finance.ru.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var KEY = 'rn_index_encyclopedia_v1';
+
+  /* Поиск */
+  var q = document.getElementById('q');
+  var found = document.getElementById('found');
+  var items = document.querySelectorAll('.entry, .glossary-item');
+  var families = document.querySelectorAll('.family');
+  var total = items.length;
+
+  function norm(s) {
+    return (s || '').toLowerCase().replace(/ё/g, 'е');
+  }
+
+  function applyFilter() {
+    var query = norm(q ? q.value : '').trim();
+    var n = 0, i, j;
+
+    for (i = 0; i < items.length; i++) {
+      var el = items[i];
+      var match = !query || norm(el.textContent).indexOf(query) !== -1;
+      if (match) {
+        if (el.className.indexOf('is-hidden') !== -1) {
+          el.className = el.className.replace(/\s*is-hidden/g, '');
+        }
+        n++;
+      } else {
+        if (el.className.indexOf('is-hidden') === -1) {
+          el.className += ' is-hidden';
+        }
+      }
+    }
+
+    for (j = 0; j < families.length; j++) {
+      var fam = families[j];
+      var visible = fam.querySelectorAll('.entry:not(.is-hidden), .glossary-item:not(.is-hidden)');
+      if (query && visible.length === 0) {
+        if (fam.className.indexOf('is-hidden') === -1) fam.className += ' is-hidden';
+      } else if (fam.className.indexOf('is-hidden') !== -1) {
+        fam.className = fam.className.replace(/\s*is-hidden/g, '');
+      }
+    }
+
+    if (found) {
+      found.textContent = query ? ('Найдено: ' + n) : ('Статей и терминов: ' + total);
+    }
+  }
+
+  if (q) { q.addEventListener('input', applyFilter); applyFilter(); }
+
+  /* Отметки «изучено» */
+  var boxes = document.querySelectorAll('input[data-done]');
+  var out = document.getElementById('progress');
+  var btn = document.getElementById('printBtn');
+
+  function readState() {
+    try { return JSON.parse(window.localStorage.getItem(KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function writeState(s) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function render() {
+    var count = 0, k;
+    for (k = 0; k < boxes.length; k++) { if (boxes[k].checked) count++; }
+    if (out) out.textContent = 'изучено ' + count + ' из ' + boxes.length;
+  }
+
+  var state = readState() || {};
+  for (var idx = 0; idx < boxes.length; idx++) {
+    (function (box) {
+      if (state[box.getAttribute('data-done')]) box.checked = true;
+      box.addEventListener('change', function () {
+        var s = readState() || {};
+        s[box.getAttribute('data-done')] = box.checked;
+        writeState(s);
+        render();
+      });
+    })(boxes[idx]);
+  }
+  render();
+
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

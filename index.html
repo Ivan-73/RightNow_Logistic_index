@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Логистика — RightNow</title>
+<style>
+:root{
+  --bg:#07080b;
+  --panel:#0f1116;
+  --panel-2:#13161d;
+  --line:#232733;
+  --text:#eef0f5;
+  --muted:#9099aa;
+  --accent:#2DE1C2;
+  --accent-2:#9945FF;
+  --gold:#c9a96e;
+  --radius:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(153,69,255,.18), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(45,225,194,.11), transparent 55%),
+    linear-gradient(180deg,#07080b 0%,#0b0d12 40%,#07080b 100%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:rgba(45,225,194,.25)}
+
+.page{max-width:1220px;margin:0 auto;padding:0 22px 60px}
+
+/* Верхняя панель */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:18px 0 16px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{
+  display:block;width:80px;height:80px;object-fit:contain;border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 0 0 1px rgba(45,225,194,.06), 0 14px 40px rgba(0,0,0,.5);
+  background:#0a0b0e;
+}
+.brand-name{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:25px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;
+}
+.brand-sub{
+  margin-top:5px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+.topbar-note{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;
+  padding:54px 0 32px;border-bottom:1px solid var(--line);
+}
+.kicker{
+  margin:0 0 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
+}
+h1{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(54px,9vw,116px);
+  line-height:.9;
+  letter-spacing:-.04em;
+}
+.lead{
+  margin:22px 0 0;max-width:560px;color:var(--muted);
+  font-size:16px;line-height:1.6;
+}
+.hero-stat{
+  min-width:170px;padding-left:22px;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.hero-stat b{
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:72px;line-height:1;color:var(--gold);
+}
+.hero-stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+
+/* Панель поиска */
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:26px 0 0;
+}
+.search{position:relative;flex:1 1 360px;min-width:220px}
+.search span{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  font-size:16px;color:var(--muted);pointer-events:none;
+}
+.search input{
+  width:100%;padding:13px 16px 13px 42px;
+  font:inherit;font-size:14px;color:var(--text);
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);border-radius:10px;
+  transition:border-color .2s,background .2s;
+}
+.search input::placeholder{color:#6f7787}
+.search input:focus{border-color:rgba(45,225,194,.55);background:rgba(255,255,255,.055);outline:none}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font:inherit;font-size:12px;color:var(--muted);cursor:pointer;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;transition:.2s;
+}
+.chip:hover{color:var(--text);border-color:rgba(153,69,255,.55)}
+.chip.is-active{color:#07080b;background:var(--accent);border-color:var(--accent);font-weight:700}
+#count{font-size:12px;color:var(--muted);min-width:110px;text-align:right}
+
+/* Секции */
+.group{margin-top:48px}
+.group-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.group-title{
+  display:flex;align-items:baseline;gap:14px;
+  margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;
+}
+.group-num{font-family:Georgia,serif;font-size:15px;font-style:italic;color:var(--gold);letter-spacing:0}
+.group-note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* Карточки справочников */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.doc-card{
+  position:relative;display:flex;gap:18px;align-items:flex-start;
+  min-height:150px;padding:22px;text-decoration:none;color:var(--text);
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;
+}
+.doc-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(201,169,110,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(201,169,110,.12) inset;
+  background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(255,255,255,.02));
+}
+.doc-num{
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:44px;line-height:.9;color:rgba(201,169,110,.55);flex:0 0 auto;
+}
+.doc-body{min-width:0}
+.doc-title{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.doc-desc{display:block;margin-top:7px;font-size:13px;line-height:1.5;color:var(--muted)}
+.arrow{
+  margin-left:auto;padding-left:10px;color:var(--gold);font-size:22px;
+  transition:transform .25s;flex:0 0 auto;
+}
+.doc-card:hover .arrow{transform:translateX(5px)}
+
+/* Карточки карт */
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.map-card{
+  display:flex;align-items:center;gap:14px;
+  padding:17px 18px;text-decoration:none;color:var(--text);
+  border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.025);
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.map-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(45,225,194,.55);
+  background:rgba(45,225,194,.07);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.map-code{
+  flex:0 0 65px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--accent);
+}
+.map-body{min-width:0;flex:1}
+.map-title{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.map-sub{display:block;margin-top:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.map-card .arrow{font-size:18px;color:var(--accent)}
+
+/* Нижний блок */
+.footer{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:54px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.footer a{text-decoration:none;color:var(--accent)}
+
+.is-hidden{display:none!important}
+
+@media (max-width:900px){
+  .doc-grid{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .page{padding:0 14px 44px}
+  .topbar{padding-top:12px}
+  .logo{width:64px;height:64px}
+  .brand-name{font-size:21px}
+  .topbar-note{display:none}
+  .hero{padding:36px 0 26px;grid-template-columns:1fr}
+  .hero-stat{display:none}
+  h1{font-size:58px}
+  .map-grid{grid-template-columns:1fr}
+  .doc-card{padding:18px;min-height:0}
+  .doc-num{font-size:34px}
+  #count{width:100%;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.toolbar,.footer{display:none}
+  .page{max-width:none;padding:0}
+  .doc-card,.map-card{border:1px solid #aaa;background:#fff;box-shadow:none}
+  .doc-desc,.map-sub,.group-note{color:#555}
+  .group-title,.brand-name,h1{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div>
+        <div class="brand-name">RightNow</div>
+        <div class="brand-sub">справочники по ВЭД</div>
+      </div>
+    </div>
+    <div class="topbar-note">Индекс · 13 материалов</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="kicker">Библиотека · индексы · маршруты</p>
+      <h1>Логистика</h1>
+      <p class="lead">Справочники, кодовые книги и интерактивные карты для работы с морскими, железнодорожными и авиационными индексами. Выберите нужный материал ниже.</p>
+    </div>
+    <div class="hero-stat">
+      <b>13</b>
+      <span>материалов<br>в библиотеке</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Поиск по материалам</span>
+      <input id="q" type="search" placeholder="Поиск: BCI, коды, карта, ERAI…" autocomplete="off">
+    </label>
+    <div class="filters" role="group" aria-label="Фильтр по типу материала">
+      <button type="button" class="chip is-active" data-filter="all">Все</button>
+      <button type="button" class="chip" data-filter="doc">Справочники</button>
+      <button type="button" class="chip" data-filter="map">Карты</button>
+    </div>
+    <span id="count" aria-live="polite">Показано: 13 из 13</span>
+  </div>
+
+  <section class="group" data-group="doc">
+    <div class="group-head">
+      <h2 class="group-title"><span class="group-num">01</span> Справочники</h2>
+      <span class="group-note">4 файла · текст и таблицы</span>
+    </div>
+    <div class="doc-grid">
+      <a class="doc-card card-link" data-kind="doc" href="Сервисы.html">
+        <span class="doc-num">01</span>
+        <span class="doc-body">
+          <span class="doc-title">Сервисы</span>
+          <span class="doc-desc">OilPriceAPI, Investing.com и сопутствующие сервисы для котировок и мониторинга.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card card-link" data-kind="doc" href="Индексы и субиндексы.html">
+        <span class="doc-num">02</span>
+        <span class="doc-body">
+          <span class="doc-title">Индексы и субиндексы</span>
+          <span class="doc-desc">BDI, BCI, BPI, BSI, BHSI, WCI, SCFI, FBX, FAX, ERAI — что это и как читать.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card card-link" data-kind="doc" href="Коды индексов и маршрутов.html">
+        <span class="doc-num">03</span>
+        <span class="doc-body">
+          <span class="doc-title">Коды индексов и маршрутов</span>
+          <span class="doc-desc">Алфавитный указатель, группировка по типам кодов, расшифровки и статусы.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card card-link" data-kind="doc" href="Физические маршруты индексов и субиндексов.html">
+        <span class="doc-num">04</span>
+        <span class="doc-body">
+          <span class="doc-title">Физические маршруты индексов и субиндексов</span>
+          <span class="doc-desc">76 маршрутов: расстояния, акватории, проливы, каналы и промежуточные порты.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" data-group="map">
+    <div class="group-head">
+      <h2 class="group-title"><span class="group-num">02</span> Интерактивные карты</h2>
+      <span class="group-note">9 карт · Leaflet / OSM</span>
+    </div>
+    <div class="map-grid">
+      <a class="map-card card-link" data-kind="map" href="BCI — интерактивная карта.html">
+        <span class="map-code">BCI</span><span class="map-body"><span class="map-title">BCI 5TC</span><span class="map-sub">Capesize · 5 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="BPI  — интерактивная карта.html">
+        <span class="map-code">BPI</span><span class="map-body"><span class="map-title">BPI 4TC</span><span class="map-sub">Panamax · 4 маршрута</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="BSI  — интерактивная карта.html">
+        <span class="map-code">BSI</span><span class="map-body"><span class="map-title">BSI 10TC</span><span class="map-sub">Supramax · 10 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="BHSI — интерактивная карта.html">
+        <span class="map-code">BHSI</span><span class="map-body"><span class="map-title">BHSI 7TC</span><span class="map-sub">Handysize · 7 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="WCI — интерактивная карта.html">
+        <span class="map-code">WCI</span><span class="map-body"><span class="map-title">World Container Index</span><span class="map-sub">Drewry · 8 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="SCFI — интерактивная карта.html">
+        <span class="map-code">SCFI</span><span class="map-body"><span class="map-title">Shanghai Containerized Freight Index</span><span class="map-sub">14 направлений</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="FBX — интерактивная карта.html">
+        <span class="map-code">FBX</span><span class="map-body"><span class="map-title">Freightos Baltic Index</span><span class="map-sub">12 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="ERAI West — интерактивная карта.html">
+        <span class="map-code">ERAI-W</span><span class="map-body"><span class="map-title">ERAI West</span><span class="map-sub">Китай → Европа · 8 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="map-card card-link" data-kind="map" href="ERAI East — интерактивная карта.html">
+        <span class="map-code">ERAI-E</span><span class="map-body"><span class="map-title">ERAI East</span><span class="map-sub">Европа → Китай · 8 маршрутов</span></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>RightNow · справочники по ВЭД · 2026</span>
+    <span>Личный каталог · <a href="Сервисы.html">сервисы</a></span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var cards = document.querySelectorAll('.card-link');
+  var groups = document.querySelectorAll('.group');
+  var chips = document.querySelectorAll('.chip');
+  var filter = 'all';
+
+  function apply() {
+    var query = (q.value || '').toLowerCase().trim();
+    var visible = 0, i, j;
+
+    for (i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var kind = card.getAttribute('data-kind');
+      var ok = (filter === 'all' || kind === filter);
+      if (ok && query) ok = card.textContent.toLowerCase().indexOf(query) !== -1;
+
+      if (ok) {
+        card.className = card.className.replace(/\s*is-hidden/g, '');
+        visible++;
+      } else if (card.className.indexOf('is-hidden') === -1) {
+        card.className += ' is-hidden';
+      }
+    }
+
+    for (j = 0; j < groups.length; j++) {
+      var group = groups[j];
+      var any = group.querySelectorAll('.card-link:not(.is-hidden)').length;
+      if (query && any === 0) {
+        if (group.className.indexOf('is-hidden') === -1) group.className += ' is-hidden';
+      } else {
+        group.className = group.className.replace(/\s*is-hidden/g, '');
+      }
+    }
+
+    count.textContent = 'Показано: ' + visible + ' из ' + cards.length;
+  }
+
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () {
+      filter = this.getAttribute('data-filter');
+      for (var j = 0; j < chips.length; j++) chips[j].className = chips[j].className.replace(' is-active', '');
+      this.className += ' is-active';
+      apply();
+    });
+  }
+
+  q.addEventListener('input', apply);
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== q) {
+      ev.preventDefault();
+      q.focus();
+    }
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

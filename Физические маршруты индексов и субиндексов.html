@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Личная энциклопедическая справка: физические маршруты индексов и субиндексов — BCI, BPI, BSI, BHSI, WCI, SCFI, FBX, ERAI.">
+<title>Физические маршруты индексов и субиндексов: сводная справка — RightNow</title>
+<style>
+:root{
+  --bg:#0a0b0e;
+  --panel:#111318;
+  --line:#232733;
+  --text:#e8eaf0;
+  --muted:#98a1b3;
+  --accent:#9945FF;
+  --accent-2:#2DE1C2;
+  --warn:#f0b24a;
+  --radius:16px;
+  --topbar-h:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(153,69,255,.16), transparent 60%),
+    radial-gradient(700px 460px at 100% 0, rgba(45,225,194,.09), transparent 55%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1140px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.logo{display:block;width:80px;height:80px;object-fit:contain;border-radius:14px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em;color:var(--text)}
+.brand-meta{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:10px}
+.progress{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.print-btn{font:inherit;font-size:12px;color:var(--text);background:#151821;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:30px 22px 70px}
+.kicker{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-2)}
+.page-title{margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.lead{margin:0;max-width:880px;font-size:18px;color:#cfd5e1}
+.note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);font-size:14px;color:#d7dbe6}
+.note strong{color:var(--text)}
+.search-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.search-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.search-panel input{flex:1 1 260px;min-width:0;font:inherit;font-size:14px;color:var(--text);background:#0f1218;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.search-panel input::placeholder{color:#6f7787}
+.search-panel input:focus{border-color:var(--accent)}
+#found{font-size:12px;color:var(--muted);white-space:nowrap}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.filter-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.filter-btn{font:inherit;font-size:12px;color:var(--muted);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.filter-btn:hover{color:var(--text);border-color:rgba(153,69,255,.6)}
+.filter-btn.is-active{color:#0a0b0e;background:var(--accent-2);border-color:var(--accent-2);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;text-decoration:none}
+.toc a:hover{color:var(--text);border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.1)}
+
+section{scroll-margin-top:calc(var(--topbar-h) + 18px)}
+article[id],.glossary-item[id]{scroll-margin-top:calc(var(--topbar-h) + 20px)}
+.section-title{margin:44px 0 6px;font-size:clamp(22px,2.5vw,29px);letter-spacing:-.01em;line-height:1.2}
+.section-sub{margin:0 0 12px;max-width:880px;color:var(--muted);font-size:14px}
+.subhead{margin:28px 0 8px;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.hint{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.small-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+
+.table-wrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1120px;font-size:13px}
+caption{text-align:left}
+thead th{background:#161a23;color:var(--text);text-align:left;font-weight:600;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody th,tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+tbody th{font-weight:600;color:var(--text)}
+tbody td{color:#cfd5e1}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+tbody tr:hover{background:rgba(153,69,255,.08)}
+tbody th a{color:var(--text);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.3)}
+tbody th a:hover{color:var(--accent-2);border-color:var(--accent-2)}
+.table-compact table{min-width:780px}
+.table-compact th,.table-compact td{padding:8px 10px}
+
+.family{margin-top:46px}
+.family > .section-title{margin-top:0}
+.family-intro{margin:0 0 12px;color:var(--muted);font-size:14px;max-width:880px}
+.basket-box{padding:12px 14px;border:1px solid rgba(45,225,194,.28);border-radius:12px;background:rgba(45,225,194,.05);font-size:13px;color:#d7dbe6;margin-top:12px}
+.basket-box strong{color:var(--accent-2)}
+.card{margin-top:20px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sec-idx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.12em;color:var(--accent-2);text-transform:uppercase}
+.entry-title{margin:2px 0 3px;font-size:clamp(20px,2.2vw,25px);line-height:1.22;letter-spacing:-.01em}
+.what{margin:12px 0 0;font-size:15px}
+.what strong{color:var(--text)}
+.dist-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(45,225,194,.4);border-radius:999px;background:rgba(45,225,194,.07);color:var(--accent-2);font-size:12px;font-weight:600;white-space:nowrap}
+.entry-tags{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.entry-tags b{color:var(--text);font-weight:600}
+.done{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent-2)}
+.done input:checked + span{color:var(--accent-2)}
+.block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.block-title{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:11.5px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.block-title::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.block.key .block-title{color:var(--accent-2)}
+.block.key .block-title::before{background:var(--accent-2)}
+.block.warn{padding:10px 12px;border:1px solid rgba(240,178,74,.28);border-radius:12px;background:rgba(240,178,74,.06)}
+.block.warn .block-title{color:#f5c56d}
+.block.warn .block-title::before{background:var(--warn)}
+.block p{margin:0}
+.block ul{margin:0;padding-left:20px}
+.block li{margin:3px 0}
+code{padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.05);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em;white-space:normal}
+.entry-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;margin:12px 0 0;padding:0}
+.glossary-item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.glossary-item dt{font-weight:700;font-size:14px;line-height:1.3;color:var(--text)}
+.glossary-item dd{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+
+.source-list{margin:10px 0 0;padding-left:22px}
+.source-list li{margin:6px 0;font-size:14px}
+.source-list a{word-break:break-word}
+.footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.footer p{margin:0 0 8px}
+.is-hidden{display:none !important}
+details.registry{margin-top:12px}
+details.registry summary{cursor:pointer;font-size:14px;color:var(--accent-2);padding:8px 0}
+
+@media (max-width:640px){
+  :root{--topbar-h:72px}
+  .topbar-inner{padding:8px 14px}
+  .logo{width:56px;height:56px}
+  .brand-name{font-size:18px}
+  .brand-meta{font-size:9.5px}
+  .wrap{padding:22px 14px 48px}
+  .card{padding:18px 16px;border-radius:14px}
+  .lead{font-size:16px}
+  #found{white-space:normal}
+  .glossary-grid{grid-template-columns:1fr}
+  .entry-actions{align-items:flex-start}
+}
+@media (max-width:520px){
+  .progress{display:none}
+}
+@media print{
+  :root{--bg:#ffffff;--panel:#ffffff;--line:#b9b9b9;--text:#111111;--muted:#555555;--accent:#5b2ea6;--accent-2:#0e6e63}
+  html{scroll-behavior:auto}
+  body{background:#fff !important;color:#111}
+  .topbar,.no-print,.toc,.done,.progress,.search-panel,.filter-row,.skip{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card{border:1px solid #999;background:#fff;box-shadow:none;padding:14px 16px;break-inside:auto}
+  .note,.basket-box,.glossary-item{background:#fff;border-color:#bbb}
+  .block.warn{background:#fff;border-color:#999}
+  .table-wrap{overflow:visible;border-color:#999}
+  table{min-width:0;font-size:8.5pt}
+  thead th{background:#eee !important;color:#111}
+  tbody th,tbody td{color:#111}
+  a{color:#111;text-decoration:none}
+  .block-title{color:#111 !important}
+  .block-title::before{background:#111 !important}
+  .page-title{font-size:26pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div class="brand-text">
+        <h1 class="brand-name">RightNow</h1>
+        <span class="brand-meta">личная энциклопедия · маршруты</span>
+      </div>
+    </div>
+    <div class="tools no-print">
+      <span class="progress" id="progress" aria-live="polite">изучено 0 из 76</span>
+      <button class="print-btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="kicker">Личное пользование · справочное издание</p>
+  <h2 class="page-title">Физические маршруты индексов и субиндексов: сводная справка</h2>
+  <p class="lead">Энциклопедический разбор маршрутов, из которых собираются BDI, WCI, SCFI, FBX и ERAI: код, тип судна, корзина, расстояние, цепочка акваторий, проливы, каналы, порты и промежуточные точки.</p>
+
+  <div class="note">
+    <strong>Как читать справку.</strong> Каждая карточка — физический маршрут: код → расшифровка → судно и корзина → расстояние → цепочка «порт → море → пролив → канал → порт» → акватории → промежуточные порты. Расстояния — расчётная оценка по кратчайшему коммерческому морскому пути (±5–10%, <code>1 морская миля = 1,852 км</code>); это не данные биржи. Для альтернативных путей указан основной вариант. Для ERAI расстояние дано только по железной дороге, в километрах.
+  </div>
+
+  <div class="search-panel no-print">
+    <label class="search-label" for="q">Поиск</label>
+    <input id="q" type="search" placeholder="Например: C10, Suez, Панама, Хьюстон, HS5, ERAI…" autocomplete="off">
+    <span id="found" aria-live="polite">Маршрутов: 76</span>
+  </div>
+
+  <div class="filter-row no-print" role="group" aria-label="Фильтр по семействам">
+    <span class="filter-label">Семейство:</span>
+    <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+    <button type="button" class="filter-btn" data-filter="bci">BCI 5TC</button>
+    <button type="button" class="filter-btn" data-filter="bpi">BPI 4TC</button>
+    <button type="button" class="filter-btn" data-filter="bsi">BSI 10TC</button>
+    <button type="button" class="filter-btn" data-filter="bhsi">BHSI 7TC</button>
+    <button type="button" class="filter-btn" data-filter="wci">WCI</button>
+    <button type="button" class="filter-btn" data-filter="scfi">SCFI</button>
+    <button type="button" class="filter-btn" data-filter="fbx">FBX</button>
+    <button type="button" class="filter-btn" data-filter="erai">ERAI</button>
+  </div>
+
+  <nav class="toc" aria-label="Разделы справки">
+    <a href="#registry">Сводный реестр</a>
+    <a href="#family-bci">BCI 5TC</a>
+    <a href="#family-bpi">BPI 4TC</a>
+    <a href="#family-bsi">BSI 10TC</a>
+    <a href="#family-bhsi">BHSI 7TC</a>
+    <a href="#family-wci">WCI</a>
+    <a href="#family-scfi">SCFI</a>
+    <a href="#family-fbx">FBX</a>
+    <a href="#family-erai">ERAI</a>
+    <a href="#glossary">Глоссарий</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="registry" aria-labelledby="registry-title">
+    <h2 class="section-title" id="registry-title">Сводный реестр</h2>
+    <p class="section-sub">Все 76 физических маршрутов в одном списке: семейство, код, название, тип судна, ориентировочная протяжённость. Ссылка на коде ведёт к подробной карточке.</p>
+    <details class="registry" open>
+      <summary>Показать / скрыть таблицу 76 маршрутов</summary>
+      <div class="table-wrap" role="region" aria-label="Сводный реестр физических маршрутов" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Семейство</th>
+              <th scope="col">Код</th>
+              <th scope="col">Маршрут</th>
+              <th scope="col">Судно</th>
+              <th scope="col">Мили</th>
+              <th scope="col">Км</th>
+            </tr>
+          </thead>
+          <tbody id="registry-body"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="family" id="family-bci" data-family-block="bci" aria-labelledby="family-bci-title">
+    <h2 class="section-title" id="family-bci-title">BCI 5TC — Capesize (5 маршрутов)</h2>
+    <p class="family-intro">BCI (Baltic Capesize Index) — субиндекс BDI для судов Capesize. Корзина 5TC — пять тайм-чартерных маршрутов. Веса: C8 — 15%, C9 — 12,5%, C10 — 35%, C14 — 25%, C16 — 12,5%.</p>
+    <div class="basket-box"><strong>Как устроена корзина BCI 5TC.</strong> Взвешенная сумма C8×0,15 + C9×0,125 + C10×0,35 + C14×0,25 + C16×0,125; для перевода в пункты BCI применяется коэффициент 0,11026. Один маршрут 5TC — это TCE, $/сутки.</div>
+    <div id="routes-bci" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-bpi" data-family-block="bpi" aria-labelledby="family-bpi-title">
+    <h2 class="section-title" id="family-bpi-title">BPI 4TC — Panamax (4 маршрута)</h2>
+    <p class="family-intro">BPI (Baltic Panamax Index) — субиндекс BDI для балкеров Panamax / Kamsarmax. Корзина 4TC: P1A, P2A, P3A, P4. В BDI вес BPI — 30%.</p>
+    <div class="basket-box"><strong>Как устроена корзина BPI 4TC.</strong> Среднее четырёх тайм-чартерных маршрутов P1A, P2A, P3A и P4. Веса и процедура округления — по методике Baltic Exchange; в композит BDI BPI входит с весом 30%.</div>
+    <div id="routes-bpi" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-bsi" data-family-block="bsi" aria-labelledby="family-bsi-title">
+    <h2 class="section-title" id="family-bsi-title">BSI 10TC — Supramax (10 маршрутов)</h2>
+    <p class="family-intro">BSI (Baltic Supramax Index) — субиндекс BDI для судов Supramax / Ultramax. Корзина 10TC: S1B, S1C, S2, S3, S4A, S4B, S5, S8, S9, S10. В BDI вес BSI — 30%.</p>
+    <div class="basket-box"><strong>Как устроена корзина BSI 10TC.</strong> Взвешенная сумма десяти маршрутов; веса различаются и публикуются Baltic Exchange. В сводной таблице и карточках указан состав корзины, а не пересчёт весов — сверяйте актуальную методику.</div>
+    <div id="routes-bsi" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-bhsi" data-family-block="bhsi" aria-labelledby="family-bhsi-title">
+    <h2 class="section-title" id="family-bhsi-title">BHSI 7TC — Handysize (7 маршрутов)</h2>
+    <p class="family-intro">BHSI (Baltic Handysize Index) — самостоятельный индекс Baltic Exchange для Handysize; в композит BDI не входит. Корзина 7TC: HS1–HS7.</p>
+    <div class="basket-box"><strong>Как устроена корзина BHSI 7TC.</strong> Веса BHSI: HS1 12,5%, HS2 12,5%, HS3 12,5%, HS4 12,5%, HS5 20%, HS6 20%, HS7 10%. BHSI не участвует в расчёте BDI.</div>
+    <div id="routes-bhsi" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-wci" data-family-block="wci" aria-labelledby="family-wci-title">
+    <h2 class="section-title" id="family-wci-title">WCI — 8 маршрутов Drewry</h2>
+    <p class="family-intro">WCI (World Container Index) — восемь маршрутных оценок за 40-футовый контейнер (USD/FEU) и композит. Основной путь для азиатско-европейских маршрутов — через Суэцкий канал; для Азии — США — через Панамский канал.</p>
+    <div id="routes-wci" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-scfi" data-family-block="scfi" aria-labelledby="family-scfi-title">
+    <h2 class="section-title" id="family-scfi-title">SCFI — 14 направлений Шанхая</h2>
+    <p class="family-intro">SCFI (Shanghai Containerized Freight Index) — экспортные спотовые ставки из Шанхая. В публикации 13–15 направлений; ниже 14 действующих строк, большинство — USD/TEU, направления США — USD/FEU.</p>
+    <div id="routes-scfi" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-fbx" data-family-block="fbx" aria-labelledby="family-fbx-title">
+    <h2 class="section-title" id="family-fbx-title">FBX — 12 морских маршрутов Freightos</h2>
+    <p class="family-intro">FBX (Freightos Baltic Index) — 12 ключевых морских контейнерных маршрутов, USD/FEU. Нумерация FBX01–FBX26 с пропусками: так устроен публичный список Freightos.</p>
+    <div id="routes-fbx" class="route-list"></div>
+  </section>
+
+  <section class="family" id="family-erai" data-family-block="erai" aria-labelledby="family-erai-title">
+    <h2 class="section-title" id="family-erai-title">ERAI — 16 физических железнодорожных маршрутов</h2>
+    <p class="family-intro">ERAI (Index1520) — 16 физических маршрутов: 2 выхода из Казахстана (Достык, Алтынколь) × 4 входа в Европу (Брест, Малашевичи, Дорогуск, Славкув) × 2 направления. Это 8 западных маршрутов (Китай → Европа) и 8 восточных (Европа → Китай). Расстояния — по железной дороге, в километрах.</p>
+    <div class="basket-box"><strong>Оговорка по ERAI.</strong> Стоимость расстояния — ориентировочная по маршруту через Казахстан, Россию и Беларусь; пункты входа приняты как репрезентативная номенклатура Index1520. Точный список погранпереходов и расстояния сверяйте в методологии Index1520.</div>
+    <div id="routes-erai" class="route-list"></div>
+  </section>
+
+  <section id="glossary" aria-labelledby="glossary-title">
+    <h2 class="section-title" id="glossary-title">Глоссарий</h2>
+    <p class="section-sub">Термины для чтения карточек. Английские оригиналы — в скобках.</p>
+    <dl class="glossary-grid">
+      <div class="glossary-item" id="term-tc"><dt>TC — Time Charter (тайм-чартер)</dt><dd>Аренда судна на время: судовладелец получает плату за сутки, фрахтователь использует судно. В индексах Baltic Exchange «TC» — ставка по условиям тайм-чартера.</dd></div>
+      <div class="glossary-item" id="term-tce"><dt>TCE — Time Charter Equivalent</dt><dd>Тайм-чартерный эквивалент: ставка в <code>$/сутки</code>, к которой приводят фрахт рейса после вычета рейсовых расходов и деления на дни.</dd></div>
+      <div class="glossary-item" id="term-feu"><dt>FEU — Forty-foot Equivalent Unit</dt><dd>40-футовый контейнер. Ставки WCI, FBX и часть SCFI считаются за FEU.</dd></div>
+      <div class="glossary-item" id="term-teu"><dt>TEU — Twenty-foot Equivalent Unit</dt><dd>20-футовый контейнер. SCFI — в основном <code>USD/TEU</code>; 1 FEU = 2 TEU по вместимости, но ставка за FEU не равна двум ставкам TEU.</dd></div>
+      <div class="glossary-item" id="term-nvocc"><dt>NVOCC — Non-Vessel Operating Common Carrier</dt><dd>Несудовой перевозчик: покупает места у линий и продаёт перевозку. Опрошенные WCI — экспедиторы и NVOCC.</dd></div>
+      <div class="glossary-item" id="term-iosco"><dt>IOSCO — International Organization of Securities Commissions</dt><dd>Стандарты для бенчмарков; FBX сертифицирован по IOSCO.</dd></div>
+      <div class="glossary-item" id="term-cme"><dt>CME — Chicago Mercantile Exchange</dt><dd>Чикагская товарная биржа; фрахтовые фьючерсы на FBX.</dd></div>
+      <div class="glossary-item" id="term-sgx"><dt>SGX — Singapore Exchange</dt><dd>Сингапурская биржа; фрахтовые деривативы на FBX.</dd></div>
+      <div class="glossary-item" id="term-baf"><dt>BAF — Bunker Adjustment Factor</dt><dd>Топливная надбавка, меняющаяся с ценой бункера (VLSFO / MGO).</dd></div>
+      <div class="glossary-item" id="term-vlsfo"><dt>VLSFO — Very Low Sulphur Fuel Oil</dt><dd>Судовое топливо с очень низким содержанием серы (≤0,50% S).</dd></div>
+      <div class="glossary-item" id="term-mgo"><dt>MGO — Marine Gas Oil</dt><dd>Морской газойль; дистиллятное судовое топливо.</dd></div>
+      <div class="glossary-item" id="term-fax"><dt>FAX — Freightos Air Index</dt><dd>Авиационный индекс Freightos, <code>USD/кг</code>; отдельный продукт, не субиндекс FBX.</dd></div>
+      <div class="glossary-item" id="term-backhaul"><dt>backhaul — бэкхол</dt><dd>Обратное направление; обычно ставка ниже, чем в «голову» (headhaul).</dd></div>
+      <div class="glossary-item" id="term-dry-bulk"><dt>dry bulk — сухие массовые грузы</dt><dd>Уголь, железная руда, зерно, удобрения; сегмент балкерных перевозок.</dd></div>
+      <div class="glossary-item" id="term-baskets"><dt>5TC / 4TC / 10TC / 7TC — корзины</dt><dd>Число перед TC — количество маршрутов в корзине: BCI 5TC, BPI 4TC, BSI 10TC, BHSI 7TC.</dd></div>
+      <div class="glossary-item" id="term-route-codes"><dt>C- / P- / S-коды — коды маршрутов Baltic Exchange</dt><dd>C — Capesize, P — Panamax, S — Supramax. Пример: C5 — Западная Австралия → Циндао; C3 — Тубаран → Циндао. Полный перечень — в Baltic Exchange Methodology.</dd></div>
+      <div class="glossary-item" id="term-delivery"><dt>delivery / redelivery (доставка / редиливери)</dt><dd>Диапазон портов, где судно принимается в тайм-чартер и где возвращается судовладельцу. У многих маршрутов Baltic Exchange это не один порт, а район.</dd></div>
+      <div class="glossary-item" id="term-round"><dt>round voyage — круговой рейс</dt><dd>Рейс с возвращением в исходный географический диапазон; встречается у C8, C10, P1A, P3A и др.</dd></div>
+      <div class="glossary-item" id="term-trip"><dt>trip — рейс в одну сторону</dt><dd>Тайм-чартерный рейс с доставкой в одном районе и редиливери в другом.</dd></div>
+      <div class="glossary-item" id="term-laycan"><dt>laydays / cancelling (laycan)</dt><dd>Окно, в которое судно должно быть подано под погрузку; опоздание может дать право на отмену рейса.</dd></div>
+      <div class="glossary-item" id="term-dwt"><dt>DWT — Deadweight Tonnage</dt><dd>Дедвейт: полная грузоподъёмность судна в тоннах, включая груз, бункер и запасы.</dd></div>
+      <div class="glossary-item" id="term-composite"><dt>Composite — композит</dt><dd>Сводный индекс семейства; не равен ставке по вашей строке — смотрите методику и веса.</dd></div>
+    </dl>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 class="section-title" id="sources-title">Источники и методология</h2>
+    <p class="section-sub">Первоисточники, по которым сверялись коды, маршруты, единицы и состав корзин. Дата сборки: 28.12.2026.</p>
+    <ol class="source-list">
+      <li><a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices</a> — формулы BDI, BCI, BPI, BSI, BHSI.</li>
+      <li><a href="https://www.balticexchange.com/en/data-services/routes.html" target="_blank" rel="noopener">Baltic Exchange — Interactive Map of Routes</a> — описания C-, P-, S-, HS-маршрутов.</li>
+      <li><a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry — World Container Index</a> — 8 маршрутов WCI.</li>
+      <li><a href="https://www.sse.net.cn/index/singleIndex?indexType=scfi" target="_blank" rel="noopener">Shanghai Shipping Exchange — SCFI</a> — направления SCFI.</li>
+      <li><a href="https://app.terminal.freightos.com/fbx?ticker=FBX&amp;frequency=%22weekly%22" target="_blank" rel="noopener">Freightos Terminal — FBX</a> — 12 маршрутов FBX.</li>
+      <li><a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a> — 16 физических маршрутов и направления ERAI.</li>
+      <li><a href="https://www.oilpriceapi.com/" target="_blank" rel="noopener">OilPriceAPI</a> — сопутствующие котировки сырья и топлива.</li>
+    </ol>
+    <p class="small-note">Расстояния — справочная оценка по открытым морским калькуляторам и схемам маршрутов, не официальные данные Baltic Exchange, Drewry, SSE, Freightos или Index1520. Для маршрутов типа time charter (диапазоны доставки) приведён ориентир для характерного плеча.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Правовая оговорка.</strong> Личная справочная. Это не официальный документ, не юридическая и не финансовая консультация и не оферта. Данные взяты из открытых источников и могут меняться.</p>
+    <p>Названия индексов, сервисов и товарные знаки принадлежат их правообладателям; памятка с ними не связана. По вопросам правообладателей: info@rightnow-finance.ru.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROUTES = [
+    /* ===== BCI 5TC — Capesize ===== */
+    {id:'c8', family:'bci', group:'BCI 5TC', code:'C8', vessel:'Capesize 182 000 dwt', basket:'BCI 5TC · вес 15%', name:'Гибралтар–Гамбург: трансатлантический круг (Gibraltar–Hamburg transatlantic round voyage)', nm:9000,
+      desc:'Тайм-чартерный маршрут BCI: доставка в диапазоне Гибралтар–Гамбург, трансатлантический круг через США/Канаду, редиливери в том же диапазоне.',
+      chain:'Гибралтар / Хамбург → Атлантический океан → США (Хьюстон, Новый Орлеан, Норфолк, Саванна) или река Св. Лаврентия (Монреаль) → Атлантический океан → Гибралтар / Хамбург',
+      waters:'Атлантический океан, Бискайский залив, Ла-Манш, Северное море, Мексиканский залив; Гибралтарский пролив, Флоридский пролив',
+      ports:'Гибралтар, Алхесирас, Лас-Пальмас, Галифакс, Хьюстон, Новый Орлеан, Норфолк, Саванна, Монреаль, Роттердам, Гамбург'},
+    {id:'c9', family:'bci', group:'BCI 5TC', code:'C9', vessel:'Capesize 182 000 dwt', basket:'BCI 5TC · вес 12,5%', name:'Амстердам–Роттердам–Антверпен / Пассеро → Китай–Япония (ARA–Passero trip to China–Japan)', nm:10500,
+      desc:'Тайм-чартерный маршрут BCI: из диапазона ARA (Амстердам–Роттердам–Антверпен) или через мыс Пассеро (Сицилия) рейс в Китай–Японию; основной путь — Суэцким каналом.',
+      chain:'Амстердам / Роттердам / Антверпен → Северное море → Ла-Манш → Атлантика → Гибралтарский пролив → Средиземное море → Суэцкий канал → Красное море → Баб-эль-Мандебский пролив → Аденский залив → Аравийское море → Индийский океан → Малаккский пролив → Сингапурский пролив → Южно-Китайское море → Восточно-Китайское море → Циндао / Шанхай / Иокогама',
+      waters:'Северное море, Атлантический океан, Средиземное море, Красное море, Аденский залив, Аравийское море, Индийский океан, Южно-Китайское море, Восточно-Китайское море; Суэцкий канал, Баб-эль-Мандебский пролив, Малаккский пролив, Сингапурский пролив',
+      ports:'Роттердам, Антверпен, Амстердам, Гибралтар, Порт-Саид, Джидда, Джибути, Сингапур, Циндао, Шанхай, Иокогама, Токио'},
+    {id:'c10', family:'bci', group:'BCI 5TC', code:'C10', vessel:'Capesize 182 000 dwt', basket:'BCI 5TC · вес 35%', name:'Китай–Япония: транстихоокеанский круг (China–Japan transpacific round voyage)', nm:11000,
+      desc:'Тайм-чартерный маршрут BCI: из диапазона Китай–Япония транстихоокеанский круг через западное побережье Северной Америки с редиливери в Китае–Японии.',
+      chain:'Циндао / Шанхай / Иокогама → Восточно-Китайское море → Тихий океан → западное побережье США (Лос-Анджелес, Лонг-Бич, Сиэтл) → Тихий океан → Циндао / Шанхай / Иокогама',
+      waters:'Восточно-Китайское море, Тихий океан, Калифорнийский залив; Корейский пролив и Сангарский пролив — варианты выхода',
+      ports:'Шанхай, Циндао, Иокогама, Лос-Анджелес, Лонг-Бич, Сиэтл, Ванкувер'},
+    {id:'c14', family:'bci', group:'BCI 5TC', code:'C14', vessel:'Capesize 182 000 dwt', basket:'BCI 5TC · вес 25%', name:'Циндао: круг через Бразилию (Qingdao round voyage via Brazil)', nm:22000,
+      desc:'Тайм-чартерный маршрут BCI: доставка в Циндао (возможна ретроспектива до 15 суток после отхода), круг через Бразилию, редиливери в Китае–Японии. Основной путь — мыс Доброй Надежды.',
+      chain:'Циндао → Южно-Китайское море → Малаккский пролив → Сингапурский пролив → Индийский океан → мыс Доброй Надежды → Южная Атлантика → Бразилия (Тубаран, Итагуаи, Понту-да-Мадейра) → Южная Атлантика → мыс Доброй Надежды → Индийский океан → Малаккский пролив → Южно-Китайское море → Китай–Япония',
+      waters:'Южно-Китайское море, Индийский океан, Южная Атлантика; Малаккский и Сингапурский проливы; мыс Доброй Надежды; залив Сан-Себастьян (вариант)',
+      ports:'Циндао, Сингапур, Тубаран, Итагуаи, Рио-де-Жанейро, Кейптаун (вариант), Иокогама'},
+    {id:'c16', family:'bci', group:'BCI 5TC', code:'C16', vessel:'Capesize 182 000 dwt', basket:'BCI 5TC · вес 12,5%', name:'Северный Китай–Южная Япония: рейс через Австралию (North China–South Japan trip via Australia)', nm:7500,
+      desc:'Тайм-чартерный маршрут BCI: доставка в диапазоне Северный Китай–Южная Япония, рейс через Австралию, Индонезию или западное побережье США; в справке основной вариант — через Австралию.',
+      chain:'Циндао / Шанхай / Иокогама → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Сингапурский пролив → Индийский океан → Западная Австралия (Порт-Хедленд, Дампир) → обратно → Китай–Япония',
+      waters:'Восточно-Китайское и Южно-Китайское моря, Индийский океан; Малаккский и Сингапурский проливы; Зондский (вариант через Индонезию), Тихий океан (вариант через США)',
+      ports:'Циндао, Шанхай, Иокогама, Сингапур, Порт-Хедленд, Дампир, Ньюкасл (вариант), Лонг-Бич (вариант)'},
+
+    /* ===== BPI 4TC — Panamax ===== */
+    {id:'p1a', family:'bpi', group:'BPI 4TC', code:'P1A', vessel:'Panamax / Kamsarmax 82 500 dwt', basket:'BPI 4TC · 1 из 4', name:'Skaw–Gibraltar: трансатлантический круг (Skaw–Gibraltar transatlantic round voyage)', nm:9000,
+      desc:'Тайм-чартерный маршрут BPI: доставка в диапазоне Скаген–Гибралтар, трансатлантический круг через США/Канаду, редиливери в том же диапазоне.',
+      chain:'Скаген / Роттердам / Гибралтар → Ла-Манш → Атлантический океан → порты восточного побережья США и Мексиканского залива (Нью-Йорк, Норфолк, Хьюстон, Новый Орлеан) → Атлантический океан → Скаген / Гибралтар',
+      waters:'Северное море, Ла-Манш, Атлантический океан, Мексиканский залив; Гибралтарский пролив, Бискайский залив',
+      ports:'Скаген, Амстердам, Роттердам, Антверпен, Гибралтар, Нью-Йорк, Норфолк, Хьюстон, Новый Орлеан'},
+    {id:'p2a', family:'bpi', group:'BPI 4TC', code:'P2A', vessel:'Panamax / Kamsarmax 82 500 dwt', basket:'BPI 4TC · 1 из 4', name:'Skaw–Gibraltar → Тайвань–Япония (Skaw–Gibraltar trip to Taiwan–Japan)', nm:16500,
+      desc:'Доставка в Скаген–Гибралтар, рейс через восточное побережье Южной Америки, Мексиканский залив или восточное побережье США в Тайвань–Японию. Основной вариант в справке — через ECSA (Бразилия).',
+      chain:'Скаген / Гибралтар → Атлантика → Бразилия (Сантус, Рио-де-Жанейро) → Южная Атлантика → мыс Доброй Надежды → Индийский океан → Малаккский пролив → Южно-Китайское море → Тайвань–Япония (Гаосюн, Токио, Иокогама)',
+      waters:'Атлантический океан, Южная Атлантика, Индийский океан, Южно-Китайское море, Восточно-Китайское море; мыс Доброй Надежды; Малаккский пролив',
+      ports:'Гибралтар, Лас-Пальмас, Сантус, Рио-де-Жанейро, Кейптаун, Сингапур, Гаосюн, Иокогама'},
+    {id:'p3a', family:'bpi', group:'BPI 4TC', code:'P3A', vessel:'Panamax / Kamsarmax 82 500 dwt', basket:'BPI 4TC · 1 из 4', name:'Япония–Южная Корея: транстихоокеанский круг (Japan–South Korea transpacific round voyage)', nm:9500,
+      desc:'Тайм-чартерный круг из Японии–Южной Кореи через Тихий океан (западное побережье США/Канады) обратно.',
+      chain:'Иокогама / Пусан → Восточно-Китайское море → Тихий океан → Лонг-Бич / Лос-Анджелес / Сиэтл → Тихий океан → Иокогама / Пусан',
+      waters:'Тихий океан, Восточно-Китайское море, Японское море (вариант); Сангарский пролив (вариант)',
+      ports:'Иокогама, Токио, Пусан, Шанхай (вариант), Лонг-Бич, Лос-Анджелес, Сиэтл, Ванкувер'},
+    {id:'p4', family:'bpi', group:'BPI 4TC', code:'P4', vessel:'Panamax / Kamsarmax 82 500 dwt', basket:'BPI 4TC · 1 из 4', name:'Дальний Восток / Северная Пацифика / Австралия → Skaw–Passero (Far East/NoPac–Australia trip to Skaw–Passero)', nm:11000,
+      desc:'Доставка на Дальнем Востоке, в Северной Пацифике или Австралии, рейс в Скаген–Пассеро (Средиземноморье / Северная Европа); основной путь — через Суэц.',
+      chain:'Шанхай / Циндао / Сингапур → Малаккский пролив → Индийский океан → Баб-эль-Мандебский пролив → Красное море → Суэцкий канал → Средиземное море → Мессинский пролив / Пассеро → Гибралтарский пролив → Атлантика → Скаген',
+      waters:'Южно-Китайское море, Индийский океан, Красное море, Средиземное море, Атлантический океан; Суэцкий канал, Баб-эль-Мандебский пролив, Малаккский пролив, Гибралтарский пролив',
+      ports:'Шанхай, Циндао, Сингапур, Коломбо, Джибути, Порт-Саид, Пирей, Гибралтар, Скаген'},
+
+    /* ===== BSI 10TC — Supramax ===== */
+    {id:'s1b', family:'bsi', group:'BSI 10TC', code:'S1B', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Чанаккале → Китай–Южная Корея (Canakkale trip via Med or Black Sea to China–South Korea)', nm:8500,
+      desc:'Supramax-маршрут: доставка у Чанаккале (Дарданеллы), рейс через Средиземное море (основной вариант) в Китай–Южную Корею; возможен вариант через Чёрное море.',
+      chain:'Чанаккале → Дарданеллы → Эгейское море → Средиземное море → Суэцкий канал → Красное море → Баб-эль-Мандебский пролив → Индийский океан → Малаккский пролив → Сингапур → Южно-Китайское море → Восточно-Китайское море → Циндао / Шанхай / Пусан',
+      waters:'Эгейское, Средиземное, Красное, Южно-Китайское, Восточно-Китайское моря, Индийский океан; Дарданеллы, Суэцкий канал, Баб-эль-Мандебский пролив, Малаккский пролив',
+      ports:'Чанаккале, Пирей, Порт-Саид, Джидда, Сингапур, Шанхай, Циндао, Пусан'},
+    {id:'s1c', family:'bsi', group:'BSI 10TC', code:'S1C', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Мексиканский залив США → Китай–Южная Япония (US Gulf trip to China–South Japan)', nm:10500,
+      desc:'Supramax-маршрут: доставка в портах Мексиканского залива США и рейс через Панамский канал в Китай–Южную Японию.',
+      chain:'Хьюстон / Новый Орлеан → Мексиканский залив → Юкатанский пролив → Карибское море → Панамский канал → Тихий океан → Гонолулу (бункер, вариант) → Восточно-Китайское море → Шанхай / Циндао / Иокогама',
+      waters:'Мексиканский залив, Карибское море, Тихий океан, Восточно-Китайское море; Юкатанский пролив, Панамский канал',
+      ports:'Хьюстон, Новый Орлеан, Мобил, Бальбоа, Панама, Гонолулу, Шанхай, Циндао, Иокогама'},
+    {id:'s2', family:'bsi', group:'BSI 10TC', code:'S2', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Северный Китай: австралийский или тихоокеанский круг (North China one Australian or Pacific round voyage)', nm:7500,
+      desc:'Supramax-маршрут: доставка в Северном Китае (Шанхай–Далянь), один австралийский или тихоокеанский круг, редиливери в Северном Китае.',
+      chain:'Шанхай / Циндао / Далянь → Южно-Китайское море → Малаккский пролив → Индийский океан → Западная Австралия (Порт-Хедленд) → обратно → Шанхай / Циндао / Далянь',
+      waters:'Восточно-Китайское, Южно-Китайское моря, Индийский океан; Малаккский и Сингапурский проливы; вариант — Тихий океан',
+      ports:'Шанхай, Циндао, Далянь, Сингапур, Порт-Хедленд, Ньюкасл'},
+    {id:'s3', family:'bsi', group:'BSI 10TC', code:'S3', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Северный Китай → Западная Африка (North China trip to West Africa)', nm:8500,
+      desc:'Supramax-маршрут: доставка в Северном Китае (Шанхай–Далянь), рейс в Западную Африку (Дакар–Дуала), редиливери там.',
+      chain:'Шанхай / Циндао → Южно-Китайское море → Малаккский пролив → Индийский океан → мыс Доброй Надежды → Южная Атлантика → Дакар / Дуала / Лагос',
+      waters:'Южно-Китайское море, Индийский океан, Южная Атлантика; Малаккский пролив; мыс Доброй Надежды',
+      ports:'Шанхай, Циндао, Сингапур, Кейптаун, Дакар, Конакри, Лагос, Дуала'},
+    {id:'s4a', family:'bsi', group:'BSI 10TC', code:'S4A', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Мексиканский залив США → Skaw–Passero (US Gulf trip to Skaw–Passero)', nm:5500,
+      desc:'Supramax-маршрут: доставка в Мексиканском заливе США, рейс через Атлантику в Скаген–Пассеро.',
+      chain:'Хьюстон / Новый Орлеан → Мексиканский залив → Флоридский пролив → Атлантический океан → Гибралтарский пролив → Средиземное море → Пассеро / Северная Европа → Скаген',
+      waters:'Мексиканский залив, Атлантический океан, Средиземное море, Северное море; Флоридский пролив, Гибралтарский пролив, Ла-Манш',
+      ports:'Хьюстон, Новый Орлеан, Майами (вариант), Гибралтар, Палермо, Скаген'},
+    {id:'s4b', family:'bsi', group:'BSI 10TC', code:'S4B', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Skaw–Passero → Мексиканский залив США (Skaw–Passero trip to US Gulf)', nm:5500,
+      desc:'Supramax-маршрут, обратный S4A: доставка в Скаген–Пассеро, рейс через Атлантику в Мексиканский залив США.',
+      chain:'Скаген / Пассеро → Северное море → Ла-Манш → Атлантический океан → Гибралтарский пролив → Мексиканский залив → Хьюстон / Новый Орлеан',
+      waters:'Северное море, Атлантический океан, Мексиканский залив; Ла-Манш, Гибралтарский пролив, Флоридский пролив',
+      ports:'Скаген, Палермо, Гибралтар, Хьюстон, Новый Орлеан, Мобил'},
+    {id:'s5', family:'bsi', group:'BSI 10TC', code:'S5', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Западная Африка → ECSA → Северный Китай (West Africa trip via east coast South America to north China)', nm:15000,
+      desc:'Supramax-маршрут: из Западной Африки (Дакар–Дуала) через восточное побережье Южной Америки в Северный Китай.',
+      chain:'Дакар / Дуала → Атлантика → Бразилия (Сантус) → Южная Атлантика → мыс Доброй Надежды → Индийский океан → Малаккский пролив → Южно-Китайское море → Шанхай / Циндао',
+      waters:'Атлантический океан, Южная Атлантика, Индийский океан, Южно-Китайское море; мыс Доброй Надежды, Малаккский пролив',
+      ports:'Дакар, Дуала, Сантус, Рио-де-Жанейро, Кейптаун, Сингапур, Шанхай, Циндао'},
+    {id:'s8', family:'bsi', group:'BSI 10TC', code:'S8', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Южный Китай → Индонезия → Восточная Индия (South China trip via Indonesia to east coast India)', nm:3800,
+      desc:'Supramax-маршрут: из Южного Китая через проливы Индонезии к восточному побережью Индии.',
+      chain:'Гуанчжоу / Шэньчжэнь → Южно-Китайское море → проливы Индонезии (Каримата, Макасар, Зондский — варианты) → Индийский океан → Ченнаи / Вишакхапатнам / Халдия',
+      waters:'Южно-Китайское море, Яванское море, Индийский океан; проливы Каримата, Макасар, Зондский (варианты)',
+      ports:'Шэньчжэнь, Гуанчжоу, Сингапур, Джакарта, Ченнаи, Вишакхапатнам'},
+    {id:'s9', family:'bsi', group:'BSI 10TC', code:'S9', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Западная Африка → ECSA → Skaw–Passero (West Africa trip via east coast South America to Skaw–Passero)', nm:9500,
+      desc:'Supramax-маршрут: из Западной Африки через восточное побережье Южной Америки к Скаген–Пассеро.',
+      chain:'Дакар / Дуала → Атлантика → Бразилия (Сантус) → Южная Атлантика → Северная Атлантика → Гибралтар → Средиземное море → Пассеро / Северная Европа → Скаген',
+      waters:'Атлантический океан, Средиземное море, Северное море; Гибралтарский пролив, Ла-Манш',
+      ports:'Дакар, Лагос, Сантус, Рио-де-Жанейро, Гибралтар, Палермо, Скаген'},
+    {id:'s10', family:'bsi', group:'BSI 10TC', code:'S10', vessel:'Supramax / Ultramax 63 500 dwt', basket:'BSI 10TC · 1 из 10', name:'Южный Китай → Индонезия → Южный Китай (South China trip via Indonesia to South China)', nm:4200,
+      desc:'Supramax-маршрут: круговой рейс из Южного Китая через Индонезию обратно в Южный Китай.',
+      chain:'Гуанчжоу / Шэньчжэнь → Южно-Китайское море → Индонезия (Джакарта, Сурабая, Баликпапан) → обратно → Южный Китай',
+      waters:'Южно-Китайское море, Яванское море, проливы Индонезии; Малаккский пролив (вариант)',
+      ports:'Гуанчжоу, Шэньчжэнь, Джакарта, Сурабая, Баликпапан, Сингапур'},
+
+    /* ===== BHSI 7TC — Handysize ===== */
+    {id:'hs1', family:'bhsi', group:'BHSI 7TC', code:'HS1', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 12,5%', name:'Skaw–Passero → Рекалада–Рио-де-Жанейро (Skaw–Passero trip to Recalada–Rio de Janeiro)', nm:5600,
+      desc:'Handysize-маршрут: доставка в Скаген–Пассеро, рейс в Рекаладу–Рио-де-Жанейро (Аргентина/Бразилия).',
+      chain:'Скаген / Пассеро → Северное море → Ла-Манш → Атлантический океан → залив Ла-Плата → Рекалада / Рио-де-Жанейро',
+      waters:'Северное море, Ла-Манш, Атлантический океан, залив Ла-Плата; Бискайский залив',
+      ports:'Скаген, Роттердам, Гавр, Лиссабон, Рио-де-Жанейро, Сантус, Буэнос-Айрес, Монтевидео'},
+    {id:'hs2', family:'bhsi', group:'BHSI 7TC', code:'HS2', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 12,5%', name:'Skaw–Passero → Бостон–Галвестон (Skaw–Passero trip to Boston–Galveston)', nm:4500,
+      desc:'Handysize-маршрут: доставка в Скаген–Пассеро, рейс в Бостон–Галвестон (восточное побережье и Мексиканский залив США).',
+      chain:'Скаген / Пассеро → Северное море → Ла-Манш → Атлантический океан → Бостон / Нью-Йорк / Галвестон',
+      waters:'Северное море, Ла-Манш, Атлантический океан, Мексиканский залив; Бискайский залив, Флоридский пролив',
+      ports:'Скаген, Роттердам, Гавр, Бостон, Нью-Йорк, Галвестон'},
+    {id:'hs3', family:'bhsi', group:'BHSI 7TC', code:'HS3', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 12,5%', name:'Рекалада–Рио-де-Жанейро → Skaw–Passero (Recalada–Rio de Janeiro trip to Skaw–Passero)', nm:5600,
+      desc:'Handysize-маршрут, обратный HS1: доставка в Рекаладе–Рио-де-Жанейро, рейс в Скаген–Пассеро.',
+      chain:'Рекалада / Рио-де-Жанейро → залив Ла-Плата → Атлантический океан → Ла-Манш → Северное море → Скаген / Пассеро',
+      waters:'Атлантический океан, залив Ла-Плата, Ла-Манш, Северное море; Бискайский залив',
+      ports:'Буэнос-Айрес, Монтевидео, Сантус, Рио-де-Жанейро, Лиссабон, Гавр, Роттердам, Скаген'},
+    {id:'hs4', family:'bhsi', group:'BHSI 7TC', code:'HS4', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 12,5%', name:'Мексиканский залив США → Skaw–Passero (US Gulf trip to Skaw–Passero)', nm:5000,
+      desc:'Handysize-маршрут: доставка в Мексиканском заливе США, рейс в Скаген–Пассеро; возможен вариант через северное побережье Южной Америки.',
+      chain:'Хьюстон / Новый Орлеан → Мексиканский залив → Флоридский пролив → Атлантический океан → Ла-Манш → Северное море → Скаген / Пассеро',
+      waters:'Мексиканский залив, Атлантический океан, Северное море; Флоридский пролив, Ла-Манш',
+      ports:'Хьюстон, Новый Орлеан, Майами (вариант), Лиссабон, Гавр, Роттердам, Скаген'},
+    {id:'hs5', family:'bhsi', group:'BHSI 7TC', code:'HS5', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 20%', name:'Юго-Восточная Азия → через Австралию → Сингапур–Япония (SE Asia via Australia to Singapore–Japan)', nm:6000,
+      desc:'Handysize-маршрут: доставка в Юго-Восточной Азии (Краби–Кампха, включая Малайзию), рейс через Австралию в Сингапур–Японию.',
+      chain:'Краби / Кампха / Малайзия → Южно-Китайское море → Яванское море → проливы Индонезии → Австралия (Порт-Хедленд / Дампир) → Тихий океан / Арафурское море → Сингапур / Япония',
+      waters:'Южно-Китайское море, Яванское море, Арафурское море, Тихий океан; Малаккский пролив (вариант), Зондский пролив (вариант)',
+      ports:'Краби, Кампха, Порт-Кланг, Сингапур, Порт-Хедленд, Дампир, Иокогама'},
+    {id:'hs6', family:'bhsi', group:'BHSI 7TC', code:'HS6', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 20%', name:'Северный Китай–Южная Корея–Япония: круговой рейс (North China–South Korea–Japan round trip)', nm:9000,
+      desc:'Handysize-маршрут: доставка в диапазоне Северный Китай–Южная Корея–Япония, круговой рейс 30–45 суток, редиливери в том же диапазоне.',
+      chain:'Циндао / Шанхай / Пусан / Иокогама → Восточно-Китайское море → Японское море → порты Северо-Восточной Азии → обратно в тот же диапазон',
+      waters:'Восточно-Китайское море, Японское море, Жёлтое море; Корейский пролив, Сангарский пролив (вариант)',
+      ports:'Шанхай, Циндао, Далянь, Пусан, Иокогама, Токио'},
+    {id:'hs7', family:'bhsi', group:'BHSI 7TC', code:'HS7', vessel:'Handysize 38 200 dwt', basket:'BHSI 7TC · вес 10%', name:'HS7 — дополнительный тихоокеанский маршрут (additional Pacific route)', nm:8000,
+      desc:'Handysize-маршрут BHSI в Тихоокеанском бассейне; детали пар портов и условия рейса — по методологии Baltic Exchange (HS7 добавлен как дополнительные пасификские оценки).',
+      chain:'Порты Северо-Восточной Азии → Тихий океан → Юго-Восточная Азия / Австралия → обратно → порты Северо-Восточной Азии (типовой пасификский рейс)',
+      waters:'Тихий океан, Южно-Китайское море, Японское море; проливы Индонезии (вариант)',
+      ports:'Шанхай, Пусан, Иокогама, Сингапур, Порт-Хедленд (вариант)'},
+
+    /* ===== WCI — 8 routes ===== */
+    {id:'wci-1', family:'wci', group:'WCI', code:'WCI 1', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Шанхай — Роттердам', nm:10500,
+      desc:'Маршрутная оценка WCI: спотовая ставка за 40-футовый контейнер (FEU) из Шанхая в Роттердам; основной путь — через Суэцкий канал.',
+      chain:'Шанхай (Яншань) → Восточно-Китайское море → Тайваньский пролив → Южно-Китайское море → Сингапурский / Малаккский проливы → Индийский океан → Аденский залив → Баб-эль-Мандебский пролив → Красное море → Суэцкий канал → Средиземное море → Гибралтарский пролив → Атлантический океан → Ла-Манш → Северное море → Роттердам',
+      waters:'Восточно-Китайское море, Южно-Китайское море, Индийский океан, Красное море, Средиземное море, Атлантический океан, Северное море; Тайваньский, Малаккский, Сингапурский, Баб-эль-Мандебский, Гибралтарский проливы; Суэцкий канал, Ла-Манш',
+      ports:'Шанхай, Нинбо, Сингапур, Порт-Саид, Пирей, Гибралтар, Роттердам'},
+    {id:'wci-2', family:'wci', group:'WCI', code:'WCI 2', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Шанхай — Генуя', nm:9900,
+      desc:'Маршрутная оценка WCI: спотовая ставка за 40-футовый контейнер из Шанхая в Геную; основной путь — через Суэцкий канал.',
+      chain:'Шанхай → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Сингапур → Индийский океан → Баб-эль-Мандебский пролив → Красное море → Суэцкий канал → Средиземное море → Мессинский пролив → Тирренское море → Лигурийское море → Генуя',
+      waters:'Восточно-Китайское, Южно-Китайское, Средиземное, Красное, Лигурийское, Тирренское моря, Индийский океан; Суэцкий канал, Баб-эль-Мандебский пролив, Малаккский пролив, Мессинский пролив',
+      ports:'Шанхай, Сингапур, Порт-Саид, Пирей, Мальта, Джоя-Тауро, Генуя'},
+    {id:'wci-3', family:'wci', group:'WCI', code:'WCI 3', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Шанхай — Лос-Анджелес', nm:5700,
+      desc:'Маршрутная оценка WCI: спотовая ставка за 40-футовый контейнер на транстихоокеанском маршруте Шанхай — Лос-Анджелес.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → Калифорнийский залив → Лос-Анджелес / Лонг-Бич',
+      waters:'Восточно-Китайское море, Тихий океан, Калифорнийский залив; Корейский пролив / Сангарский пролив (варианты выхода)',
+      ports:'Шанхай, Лос-Анджелес, Лонг-Бич'},
+    {id:'wci-4', family:'wci', group:'WCI', code:'WCI 4', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Шанхай — Нью-Йорк', nm:10800,
+      desc:'Маршрутная оценка WCI: спотовая ставка за 40-футовый контейнер из Шанхая в Нью-Йорк; основной путь — через Панамский канал.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → Панамский канал → Карибское море → Атлантический океан → Нью-Йорк',
+      waters:'Восточно-Китайское море, Тихий океан, Карибское море, Атлантический океан; Панамский канал, Флоридский пролив (вариант)',
+      ports:'Шанхай, Бальбоа, Кристобаль, Кингстон (вариант), Нью-Йорк'},
+    {id:'wci-5', family:'wci', group:'WCI', code:'WCI 5', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Роттердам — Шанхай', nm:10500,
+      desc:'Маршрутная оценка WCI: обратное направление к WCI 1 — спотовая ставка из Роттердама в Шанхай.',
+      chain:'Роттердам → Северное море → Ла-Манш → Атлантический океан → Гибралтарский пролив → Средиземное море → Суэцкий канал → Красное море → Баб-эль-Мандебский пролив → Индийский океан → Малаккский пролив → Сингапур → Южно-Китайское море → Восточно-Китайское море → Шанхай',
+      waters:'Северное море, Атлантический океан, Средиземное море, Красное море, Индийский океан, Южно-Китайское море, Восточно-Китайское море; Ла-Манш, Гибралтарский пролив, Суэцкий канал, Баб-эль-Мандебский, Малаккский, Сингапурский проливы',
+      ports:'Роттердам, Гибралтар, Пирей, Порт-Саид, Сингапур, Нинбо, Шанхай'},
+    {id:'wci-6', family:'wci', group:'WCI', code:'WCI 6', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Лос-Анджелес — Шанхай', nm:5700,
+      desc:'Маршрутная оценка WCI: обратное направление к WCI 3 — спотовая ставка из Лос-Анджелеса в Шанхай.',
+      chain:'Лос-Анджелес / Лонг-Бич → Калифорнийский залив → Тихий океан → Восточно-Китайское море → Шанхай',
+      waters:'Тихий океан, Калифорнийский залив, Восточно-Китайское море',
+      ports:'Лос-Анджелес, Лонг-Бич, Шанхай'},
+    {id:'wci-7', family:'wci', group:'WCI', code:'WCI 7', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Роттердам — Нью-Йорк', nm:3600,
+      desc:'Маршрутная оценка WCI: спотовая ставка за 40-футовый контейнер из Роттердама в Нью-Йорк по Северной Атлантике.',
+      chain:'Роттердам → Северное море → Ла-Манш → Атлантический океан → Нью-Йорк',
+      waters:'Северное море, Ла-Манш, Атлантический океан; Бискайский залив (вариант)',
+      ports:'Роттердам, Гавр, Саутгемптон, Нью-Йорк'},
+    {id:'wci-8', family:'wci', group:'WCI', code:'WCI 8', vessel:'Контейнеровоз', basket:'WCI · маршрутная оценка', name:'Нью-Йорк — Роттердам', nm:3600,
+      desc:'Маршрутная оценка WCI: обратное направление к WCI 7 — спотовая ставка из Нью-Йорка в Роттердам.',
+      chain:'Нью-Йорк → Атлантический океан → Ла-Манш → Северное море → Роттердам',
+      waters:'Атлантический океан, Ла-Манш, Северное море',
+      ports:'Нью-Йорк, Галифакс, Саутгемптон, Роттердам'},
+
+    /* ===== SCFI — 14 route sub-indices ===== */
+    {id:'scfi-europe', family:'scfi', group:'SCFI', code:'SCFI Europe', vessel:'Контейнеровоз', basket:'SCFI · базовый порт Европы', name:'Шанхай — Европа (базовый порт)', nm:10500,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в базовый порт Европы (Роттердам / Гамбург); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Тайваньский пролив → Южно-Китайское море → Малаккский пролив → Индийский океан → Суэцкий канал → Средиземное море → Гибралтарский пролив → Атлантика → Ла-Манш → Северное море → Роттердам / Гамбург',
+      waters:'Восточно-Китайское, Южно-Китайское, Средиземное, Северное моря, Индийский океан, Атлантический океан; Суэцкий канал, Гибралтарский пролив, Ла-Манш',
+      ports:'Шанхай, Сингапур, Порт-Саид, Пирей, Гибралтар, Роттердам, Гамбург'},
+    {id:'scfi-med', family:'scfi', group:'SCFI', code:'SCFI Med', vessel:'Контейнеровоз', basket:'SCFI · Средиземноморье', name:'Шанхай — Средиземноморье (базовый порт)', nm:9900,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в базовый порт Средиземноморья; единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Индийский океан → Баб-эль-Мандебский пролив → Красное море → Суэцкий канал → Средиземное море → Генуя / Барселона / Пирей',
+      waters:'Восточно-Китайское, Южно-Китайское, Средиземное, Красное моря, Индийский океан; Суэцкий канал, Баб-эль-Мандебский, Малаккский проливы',
+      ports:'Шанхай, Сингапур, Порт-Саид, Пирей, Барселона, Генуя'},
+    {id:'scfi-uswc', family:'scfi', group:'SCFI', code:'SCFI USWC', vessel:'Контейнеровоз', basket:'SCFI · Западное побережье США', name:'Шанхай — Западное побережье США (базовый порт)', nm:5700,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая на базовый порт Западного побережья США; единица — USD/FEU.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → Калифорнийский залив → Лос-Анджелес / Лонг-Бич',
+      waters:'Восточно-Китайское море, Тихий океан, Калифорнийский залив',
+      ports:'Шанхай, Лос-Анджелес, Лонг-Бич'},
+    {id:'scfi-usec', family:'scfi', group:'SCFI', code:'SCFI USEC', vessel:'Контейнеровоз', basket:'SCFI · Восточное побережье США', name:'Шанхай — Восточное побережье США (базовый порт)', nm:10800,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая на базовый порт Восточного побережья США; единица — USD/FEU.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → Панамский канал → Карибское море → Атлантический океан → Нью-Йорк',
+      waters:'Восточно-Китайское море, Тихий океан, Карибское море, Атлантический океан; Панамский канал',
+      ports:'Шанхай, Бальбоа, Нью-Йорк'},
+    {id:'scfi-pg', family:'scfi', group:'SCFI', code:'SCFI PG', vessel:'Контейнеровоз', basket:'SCFI · Персидский залив (Дубай)', name:'Шанхай — Персидский залив (Дубай)', nm:6300,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Персидский залив (Дубай / Джебель-Али); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Сингапур → Индийский океан → Аравийское море → Ормузский пролив → Персидский залив → Джебель-Али',
+      waters:'Восточно-Китайское, Южно-Китайское моря, Индийский океан, Аравийское море, Персидский залив; Малаккский пролив, Ормузский пролив',
+      ports:'Шанхай, Сингапур, Коломбо (вариант), Джебель-Али, Абу-Даби'},
+    {id:'scfi-au-nz', family:'scfi', group:'SCFI', code:'SCFI AU/NZ', vessel:'Контейнеровоз', basket:'SCFI · Австралия / Новая Зеландия', name:'Шанхай — Австралия / Новая Зеландия', nm:5100,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Австралию / Новую Зеландию; единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Филиппинское море → пролив Торреса → Коралловое море → Австралия (Мельбурн, Сидней) / Новая Зеландия (Окленд)',
+      waters:'Восточно-Китайское море, Филиппинское море, Коралловое море, Тасманово море; пролив Торреса',
+      ports:'Шанхай, Мельбурн, Сидней, Окленд'},
+    {id:'scfi-wa', family:'scfi', group:'SCFI', code:'SCFI W Africa', vessel:'Контейнеровоз', basket:'SCFI · Западная Африка', name:'Шанхай — Западная Африка (Лагос)', nm:10800,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Западную Африку (Лагос); единица — USD/TEU.',
+      chain:'Шанхай → Южно-Китайское море → Малаккский пролив → Индийский океан → мыс Доброй Надежды → Южная Атлантика → Лагос',
+      waters:'Южно-Китайское море, Индийский океан, Южная Атлантика; Малаккский пролив; мыс Доброй Надежды',
+      ports:'Шанхай, Сингапур, Кейптаун, Лагос'},
+    {id:'scfi-sa', family:'scfi', group:'SCFI', code:'SCFI S Africa', vessel:'Контейнеровоз', basket:'SCFI · Южная Африка', name:'Шанхай — Южная Африка (Дурбан)', nm:7600,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Южную Африку (Дурбан); единица — USD/TEU.',
+      chain:'Шанхай → Южно-Китайское море → Малаккский пролив → Индийский океан → Дурбан',
+      waters:'Южно-Китайское море, Индийский океан; Малаккский пролив',
+      ports:'Шанхай, Сингапур, Дурбан'},
+    {id:'scfi-sa-america', family:'scfi', group:'SCFI', code:'SCFI S America', vessel:'Контейнеровоз', basket:'SCFI · Южная Америка', name:'Шанхай — Южная Америка (Сантус)', nm:11500,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Южную Америку (Сантус); единица — USD/TEU.',
+      chain:'Шанхай → Южно-Китайское море → Малаккский пролив → Индийский океан → мыс Доброй Надежды → Южная Атлантика → Сантус',
+      waters:'Южно-Китайское море, Индийский океан, Южная Атлантика; Малаккский пролив; мыс Доброй Надежды',
+      ports:'Шанхай, Сингапур, Кейптаун, Сантус'},
+    {id:'scfi-ca-wc', family:'scfi', group:'SCFI', code:'SCFI C/SA WC', vessel:'Контейнеровоз', basket:'SCFI · Центральная / Южная Америка, западное побережье', name:'Шанхай — Центральная / Южная Америка, западное побережье (Мансанильо)', nm:7400,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая на западное побережье Центральной/Южной Америки (Мансанильо); единица — USD/FEU.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → порт Мансанильо (Мексика)',
+      waters:'Восточно-Китайское море, Тихий океан',
+      ports:'Шанхай, Мансанильо'},
+    {id:'scfi-wjapan', family:'scfi', group:'SCFI', code:'SCFI W Japan', vessel:'Контейнеровоз', basket:'SCFI · Западная Япония', name:'Шанхай — Западная Япония', nm:800,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Западную Японию (Осака, Кобе); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Корейский пролив → Внутреннее Японское море → Осака / Кобе',
+      waters:'Восточно-Китайское море, Внутреннее Японское море; Корейский пролив',
+      ports:'Шанхай, Осака, Кобе'},
+    {id:'scfi-ejapan', family:'scfi', group:'SCFI', code:'SCFI E Japan', vessel:'Контейнеровоз', basket:'SCFI · Восточная Япония', name:'Шанхай — Восточная Япония', nm:1100,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Восточную Японию (Токио, Иокогама); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Тихий океан → Токийский залив → Токио / Иокогама',
+      waters:'Восточно-Китайское море, Тихий океан, Токийский залив',
+      ports:'Шанхай, Токио, Иокогама'},
+    {id:'scfi-korea', family:'scfi', group:'SCFI', code:'SCFI Korea', vessel:'Контейнеровоз', basket:'SCFI · Южная Корея', name:'Шанхай — Южная Корея', nm:500,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Южную Корею (Пусан); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Корейский пролив → Пусан',
+      waters:'Восточно-Китайское море, Корейский пролив',
+      ports:'Шанхай, Пусан'},
+    {id:'scfi-sea', family:'scfi', group:'SCFI', code:'SCFI SE Asia', vessel:'Контейнеровоз', basket:'SCFI · Юго-Восточная Азия', name:'Шанхай — Юго-Восточная Азия', nm:2200,
+      desc:'Направление SCFI: экспортная спотовая ставка из Шанхая в Юго-Восточную Азию (Сингапур); единица — USD/TEU.',
+      chain:'Шанхай → Восточно-Китайское море → Южно-Китайское море → Сингапурский пролив → Сингапур',
+      waters:'Восточно-Китайское море, Южно-Китайское море; Сингапурский и Малаккский проливы',
+      ports:'Шанхай, Гонконг (вариант), Сингапур'},
+
+    /* ===== FBX — 12 routes ===== */
+    {id:'fbx01', family:'fbx', group:'FBX', code:'FBX01', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Китай/Восточная Азия → Западное побережье Северной Америки (China/East Asia to North America West Coast)', nm:5700,
+      desc:'Маршрутный индекс FBX: спотовая ставка за 40-футовый контейнер из Китая/Восточной Азии на Западное побережье Северной Америки.',
+      chain:'Шанхай / Нинбо → Восточно-Китайское море → Тихий океан → Калифорнийский залив → Лос-Анджелес / Лонг-Бич',
+      waters:'Восточно-Китайское море, Тихий океан, Калифорнийский залив',
+      ports:'Шанхай, Нинбо, Лос-Анджелес, Лонг-Бич'},
+    {id:'fbx02', family:'fbx', group:'FBX', code:'FBX02', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Западное побережье Северной Америки → Китай/Восточная Азия (North America West Coast to China/East Asia)', nm:5700,
+      desc:'Обратный маршрутный индекс FBX: ставка за 40-футовый контейнер из Западного побережья Северной Америки в Китай/Восточную Азию.',
+      chain:'Лос-Анджелес / Лонг-Бич → Калифорнийский залив → Тихий океан → Восточно-Китайское море → Шанхай / Нинбо',
+      waters:'Тихий океан, Калифорнийский залив, Восточно-Китайское море',
+      ports:'Лос-Анджелес, Лонг-Бич, Шанхай, Нинбо'},
+    {id:'fbx03', family:'fbx', group:'FBX', code:'FBX03', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Китай/Восточная Азия → Восточное побережье Северной Америки (China/East Asia to North America East Coast)', nm:10800,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Китая/Восточной Азии на Восточное побережье Северной Америки; основной путь — через Панамский канал.',
+      chain:'Шанхай / Нинбо → Восточно-Китайское море → Тихий океан → Панамский канал → Карибское море → Атлантический океан → Нью-Йорк / Саванна',
+      waters:'Восточно-Китайское море, Тихий океан, Карибское море, Атлантический океан; Панамский канал',
+      ports:'Шанхай, Нинбо, Бальбоа, Нью-Йорк, Саванна'},
+    {id:'fbx04', family:'fbx', group:'FBX', code:'FBX04', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Восточное побережье Северной Америки → Китай/Восточная Азия (North America East Coast to China/East Asia)', nm:10800,
+      desc:'Обратный маршрутный индекс FBX: ставка за 40-футовый контейнер с Восточного побережья Северной Америки в Китай/Восточную Азию.',
+      chain:'Нью-Йорк / Саванна → Атлантический океан → Карибское море → Панамский канал → Тихий океан → Восточно-Китайское море → Шанхай / Нинбо',
+      waters:'Атлантический океан, Карибское море, Тихий океан, Восточно-Китайское море; Панамский канал',
+      ports:'Нью-Йорк, Саванна, Бальбоа, Шанхай, Нинбо'},
+    {id:'fbx11', family:'fbx', group:'FBX', code:'FBX11', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Китай/Восточная Азия → Северная Европа (China/East Asia to North Europe)', nm:10500,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Китая/Восточной Азии в Северную Европу; основной путь — Суэцкий канал.',
+      chain:'Шанхай / Нинбо → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Индийский океан → Красное море → Суэцкий канал → Средиземное море → Гибралтарский пролив → Атлантика → Ла-Манш → Северное море → Роттердам',
+      waters:'Восточно-Китайское, Южно-Китайское, Средиземное, Северное моря, Индийский океан, Атлантический океан; Суэцкий канал, Малаккский и Гибралтарский проливы, Ла-Манш',
+      ports:'Шанхай, Нинбо, Сингапур, Порт-Саид, Гибралтар, Роттердам'},
+    {id:'fbx12', family:'fbx', group:'FBX', code:'FBX12', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Северная Европа → Китай/Восточная Азия (North Europe to China/East Asia)', nm:10500,
+      desc:'Обратный маршрутный индекс FBX: ставка за 40-футовый контейнер из Северной Европы в Китай/Восточную Азию.',
+      chain:'Роттердам → Северное море → Ла-Манш → Атлантический океан → Гибралтарский пролив → Средиземное море → Суэцкий канал → Красное море → Индийский океан → Малаккский пролив → Южно-Китайское море → Восточно-Китайское море → Шанхай',
+      waters:'Северное море, Атлантический океан, Средиземное море, Красное море, Индийский океан, Южно-Китайское море, Восточно-Китайское море; Ла-Манш, Суэцкий канал, Баб-эль-Мандебский и Малаккский проливы',
+      ports:'Роттердам, Гибралтар, Порт-Саид, Сингапур, Нинбо, Шанхай'},
+    {id:'fbx13', family:'fbx', group:'FBX', code:'FBX13', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Китай/Восточная Азия → Средиземноморье (China/East Asia to Mediterranean)', nm:9900,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Китая/Восточной Азии в Средиземноморье; основной путь — Суэцкий канал.',
+      chain:'Шанхай / Нинбо → Южно-Китайское море → Малаккский пролив → Индийский океан → Баб-эль-Мандебский пролив → Красное море → Суэцкий канал → Средиземное море → Генуя / Барселона / Пирей',
+      waters:'Восточно-Китайское, Южно-Китайское, Красное, Средиземное моря, Индийский океан; Суэцкий канал, Баб-эль-Мандебский пролив',
+      ports:'Шанхай, Нинбо, Порт-Саид, Пирей, Барселона, Генуя'},
+    {id:'fbx14', family:'fbx', group:'FBX', code:'FBX14', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Средиземноморье → Китай/Восточная Азия (Mediterranean to China/East Asia)', nm:9900,
+      desc:'Обратный маршрутный индекс FBX: ставка за 40-футовый контейнер из Средиземноморья в Китай/Восточную Азию.',
+      chain:'Генуя / Барселона / Пирей → Средиземное море → Суэцкий канал → Красное море → Баб-эль-Мандебский пролив → Индийский океан → Малаккский пролив → Южно-Китайское море → Восточно-Китайское море → Шанхай',
+      waters:'Средиземное море, Красное море, Индийский океан, Южно-Китайское море, Восточно-Китайское море; Суэцкий канал, Баб-эль-Мандебский и Малаккский проливы',
+      ports:'Генуя, Барселона, Пирей, Порт-Саид, Сингапур, Шанхай'},
+    {id:'fbx21', family:'fbx', group:'FBX', code:'FBX21', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Восточное побережье Северной Америки → Европа (North America East Coast to Europe)', nm:3600,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер с Восточного побережья Северной Америки в Европу.',
+      chain:'Нью-Йорк → Атлантический океан → Ла-Манш → Северное море → Роттердам',
+      waters:'Атлантический океан, Ла-Манш, Северное море',
+      ports:'Нью-Йорк, Галифакс, Саутгемптон, Роттердам'},
+    {id:'fbx22', family:'fbx', group:'FBX', code:'FBX22', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Европа → Восточное побережье Северной Америки (Europe to North America East Coast)', nm:3600,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Европы на Восточное побережье Северной Америки.',
+      chain:'Роттердам → Северное море → Ла-Манш → Атлантический океан → Нью-Йорк',
+      waters:'Северное море, Ла-Манш, Атлантический океан',
+      ports:'Роттердам, Саутгемптон, Нью-Йорк'},
+    {id:'fbx24', family:'fbx', group:'FBX', code:'FBX24', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Европа → Восточное побережье Южной Америки (Europe to South America East Coast)', nm:5300,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Европы на Восточное побережье Южной Америки.',
+      chain:'Роттердам / Антверпен → Атлантический океан → экваториальная Атлантика → Сантус / Рио-де-Жанейро',
+      waters:'Северное море, Ла-Манш, Атлантический океан; Гибралтарский пролив (вариант)',
+      ports:'Роттердам, Антверпен, Лиссабон, Сантус, Рио-де-Жанейро'},
+    {id:'fbx26', family:'fbx', group:'FBX', code:'FBX26', vessel:'Контейнеровоз', basket:'FBX · 12 маршрутов', name:'Европа → Западное побережье Южной Америки (Europe to South America West Coast)', nm:6500,
+      desc:'Маршрутный индекс FBX: ставка за 40-футовый контейнер из Европы на Западное побережье Южной Америки; основной путь — через Панамский канал.',
+      chain:'Роттердам / Антверпен → Атлантический океан → Панамский канал → Тихий океан → Кальяо / Вальпараисо',
+      waters:'Северное море, Атлантический океан, Тихий океан; Панамский канал',
+      ports:'Роттердам, Антверпен, Бальбоа, Кальяо, Вальпараисо'}
+  ];
+
+  /* ===== ERAI — 16 physical routes ===== */
+  var ERAI_ENTRIES = [
+    {key:'brest', name:'Брест (Brest, Беларусь)', after:'Брест', kmD:5200, kmA:5050, tail:'Брест (Brest)'},
+    {key:'malaszewicze', name:'Малашевичи (Małaszewicze, Польша)', after:'Брест → Тересполь → Малашевичи', kmD:5450, kmA:5300, tail:'Брест → Тересполь → Малашевичи (Małaszewicze)'},
+    {key:'dorohusk', name:'Дорогуск (Dorohusk, Польша)', after:'Брест → Тересполь → Варшава → Люблин → Дорогуск', kmD:5650, kmA:5500, tail:'Брест → Тересполь → Варшава → Люблин → Дорогуск (Dorohusk)'},
+    {key:'slawkow', name:'Славкув (Sławków, Польша)', after:'Брест → Тересполь → Малашевичи → Варшава → Лодзь → Славкув', kmD:5800, kmA:5650, tail:'Брест → Тересполь → Малашевичи → Варшава → Лодзь → Славкув (Sławków)'}
+  ];
+  var ERAI_BASE_D = 'Достык (Dostyk, погранпереход Казахстан–Китай) → Актогай → Балхаш → Караганда → Астана → Петропавловск → Омск → Челябинск → Самара → Москва → Смоленск → Минск → Барановичи';
+  var ERAI_BASE_A = 'Алтынколь (Altynkol, Хоргос) → Жетыген → Алматы → Астана → Петропавловск → Омск → Челябинск → Самара → Москва → Смоленск → Минск → Барановичи';
+  var ERAI_WAT = 'Сухопутный маршрут; водные преграды: Иртыш (Омск), Ишим (Петропавловск), Волга (Самара), Западный Буг (Брест)';
+  var ERAI_PORTS = 'Достык, Актогай, Балхаш, Караганда, Астана, Петропавловск, Омск, Челябинск, Самара, Москва, Смоленск, Минск, Барановичи, Брест, Тересполь';
+
+  var eraiIdx = 0;
+  function makeErai(exitKey, isWest, entry) {
+    eraiIdx++;
+    var exitName = exitKey === 'D' ? 'Достык' : 'Алтынколь';
+    var exitFull = exitKey === 'D' ? 'Достык (Dostyk)' : 'Алтынколь (Altynkol)';
+    var base = exitKey === 'D' ? ERAI_BASE_D : ERAI_BASE_A;
+    var km = isWest ? entry.kmD : entry.kmA;
+    var codeW = 'ERAI W' + (isWest ? ' · ' + (Math.floor((eraiIdx - 1) / 4) + 1) : '');
+    var codeE = 'ERAI E' + (!isWest ? ' · ' + (Math.floor((eraiIdx - 1) / 4) + 1) : '');
+    var westId = 'erai-w-' + (exitKey.toLowerCase()) + '-' + entry.key;
+    var eastId = 'erai-e-' + (entry.key) + '-' + (exitKey.toLowerCase());
+    var id = isWest ? westId : eastId;
+    var code = isWest ? codeW : codeE;
+    var group = isWest ? 'ERAI West' : 'ERAI East';
+    var name = isWest ? (exitName + ' → ' + entry.name + ' (ERAI West)') : (entry.name + ' → ' + exitFull + ' (ERAI East)');
+    var chain = isWest ? (base + ' → ' + entry.tail) : (entry.tail.split(' → ').reverse().join(' → ') + ' → ' + base.split(' → ').reverse().join(' → '));
+    var desc = isWest
+      ? 'Физический маршрут ERAI западного направления (Китай → Европа): выход из Казахстана через ' + exitName + ', вход в Европу через ' + entry.name + '. Входит в ERAI West.'
+      : 'Физический маршрут ERAI восточного направления (Европа → Китай): вход из Европы через ' + entry.name + ', выход в Китай через ' + exitFull + '. Входит в ERAI East.';
+    return {id:id, family:'erai', group:group, code:code, vessel:'Контейнерный поезд', basket:'ERAI · физический маршрут', name:name, km:km,
+      desc:desc, chain:chain, waters:ERAI_WAT, ports:ERAI_PORTS};
+  }
+  var ek, ei;
+  for (ek = 0; ek < 2; ek++) {
+    for (ei = 0; ei < ERAI_ENTRIES.length; ei++) {
+      ROUTES.push(makeErai(ek === 0 ? 'D' : 'A', true, ERAI_ENTRIES[ei]));
+    }
+  }
+  for (ek = 0; ek < 2; ek++) {
+    for (ei = 0; ei < ERAI_ENTRIES.length; ei++) {
+      ROUTES.push(makeErai(ek === 0 ? 'D' : 'A', false, ERAI_ENTRIES[ei]));
+    }
+  }
+
+  function fmt(n) {
+    n = Math.round(n);
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function kmOf(nm) { return Math.round(nm * 1.852); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function byFamily(f) {
+    var arr = [], i;
+    for (i = 0; i < ROUTES.length; i++) if (ROUTES[i].family === f) arr.push(ROUTES[i]);
+    return arr;
+  }
+
+  function routeCard(r) {
+    var dist = r.nm ? ('≈ ' + fmt(r.nm) + ' nm · ' + fmt(kmOf(r.nm)) + ' км') : ('≈ ' + fmt(r.km) + ' км по железной дороге');
+    var hiddenId = 'route-' + r.id;
+    return '<article class="card entry route-card" id="' + hiddenId + '" data-family="' + r.family + '" aria-labelledby="' + hiddenId + '-title">' +
+      '<div class="card-head"><div><div class="sec-idx">' + esc(r.group) + ' · ' + esc(r.vessel) + '</div>' +
+      '<h3 class="entry-title" id="' + hiddenId + '-title">' + esc(r.code) + ' — ' + esc(r.name) + '</h3></div>' +
+      '<div class="entry-actions"><span class="dist-badge">' + esc(dist) + '</span>' +
+      '<label class="done no-print"><input type="checkbox" data-done="' + hiddenId + '"><span>изучено</span></label></div></div>' +
+      '<p class="what"><strong>Что это.</strong> ' + esc(r.desc) + '</p>' +
+      '<div class="entry-tags"><span><b>Тип судна:</b> ' + esc(r.vessel) + '</span><span><b>Корзина:</b> ' + esc(r.basket) + '</span></div>' +
+      '<div class="block key"><h4 class="block-title">Цепочка маршрута</h4><p>' + esc(r.chain) + '</p></div>' +
+      '<div class="block"><h4 class="block-title">Акватории и узлы</h4><p>' + esc(r.waters) + '</p></div>' +
+      '<div class="block"><h4 class="block-title">Промежуточные порты и станции</h4><p>' + esc(r.ports) + '</p></div>' +
+      '</article>';
+  }
+
+  var FAM = ['bci','bpi','bsi','bhsi','wci','scfi','fbx','erai'];
+  var fi, arr, html, j;
+  for (fi = 0; fi < FAM.length; fi++) {
+    arr = byFamily(FAM[fi]);
+    html = '';
+    for (j = 0; j < arr.length; j++) html += routeCard(arr[j]);
+    document.getElementById('routes-' + FAM[fi]).innerHTML = html;
+  }
+
+  /* Registry table */
+  var reg = document.getElementById('registry-body');
+  if (reg) {
+    var rows = '', i;
+    for (i = 0; i < ROUTES.length; i++) {
+      var r = ROUTES[i];
+      rows += '<tr><td>' + esc(r.group) + '</td><th scope="row"><a href="#route-' + esc(r.id) + '">' + esc(r.code) + '</a></th><td>' + esc(r.name) + '</td><td>' + esc(r.vessel) + '</td><td>' + (r.nm ? fmt(r.nm) : '—') + '</td><td>' + (r.nm ? fmt(kmOf(r.nm)) : fmt(r.km)) + '</td></tr>';
+    }
+    reg.innerHTML = rows;
+  }
+
+  /* Filter + search */
+  var q = document.getElementById('q');
+  var found = document.getElementById('found');
+  var cards = document.querySelectorAll('.route-card');
+  var gloss = document.querySelectorAll('.glossary-item');
+  var sections = document.querySelectorAll('.family');
+  var activeFamily = 'all';
+  var filterBtns = document.querySelectorAll('.filter-btn');
+
+  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  function applyView() {
+    var query = norm(q ? q.value : '').trim();
+    var n = 0, i, card, match;
+    for (i = 0; i < cards.length; i++) {
+      card = cards[i];
+      match = (activeFamily === 'all' || card.getAttribute('data-family') === activeFamily);
+      if (match && query) match = norm(card.textContent).indexOf(query) !== -1;
+      if (match) { card.className = card.className.replace(/\s*is-hidden/g, ''); n++; }
+      else if (card.className.indexOf('is-hidden') === -1) card.className += ' is-hidden';
+    }
+    for (i = 0; i < sections.length; i++) {
+      var fam = sections[i].getAttribute('data-family-block');
+      var any = sections[i].querySelectorAll('.route-card:not(.is-hidden)').length;
+      if ((activeFamily !== 'all' && fam !== activeFamily) || (query && any === 0)) {
+        if (sections[i].className.indexOf('is-hidden') === -1) sections[i].className += ' is-hidden';
+      } else {
+        sections[i].className = sections[i].className.replace(/\s*is-hidden/g, '');
+      }
+    }
+    var gl = document.getElementById('glossary');
+    if (gl) {
+      if (activeFamily !== 'all') gl.className += ' is-hidden';
+      else gl.className = gl.className.replace(/\s*is-hidden/g, '');
+    }
+    if (found) found.textContent = query ? ('Найдено: ' + n) : ('Маршрутов: ' + n);
+  }
+
+  for (i = 0; i < filterBtns.length; i++) {
+    filterBtns[i].addEventListener('click', function () {
+      var b, j2;
+      activeFamily = this.getAttribute('data-filter');
+      for (j2 = 0; j2 < filterBtns.length; j2++) filterBtns[j2].className = filterBtns[j2].className.replace(' is-active', '');
+      this.className += ' is-active';
+      applyView();
+    });
+  }
+  if (q) q.addEventListener('input', applyView);
+  applyView();
+
+  /* Progress */
+  var KEY = 'rn_routes_encyclopedia_v1';
+  var boxes = document.querySelectorAll('input[data-done]');
+  var out = document.getElementById('progress');
+  var btn = document.getElementById('printBtn');
+  function readState() { try { return JSON.parse(window.localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function writeState(s) { try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function renderProgress() {
+    var c = 0, i2;
+    for (i2 = 0; i2 < boxes.length; i2++) if (boxes[i2].checked) c++;
+    if (out) out.textContent = 'изучено ' + c + ' из ' + boxes.length;
+  }
+  var state = readState() || {};
+  for (var i3 = 0; i3 < boxes.length; i3++) {
+    (function (box) {
+      if (state[box.getAttribute('data-done')]) box.checked = true;
+      box.addEventListener('change', function () {
+        var s = readState() || {};
+        s[box.getAttribute('data-done')] = box.checked;
+        writeState(s);
+        renderProgress();
+      });
+    })(boxes[i3]);
+  }
+  renderProgress();
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ERAI East — интерактивная карта 8 физических железнодорожных маршрутов: Брест, Малашевичи, Дорогуск, Славкув → Достык, Алтынколь.">
+<title>ERAI East — интерактивная карта маршрутов</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#0a0b0e;
+  --panel:#111318;
+  --line:#232733;
+  --text:#e8eaf0;
+  --muted:#98a1b3;
+  --accent:#9945FF;
+  --accent-2:#2DE1C2;
+  --warn:#f0b24a;
+  --topbar-h:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(153,69,255,.16), transparent 60%),
+    radial-gradient(700px 460px at 100% 0, rgba(45,225,194,.09), transparent 55%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(10,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.logo{display:block;width:80px;height:80px;object-fit:contain;border-radius:14px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+.brand-meta{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:10px}
+.print-btn{font:inherit;font-size:12px;color:var(--text);background:#151821;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+.wrap{max-width:1320px;margin:0 auto;padding:30px 22px 70px}
+.kicker{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-2)}
+.page-title{margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.lead{margin:0;max-width:900px;font-size:18px;color:#cfd5e1}
+.note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);font-size:14px;color:#d7dbe6}
+.note strong{color:var(--text)}
+.formula{display:inline-block;margin:14px 0 0;padding:8px 12px;border:1px solid rgba(45,225,194,.3);border-radius:10px;background:rgba(45,225,194,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--accent-2);line-height:1.5}
+
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.sidebar{position:sticky;top:calc(var(--topbar-h) + 16px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.sidebar-title{margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
+.route-list{display:flex;flex-direction:column;gap:7px}
+.route-btn{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:rgba(255,255,255,.02);border:1px solid var(--line);border-left:3px solid var(--c,#2DE1C2);border-radius:10px;padding:9px 10px;cursor:pointer}
+.route-btn:hover{border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.07)}
+.route-btn.is-active{background:rgba(45,225,194,.08);border-color:var(--c,#2DE1C2);box-shadow:0 0 0 1px rgba(45,225,194,.18) inset}
+.route-btn .rb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-btn .rb-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--accent-2);letter-spacing:.02em}
+.route-btn .rb-weight{font-size:11px;color:var(--muted)}
+.route-btn .rb-name{display:block;margin-top:2px;font-size:12.5px;line-height:1.35}
+.route-btn .rb-dist{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.route-btn.all-btn{border-left-color:#94a3b8}
+.route-btn.all-btn .rb-code{color:var(--text)}
+
+.route-detail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.rd-kicker{margin:0 0 3px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.rd-title{margin:0 0 6px;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.rd-metrics{display:flex;flex-wrap:wrap;gap:5px 10px;margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+.rd-metrics span{padding:2px 7px;border:1px solid var(--line);border-radius:999px}
+.route-detail p{margin:0 0 7px;color:#cfd5e1;line-height:1.45}
+.route-detail p b{color:var(--text)}
+.route-detail .rd-alt{font-size:12px;color:var(--muted)}
+.route-detail ol{margin:0;padding-left:18px}
+.route-detail li{margin:3px 0}
+
+.map-shell{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1020}
+.map{width:100%;height:72vh;min-height:560px}
+.map-legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(17,19,24,.9)}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.map-note{padding:0 14px 12px;border-top:0;background:rgba(17,19,24,.9);font-size:11px;color:var(--muted)}
+
+.leaflet-container{font-family:inherit;background:#0b1020}
+.leaflet-control-zoom a{background:#111318!important;color:#e8eaf0!important;border-color:#232733!important}
+.leaflet-control-zoom a:hover{background:#1b2030!important}
+.leaflet-control-attribution{background:rgba(10,11,14,.74)!important;color:#98a1b3!important;font-size:10px!important}
+.leaflet-control-attribution a{color:#98a1b3!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111318;color:#e8eaf0;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content b{color:var(--accent-2)}
+.leaflet-popup-close-button{color:#98a1b3}
+.leaflet-tooltip{background:#0f1115;color:#e8eaf0;border:1px solid #2a2f3c;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:11px;line-height:1.3}
+.leaflet-tooltip-top:before{border-top-color:#0f1115}
+.leaflet-tooltip-bottom:before{border-bottom-color:#0f1115}
+.leaflet-tooltip-left:before{border-left-color:#0f1115}
+.leaflet-tooltip-right:before{border-right-color:#0f1115}
+.leaflet-tooltip.perm-label{background:rgba(10,11,14,.82);border-color:rgba(45,225,194,.35);color:#e8eaf0;font-size:10px;padding:2px 5px;white-space:nowrap}
+
+.table-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:13px}
+thead th{background:#161a23;color:var(--text);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);color:#cfd5e1;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+tbody tr:hover{background:rgba(153,69,255,.08)}
+.sum-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--accent-2);text-decoration:none;border-bottom:1px dotted rgba(45,225,194,.4);font-size:12px}
+.sum-code:hover{border-color:var(--accent-2)}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .route-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .map{height:64vh;min-height:480px}
+}
+@media (max-width:640px){
+  :root{--topbar-h:72px}
+  .topbar-inner{padding:8px 14px}
+  .logo{width:56px;height:56px}
+  .brand-name{font-size:18px}
+  .brand-meta{font-size:9.5px}
+  .wrap{padding:22px 14px 48px}
+  .lead{font-size:16px}
+  .map{height:58vh;min-height:420px}
+  .sidebar{padding:12px}
+}
+@media print{
+  :root{--bg:#ffffff;--panel:#ffffff;--line:#b9b9b9;--text:#111111;--muted:#555555;--accent:#5b2ea6;--accent-2:#0e6e63}
+  body{background:#fff!important;color:#111}
+  .topbar,.sidebar,.map-legend,.map-note,.no-print,.skip{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .layout{display:block}
+  .map-shell{display:none}
+  .note{background:#fff;border-color:#bbb}
+  .formula{color:#111;border-color:#999;background:#fff}
+  a{color:#111;text-decoration:none}
+  .page-title{font-size:26pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div class="brand-text">
+        <h1 class="brand-name">RightNow</h1>
+        <span class="brand-meta">личная энциклопедия · ERAI East</span>
+      </div>
+    </div>
+    <div class="tools no-print">
+      <button class="print-btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="kicker">ERAI East · Index1520 · интерактивная карта</p>
+  <h2 class="page-title">ERAI East — восемь физических маршрутов на карте</h2>
+  <p class="lead">ERAI-E-01 … ERAI-E-08: восточное направление Европа → Китай. Четыре входа/выхода в Европе — Брест, Малашевичи, Дорогуск, Славкув; два выхода в Китай — Достык и Алтынколь. Нажмите код в панели слева или на линию на карте.</p>
+
+  <div class="note">
+    <strong>Что на карте.</strong> Линия — физический железнодорожный маршрут по колее 1520 мм. Крупные точки — начальная и конечная станции, голубые — погранпереходы, фиолетовые — промежуточные узлы и станции. Расстояния — ориентировочные по железной дороге, только в километрах. Морских участков, проливов и каналов на этом маршруте нет. ERAI-E-коды — служебные обозначения этой справки.
+  </div>
+  <div class="formula">ERAI East: 8 маршрутов = 4 входа в Европу (Брест, Малашевичи, Дорогуск, Славкув) × 2 выхода в Китай (Достык, Алтынколь) · направление Европа → Китай · единица индекса USD/FEU</div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Выбор маршрута">
+      <h3 class="sidebar-title">Маршруты ERAI East</h3>
+      <div class="route-list" id="route-list"></div>
+      <div class="route-detail" id="route-info" aria-live="polite"></div>
+    </aside>
+
+    <section class="map-shell" aria-label="Интерактивная карта маршрутов ERAI East">
+      <div id="map" class="map"></div>
+      <div class="map-legend no-print">
+        <span><i class="legend-dot" style="background:#2DE1C2"></i>старт / финиш</span>
+        <span><i class="legend-dot" style="background:#7dd3fc"></i>погранпереход</span>
+        <span><i class="legend-dot" style="background:#9945FF"></i>станция / узел</span>
+        <span><i class="legend-dot" style="background:#6b7280"></i>город</span>
+      </div>
+      <div class="map-note no-print">Клик по точке — подпись. Колесо мыши — масштаб, перетаскивание — сдвиг карты. Тайлы — CARTO dark_all.</div>
+    </section>
+  </div>
+
+  <section id="summary" aria-labelledby="summary-title">
+    <h2 class="section-title" id="summary-title">Сводная таблица ERAI East</h2>
+    <p class="section-sub">8 физических маршрутов восточного направления: старт в Европе, выход в Китай, расстояние по железной дороге. Нажмите код, чтобы открыть маршрут на карте.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Код</th>
+            <th scope="col">Маршрут</th>
+            <th scope="col">Старт в Европе</th>
+            <th scope="col">Выход в Китай</th>
+            <th scope="col">Км по ж/д</th>
+          </tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">Расстояния — ориентировочные по железной дороге, не официальные данные Index1520. Точный перечень погранпереходов и расстояний сверяйте в методологии Index1520.</p>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var N = {
+    dostyk:      {n:'Достык (Dostyk)',        lat:45.25,  lng:82.49, kind:'border', note:'Погранпереход Казахстан–Китай (Достык).'},
+    altynkol:    {n:'Алтынколь (Altynkol)',    lat:44.21,  lng:80.41, kind:'border', note:'Погранпереход Казахстан–Китай (Хоргос).'},
+    aktogay:     {n:'Актогай',                 lat:46.95,  lng:75.24, kind:'station', note:'Станция в Карагандинской области.'},
+    balkhash:    {n:'Балхаш',                  lat:46.84,  lng:74.99, kind:'station', note:'Станция у озера Балхаш.'},
+    karaganda:   {n:'Караганда',               lat:49.81,  lng:73.11, kind:'hub', note:'Крупный железнодорожный узел.'},
+    astana:      {n:'Астана',                  lat:51.17,  lng:71.43, kind:'hub', note:'Столица Казахстана, железнодорожный узел.'},
+    petropavlovsk:{n:'Петропавловск',          lat:54.87,  lng:69.15, kind:'hub', note:'Пограничный узел Казахстан–Россия.'},
+    omsk:        {n:'Омск',                    lat:54.99,  lng:73.37, kind:'station', note:'Россия, Иртыш.'},
+    chelyabinsk: {n:'Челябинск',               lat:55.16,  lng:61.40, kind:'hub', note:'Россия, Южный Урал.'},
+    samara:      {n:'Самара',                  lat:53.20,  lng:50.10, kind:'station', note:'Россия, Волга.'},
+    moscow:      {n:'Москва',                  lat:55.75,  lng:37.62, kind:'hub', note:'Крупнейший железнодорожный узел России.'},
+    smolensk:    {n:'Смоленск',                lat:54.78,  lng:32.05, kind:'station', note:'Россия, запад.'},
+    minsk:       {n:'Минск',                   lat:53.90,  lng:27.56, kind:'hub', note:'Беларусь.'},
+    baranovichi: {n:'Барановичи',              lat:53.13,  lng:26.02, kind:'station', note:'Беларусь, узел.'},
+    brest:       {n:'Брест (Brest)',           lat:52.10,  lng:23.73, kind:'border', note:'Погранпереход Беларусь–Польша.'},
+    terespol:    {n:'Тересполь',               lat:52.07,  lng:23.60, kind:'border', note:'Польша, напротив Бреста.'},
+    malaszewicze:{n:'Малашевичи (Małaszewicze)', lat:52.03, lng:23.55, kind:'hub', note:'Польша, терминал.'},
+    warsaw:      {n:'Варшава',                 lat:52.23,  lng:21.01, kind:'hub', note:'Польша, узел.'},
+    lublin:      {n:'Люблин',                  lat:51.25,  lng:22.57, kind:'station', note:'Польша.'},
+    dorohusk:    {n:'Дорогуск (Dorohusk)',    lat:51.16,  lng:23.80, kind:'border', note:'Польша, погранпереход.'},
+    lodz:        {n:'Лодзь',                   lat:51.76,  lng:19.46, kind:'station', note:'Польша.'},
+    slawkow:     {n:'Славкув (Sławków)',       lat:50.30,  lng:19.36, kind:'hub', note:'Польша, терминал.'},
+    zhetygen:    {n:'Жетыген',                 lat:43.78,  lng:77.20, kind:'station', note:'Казахстан, узел.'},
+    almaty:      {n:'Алматы',                  lat:43.24,  lng:76.89, kind:'hub', note:'Казахстан.'},
+    shu:         {n:'Шу',                      lat:43.60,  lng:73.75, kind:'station', note:'Казахстан, узловая станция.'}
+  };
+
+  var COMMON = ['petropavlovsk','omsk','chelyabinsk','samara','moscow','smolensk','minsk','baranovichi','brest'];
+  var EXIT_PATHS = {
+    dostyk: ['dostyk','aktogay','balkhash','karaganda','astana'].concat(COMMON),
+    altynkol: ['altynkol','zhetygen','almaty','shu','astana'].concat(COMMON)
+  };
+  var SUFFIX = {
+    brest: [],
+    malaszewicze: ['terespol','malaszewicze'],
+    dorohusk: ['terespol','warsaw','lublin','dorohusk'],
+    slawkow: ['terespol','malaszewicze','warsaw','lodz','slawkow']
+  };
+  var LABEL = {
+    brest:'Брест',
+    malaszewicze:'Малашевичи',
+    dorohusk:'Дорогуск',
+    slawkow:'Славкув',
+    dostyk:'Достык',
+    altynkol:'Алтынколь'
+  };
+  var KMD = {
+    brest:       {dostyk:5200, altynkol:5050},
+    malaszewicze:{dostyk:5450, altynkol:5300},
+    dorohusk:    {dostyk:5650, altynkol:5500},
+    slawkow:     {dostyk:5800, altynkol:5650}
+  };
+  var COLORS = ['#2DE1C2','#9945FF','#4ea3ff','#ffb84d','#ff6b8b','#c084fc','#22d3ee','#a3e635'];
+
+  var DATA = {};
+  var ORDER = [];
+  var entries = ['brest','malaszewicze','dorohusk','slawkow'];
+  var exits = ['dostyk','altynkol'];
+  var idx = 0, eni, exi, pi, key;
+
+  for (eni = 0; eni < entries.length; eni++) {
+    for (exi = 0; exi < exits.length; exi++) {
+      idx++;
+      var entry = entries[eni];
+      var ex = exits[exi];
+
+      var keys = EXIT_PATHS[ex].concat(SUFFIX[entry]).slice().reverse();
+      var path = [], points = [];
+      for (pi = 0; pi < keys.length; pi++) {
+        key = keys[pi];
+        path.push([N[key].lat, N[key].lng]);
+        var kind = (pi === 0) ? 'start' : (pi === keys.length - 1) ? 'end' : N[key].kind;
+        points.push({
+          lat:N[key].lat, lng:N[key].lng, name:N[key].n, kind:kind,
+          perm:(pi === 0 || pi === keys.length - 1), note:N[key].note
+        });
+      }
+
+      var code = 'ERAI-E-' + (idx < 10 ? '0' + idx : idx);
+      var names = [];
+      for (pi = 0; pi < keys.length; pi++) names.push(N[keys[pi]].n);
+
+      DATA[code] = {
+        code: code,
+        name: LABEL[entry] + ' → ' + LABEL[ex],
+        shortName: LABEL[entry] + ' → ' + LABEL[ex],
+        startName: LABEL[entry],
+        endName: LABEL[ex],
+        km: KMD[entry][ex],
+        vessel: 'Контейнерный поезд',
+        unit: 'USD/FEU',
+        color: COLORS[idx - 1],
+        desc: 'Физический маршрут ERAI восточного направления: старт в Европе через ' + LABEL[entry] + ', выход в Китай через ' + LABEL[ex] + '.',
+        chain: names.join(' → '),
+        alt: 'Сухопутный маршрут по колее 1520 мм; морских участков, проливов и каналов нет. Расстояние — ориентир по железной дороге.',
+        path: path,
+        points: points
+      };
+      ORDER.push(code);
+    }
+  }
+
+  var KINDS = {
+    start: {c:'#2DE1C2', r:7, label:'старт'},
+    end: {c:'#f0b24a', r:7, label:'финиш'},
+    border: {c:'#7dd3fc', r:5, label:'погранпереход'},
+    hub: {c:'#9945FF', r:5, label:'узел'},
+    station: {c:'#9945FF', r:4, label:'станция'},
+    city: {c:'#6b7280', r:4, label:'город'}
+  };
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  var map = L.map('map', {scrollWheelZoom:true, minZoom:2, maxZoom:20, worldCopyJump:true}).setView([50,55],4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5wcv_1_e493f17b103116e97ce2e044', {
+    maxZoom: 20,
+    subdomains: 'abcd',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> | Leaflet'
+  }).addTo(map);
+  L.control.scale({imperial:true, metric:true}).addTo(map);
+
+  function pointStyle(kind) { return KINDS[kind] || KINDS.station; }
+
+  var layers = {};
+  function buildRouteLayer(code) {
+    var route = DATA[code];
+    var group = L.layerGroup();
+    var i, j;
+
+    L.polyline(route.path, {color:'#000000', weight:9, opacity:.38, lineCap:'round', lineJoin:'round'}).addTo(group);
+    var line = L.polyline(route.path, {color:route.color, weight:4, opacity:.95, lineCap:'round', lineJoin:'round'}).addTo(group);
+    line.bindPopup('<b>' + esc(code) + ' — ' + esc(route.name) + '</b><br>' + esc(route.desc) + '<br><br>≈ ' + fmt(route.km) + ' км по железной дороге');
+    line.on('click', function () { setActive(code); });
+
+    for (j = 0; j < route.points.length; j++) {
+      var p = route.points[j];
+      var st = pointStyle(p.kind);
+      var m = L.circleMarker([p.lat, p.lng], {
+        radius: st.r, fillColor: st.c, color: '#0a0b0e', weight: 1.5, opacity: 1, fillOpacity: 0.95
+      }).addTo(group);
+
+      m.bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.note || '') + '<br><span style="color:#98a1b3">' + esc(st.label) + '</span>');
+      if (p.perm) {
+        m.bindTooltip(p.name, {permanent:true, direction:'top', offset:[0,-7], className:'perm-label', opacity:0.95});
+      } else {
+        m.bindTooltip(p.name, {direction:'top', offset:[0,-6], opacity:0.95});
+      }
+    }
+    return group;
+  }
+
+  var i, code;
+  for (i = 0; i < ORDER.length; i++) {
+    code = ORDER[i];
+    layers[code] = buildRouteLayer(code);
+  }
+
+  function buildButtons() {
+    var html = '<button type="button" class="route-btn all-btn is-active" data-route="all" aria-pressed="true">' +
+      '<span class="rb-top"><span class="rb-code">ВСЕ</span><span class="rb-weight">8 маршрутов</span></span>' +
+      '<span class="rb-name">Показать все маршруты ERAI East</span>' +
+      '<span class="rb-dist">ERAI-E-01 … ERAI-E-08</span></button>';
+    for (var k = 0; k < ORDER.length; k++) {
+      var d = DATA[ORDER[k]];
+      html += '<button type="button" class="route-btn" data-route="' + d.code + '" style="--c:' + d.color + '" aria-pressed="false">' +
+        '<span class="rb-top"><span class="rb-code">' + d.code + '</span><span class="rb-weight">по ж/д</span></span>' +
+        '<span class="rb-name">' + esc(d.name) + '</span>' +
+        '<span class="rb-dist">≈ ' + fmt(d.km) + ' км</span></button>';
+    }
+    document.getElementById('route-list').innerHTML = html;
+  }
+
+  function infoAll() {
+    var h = '<div class="rd-kicker">ERAI East · 8 маршрутов</div><div class="rd-title">Все маршруты</div>' +
+      '<p>Показаны все физические маршруты восточного направления. Выберите код слева или кликните по линии на карте.</p><ol>';
+    for (var k = 0; k < ORDER.length; k++) {
+      var d = DATA[ORDER[k]];
+      h += '<li><b>' + d.code + '</b> — ' + esc(d.name) + ' <span style="color:#98a1b3">(≈ ' + fmt(d.km) + ' км)</span></li>';
+    }
+    h += '</ol><p class="rd-alt">Клик по линии или маркеру открывает подпись.</p>';
+    return h;
+  }
+
+  function infoRoute(code) {
+    var d = DATA[code];
+    return '<div class="rd-kicker">ERAI East · физический маршрут</div>' +
+      '<div class="rd-title">' + d.code + ' — ' + esc(d.name) + '</div>' +
+      '<div class="rd-metrics"><span>≈ ' + fmt(d.km) + ' км по ж/д</span><span>' + esc(d.vessel) + '</span></div>' +
+      '<p><b>Что это:</b> ' + esc(d.desc) + '</p>' +
+      '<p><b>Цепочка:</b> ' + esc(d.chain) + '</p>' +
+      '<p class="rd-alt">' + esc(d.alt) + '</p>';
+  }
+
+  var active = 'all';
+
+  function setActive(code) {
+    active = code;
+    var k;
+    for (k = 0; k < ORDER.length; k++) {
+      var c = ORDER[k];
+      if (code === 'all' || c === code) {
+        if (!map.hasLayer(layers[c])) map.addLayer(layers[c]);
+      } else {
+        if (map.hasLayer(layers[c])) map.removeLayer(layers[c]);
+      }
+    }
+
+    var btns = document.querySelectorAll('.route-btn');
+    for (k = 0; k < btns.length; k++) {
+      var is = btns[k].getAttribute('data-route') === code;
+      btns[k].className = btns[k].className.replace(' is-active', '');
+      if (is) btns[k].className += ' is-active';
+      btns[k].setAttribute('aria-pressed', is ? 'true' : 'false');
+    }
+
+    var box = document.getElementById('route-info');
+    if (code === 'all') {
+      box.innerHTML = infoAll();
+      map.setView([50,55],4);
+    } else {
+      box.innerHTML = infoRoute(code);
+      var b = L.latLngBounds(DATA[code].path);
+      map.fitBounds(b, {padding:[30,30], maxZoom:7});
+    }
+  }
+
+  buildButtons();
+
+  var list = document.getElementById('route-list');
+  list.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== list && !el.getAttribute('data-route')) el = el.parentNode;
+    if (el && el !== list) setActive(el.getAttribute('data-route'));
+  });
+
+  /* Summary table */
+  var tbody = document.getElementById('summary-body');
+  var rows = '';
+  for (i = 0; i < ORDER.length; i++) {
+    var r = DATA[ORDER[i]];
+    rows += '<tr><td><a class="sum-code" href="#summary" data-summary-code="' + r.code + '">' + r.code + '</a></td>' +
+      '<td>' + esc(r.name) + '</td>' +
+      '<td>' + esc(r.startName) + '</td>' +
+      '<td>' + esc(r.endName) + '</td>' +
+      '<td>' + fmt(r.km) + '</td></tr>';
+  }
+  tbody.innerHTML = rows;
+
+  function summaryClick(ev) {
+    var a = ev.target;
+    if (!a || !a.getAttribute || !a.getAttribute('data-summary-code')) return;
+    ev.preventDefault();
+    setActive(a.getAttribute('data-summary-code'));
+    document.getElementById('map').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  document.getElementById('summary-body').addEventListener('click', summaryClick);
+
+  setActive('all');
+
+  var btn = document.getElementById('printBtn');
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BCI 5TC — интерактивная карта маршрутов C8, C9, C10, C14, C16: порты, проливы, каналы, акватории.">
+<title>BCI 5TC — интерактивная карта маршрутов</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#0a0b0e;
+  --panel:#111318;
+  --line:#232733;
+  --text:#e8eaf0;
+  --muted:#98a1b3;
+  --accent:#9945FF;
+  --accent-2:#2DE1C2;
+  --warn:#f0b24a;
+  --topbar-h:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(153,69,255,.16), transparent 60%),
+    radial-gradient(700px 460px at 100% 0, rgba(45,225,194,.09), transparent 55%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(10,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.logo{display:block;width:80px;height:80px;object-fit:contain;border-radius:14px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+.brand-meta{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:10px}
+.print-btn{font:inherit;font-size:12px;color:var(--text);background:#151821;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+.wrap{max-width:1320px;margin:0 auto;padding:30px 22px 70px}
+.kicker{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-2)}
+.page-title{margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.lead{margin:0;max-width:900px;font-size:18px;color:#cfd5e1}
+.note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);font-size:14px;color:#d7dbe6}
+.note strong{color:var(--text)}
+.formula{display:inline-block;margin:14px 0 0;padding:8px 12px;border:1px solid rgba(45,225,194,.3);border-radius:10px;background:rgba(45,225,194,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent-2)}
+
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.sidebar{position:sticky;top:calc(var(--topbar-h) + 16px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.sidebar-title{margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
+.route-list{display:flex;flex-direction:column;gap:7px}
+.route-btn{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:rgba(255,255,255,.02);border:1px solid var(--line);border-left:3px solid var(--c,#2DE1C2);border-radius:10px;padding:9px 10px;cursor:pointer}
+.route-btn:hover{border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.07)}
+.route-btn.is-active{background:rgba(45,225,194,.08);border-color:var(--c,#2DE1C2);box-shadow:0 0 0 1px rgba(45,225,194,.18) inset}
+.route-btn .rb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-btn .rb-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--accent-2);letter-spacing:.03em}
+.route-btn .rb-weight{font-size:11px;color:var(--muted)}
+.route-btn .rb-name{display:block;margin-top:2px;font-size:12.5px;line-height:1.35}
+.route-btn .rb-dist{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.route-btn.all-btn{border-left-color:#94a3b8}
+.route-btn.all-btn .rb-code{color:var(--text)}
+
+.route-detail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.rd-kicker{margin:0 0 3px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.rd-title{margin:0 0 6px;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.rd-metrics{display:flex;flex-wrap:wrap;gap:5px 10px;margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+.rd-metrics span{padding:2px 7px;border:1px solid var(--line);border-radius:999px}
+.route-detail p{margin:0 0 7px;color:#cfd5e1;line-height:1.45}
+.route-detail p b{color:var(--text)}
+.route-detail .rd-alt{font-size:12px;color:var(--muted)}
+.route-detail ol{margin:0;padding-left:18px}
+.route-detail li{margin:3px 0}
+
+.map-shell{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1020}
+.map{width:100%;height:72vh;min-height:560px}
+.map-legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(17,19,24,.9)}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.map-note{padding:0 14px 12px;border-top:0;background:rgba(17,19,24,.9);font-size:11px;color:var(--muted)}
+.map-caption{position:absolute;z-index:400;left:12px;bottom:12px;max-width:380px;pointer-events:none;display:none}
+
+.leaflet-container{font-family:inherit;background:#0b1020}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.7) contrast(1.05) saturate(.45)}
+.leaflet-control-zoom a{background:#111318!important;color:#e8eaf0!important;border-color:#232733!important}
+.leaflet-control-zoom a:hover{background:#1b2030!important}
+.leaflet-control-attribution{background:rgba(10,11,14,.74)!important;color:#98a1b3!important;font-size:10px!important}
+.leaflet-control-attribution a{color:#98a1b3!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111318;color:#e8eaf0;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content b{color:var(--accent-2)}
+.leaflet-popup-close-button{color:#98a1b3}
+.leaflet-tooltip{background:#0f1115;color:#e8eaf0;border:1px solid #2a2f3c;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:11px;line-height:1.3}
+.leaflet-tooltip-top:before{border-top-color:#0f1115}
+.leaflet-tooltip-bottom:before{border-bottom-color:#0f1115}
+.leaflet-tooltip-left:before{border-left-color:#0f1115}
+.leaflet-tooltip-right:before{border-right-color:#0f1115}
+.leaflet-tooltip.perm-label{background:rgba(10,11,14,.82);border-color:rgba(45,225,194,.35);color:#e8eaf0;font-size:10px;padding:2px 5px;white-space:nowrap}
+
+.table-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}
+thead th{background:#161a23;color:var(--text);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);color:#cfd5e1;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+tbody tr:hover{background:rgba(153,69,255,.08)}
+.sum-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--accent-2);text-decoration:none;border-bottom:1px dotted rgba(45,225,194,.4)}
+.sum-code:hover{border-color:var(--accent-2)}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .route-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .map{height:64vh;min-height:480px}
+}
+@media (max-width:640px){
+  :root{--topbar-h:72px}
+  .topbar-inner{padding:8px 14px}
+  .logo{width:56px;height:56px}
+  .brand-name{font-size:18px}
+  .brand-meta{font-size:9.5px}
+  .wrap{padding:22px 14px 48px}
+  .lead{font-size:16px}
+  .map{height:58vh;min-height:420px}
+  .sidebar{padding:12px}
+}
+@media print{
+  :root{--bg:#ffffff;--panel:#ffffff;--line:#b9b9b9;--text:#111111;--muted:#555555;--accent:#5b2ea6;--accent-2:#0e6e63}
+  body{background:#fff!important;color:#111}
+  .topbar,.sidebar,.map-legend,.map-note,.no-print,.skip{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .layout{display:block}
+  .map-shell{display:none}
+  .note{background:#fff;border-color:#bbb}
+  .formula{color:#111;border-color:#999;background:#fff}
+  a{color:#111;text-decoration:none}
+  .page-title{font-size:26pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div class="brand-text">
+        <h1 class="brand-name">RightNow</h1>
+        <span class="brand-meta">личная энциклопедия · BCI 5TC</span>
+      </div>
+    </div>
+    <div class="tools no-print">
+      <button class="print-btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="kicker">BCI 5TC · Capesize · интерактивная карта</p>
+  <h2 class="page-title">BCI 5TC — пять маршрутов на карте</h2>
+  <p class="lead">C8, C9, C10, C14, C16: точки отправления и прибытия, промежуточные порты, проливы, каналы и акватории. Нажмите код в панели слева или на линию на карте, чтобы выбрать маршрут.</p>
+
+  <div class="note">
+    <strong>Что на карте.</strong> Линия — основной вариант маршрута. Крупные жёлтые точки — диапазоны доставки / редиливери (Gibraltar–Hamburg, China–Japan), фиолетовые — промежуточные порты, голубые — проливы, синие — каналы. Дистанции — расчётные ориентиры ±5–10% (<code>1 морская миля = 1,852 км</code>). Для маршрутов time charter указан характерный вариант; альтернативы (US East Coast, US Gulf, St Lawrence, Indonesia, US West Coast) подписаны в карточке.
+  </div>
+  <div class="formula">BCI 5TC = 0,15×C8 + 0,125×C9 + 0,35×C10 + 0,25×C14 + 0,125×C16</div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Выбор маршрута">
+      <h3 class="sidebar-title">Маршруты BCI 5TC</h3>
+      <div class="route-list" id="route-list"></div>
+      <div class="route-detail" id="route-info" aria-live="polite"></div>
+    </aside>
+
+    <section class="map-shell" aria-label="Интерактивная карта маршрутов BCI 5TC">
+      <div id="map" class="map"></div>
+      <div class="map-legend no-print">
+        <span><i class="legend-dot" style="background:#2DE1C2"></i>старт / финиш / диапазон</span>
+        <span><i class="legend-dot" style="background:#9945FF"></i>промежуточный порт</span>
+        <span><i class="legend-dot" style="background:#7dd3fc"></i>пролив / мыс</span>
+        <span><i class="legend-dot" style="background:#59c2ff"></i>канал</span>
+        <span><i class="legend-dot" style="background:#6b7280"></i>акватория</span>
+      </div>
+      <div class="map-note no-print">Клик по точке — подпись. Колесо мыши — масштаб, перетаскивание — сдвиг карты. Слой OSM показан в тёмной теме.</div>
+    </section>
+  </div>
+
+  <section id="summary" aria-labelledby="summary-title">
+    <h2 class="section-title" id="summary-title">Сводная таблица BCI 5TC</h2>
+    <p class="section-sub">Состав корзины BCI 5TC: веса, тип судна, расчётное расстояние. Нажмите код, чтобы открыть маршрут на карте.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Код</th>
+            <th scope="col">Маршрут</th>
+            <th scope="col">Вес в 5TC</th>
+            <th scope="col">Тип судна</th>
+            <th scope="col">Мили</th>
+            <th scope="col">Км</th>
+          </tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">Расстояния — справочные, по кратчайшему коммерческому морскому пути; не официальные данные Baltic Exchange. Для time charter-маршрутов это репрезентативный круг, а не ставка по конкретному рейсу.</p>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = {
+    C8: {
+      code: 'C8', name: 'Гибралтар–Гамбург: трансатлантический круг', shortName: 'Гибралтар–Гамбург', weight: '15%', nm: 9000, vessel: 'Capesize 182 000 dwt', color: '#2DE1C2',
+      desc: 'Тайм-чартерный маршрут BCI: доставка в диапазоне Гибралтар–Гамбург, трансатлантический круг через США/Канаду, редиливери в том же диапазоне.',
+      chain: 'Гибралтар / Хамбург → Атлантический океан → США (Хьюстон, Новый Орлеан, Норфолк, Саванна) → Атлантический океан → Гибралтар / Хамбург',
+      alt: 'Варианты в описании: восточное побережье США, Мексиканский залив, река Св. Лаврентия (Монреаль).',
+      fit: [[24,-100],[55,10]],
+      path: [
+        [36.14,-5.35],[37.0,-9.0],[38.72,-9.14],[37.75,-25.68],[39.0,-45.0],[40.71,-74.0],
+        [36.85,-76.29],[32.0,-79.7],[24.5,-80.1],[25.5,-86.0],[29.95,-90.07],[29.75,-95.36],
+        [26.0,-92.0],[24.5,-80.1],[30.0,-65.0],[42.0,-40.0],[49.0,-15.0],[50.0,-1.5],
+        [51.92,4.48],[53.55,9.99]
+      ],
+      points: [
+        {lat:36.14,lng:-5.35,name:'Гибралтар',kind:'range',perm:true,note:'Диапазон доставки: Гибралтар–Гамбург.'},
+        {lat:53.55,lng:9.99,name:'Гамбург',kind:'range',perm:true,note:'Диапазон редиливери: Гибралтар–Гамбург.'},
+        {lat:51.92,lng:4.48,name:'Роттердам',kind:'port',note:'Порт в диапазоне Гибралтар–Гамбург.'},
+        {lat:38.72,lng:-9.14,name:'Лиссабон',kind:'port',note:'Промежуточный порт / ориентир на Атлантике.'},
+        {lat:37.75,lng:-25.68,name:'Азорские острова',kind:'sea',note:'Ориентир в центральной Атлантике.'},
+        {lat:40.71,lng:-74.0,name:'Нью-Йорк',kind:'port',note:'Порт восточного побережья США.'},
+        {lat:36.85,lng:-76.29,name:'Норфолк',kind:'port',note:'Порт восточного побережья США.'},
+        {lat:24.5,lng:-80.1,name:'Флоридский пролив',kind:'strait',note:'Пролив на пути в Мексиканский залив.'},
+        {lat:25.5,lng:-86.0,name:'Мексиканский залив',kind:'sea',note:'Акватория.'},
+        {lat:29.95,lng:-90.07,name:'Новый Орлеан',kind:'port',note:'Порт Мексиканского залива.'},
+        {lat:29.75,lng:-95.36,name:'Хьюстон',kind:'port',perm:true,note:'Порт Мексиканского залива.'},
+        {lat:50.0,lng:-1.5,name:'Ла-Манш',kind:'strait',note:'Пролив на обратном пути.'},
+        {lat:53.0,lng:4.0,name:'Северное море',kind:'sea',note:'Акватория.'}
+      ]
+    },
+
+    C9: {
+      code: 'C9', name: 'ARA / Пассеро → Китай–Япония', shortName: 'ARA → Китай–Япония', weight: '12,5%', nm: 10500, vessel: 'Capesize 182 000 dwt', color: '#9945FF',
+      desc: 'Тайм-чартерный маршрут BCI: из диапазона ARA (Амстердам–Роттердам–Антверпен) или через мыс Пассеро (Сицилия) рейс в Китай–Японию; основной путь — Суэцким каналом.',
+      chain: 'Амстердам / Роттердам / Антверпен → Северное море → Ла-Манш → Атлантика → Гибралтарский пролив → Средиземное море → Суэцкий канал → Красное море → Баб-эль-Мандебский пролив → Аденский залив → Аравийское море → Индийский океан → Малаккский пролив → Сингапур → Южно-Китайское море → Восточно-Китайское море → Циндао / Шанхай / Иокогама',
+      alt: 'Основной путь — Суэц; альтернатива при перекрытии — мыс Доброй Надежды (на карту не вынесена).',
+      fit: [[0,-10],[55,141]],
+      path: [
+        [51.95,4.1],[51.0,1.5],[49.8,-1.5],[48.4,-5.2],[43.3,-9.3],[38.7,-9.5],[36.0,-5.5],
+        [35.6,0.0],[37.5,8.0],[36.68,15.1],[35.5,22.0],[31.5,32.3],[30.4,32.35],[27.5,33.8],
+        [21.5,39.1],[12.6,43.4],[12.5,48.0],[11.0,55.0],[4.0,73.0],[6.9,79.8],[5.7,95.3],
+        [1.25,103.8],[8.0,112.0],[22.0,118.0],[24.5,119.5],[30.0,124.0],[36.06,120.38],
+        [31.2,121.8],[35.44,139.65],[35.65,139.8]
+      ],
+      points: [
+        {lat:52.37,lng:4.9,name:'Амстердам',kind:'range',note:'Диапазон доставки ARA.'},
+        {lat:51.95,lng:4.1,name:'Роттердам',kind:'range',perm:true,note:'Диапазон доставки ARA.'},
+        {lat:51.22,lng:4.4,name:'Антверпен',kind:'range',note:'Диапазон доставки ARA.'},
+        {lat:51.0,lng:1.5,name:'Дуврский пролив',kind:'strait',note:'Па-де-Кале.'},
+        {lat:48.4,lng:-5.2,name:'мыс Ушан',kind:'cape',note:'Уэссан, выход в Атлантику.'},
+        {lat:38.72,lng:-9.14,name:'Лиссабон',kind:'port',note:'Промежуточный порт.'},
+        {lat:36.0,lng:-5.5,name:'Гибралтарский пролив',kind:'strait',note:'Вход в Средиземное море.'},
+        {lat:36.68,lng:15.1,name:'мыс Пассеро',kind:'cape',note:'Альтернативный старт: Сицилия.'},
+        {lat:31.26,lng:32.3,name:'Порт-Саид',kind:'canal',note:'Вход в Суэцкий канал.'},
+        {lat:30.4,lng:32.35,name:'Суэцкий канал',kind:'canal',note:'Суэцкий канал.'},
+        {lat:27.5,lng:33.8,name:'Красное море',kind:'sea',note:'Акватория.'},
+        {lat:21.5,lng:39.1,name:'Джидда',kind:'port',note:'Порт на Красном море.'},
+        {lat:12.6,lng:43.4,name:'Баб-эль-Мандебский пролив',kind:'strait',note:'Пролив в Аденский залив.'},
+        {lat:12.8,lng:45.0,name:'Аден',kind:'port',note:'Порт в Аденском заливе.'},
+        {lat:11.0,lng:55.0,name:'Аравийское море',kind:'sea',note:'Акватория.'},
+        {lat:6.9,lng:79.8,name:'Коломбо',kind:'port',note:'Промежуточный порт (Шри-Ланка).'},
+        {lat:5.7,lng:95.3,name:'Малаккский пролив',kind:'strait',note:'Пролив между Суматрой и Малайей.'},
+        {lat:1.25,lng:103.8,name:'Сингапур',kind:'port',note:'Промежуточный порт.'},
+        {lat:24.5,lng:119.5,name:'Тайваньский пролив',kind:'strait',note:'Пролив перед Восточно-Китайским морем.'},
+        {lat:36.06,lng:120.38,name:'Циндао',kind:'port',perm:true,note:'Порт Китая.'},
+        {lat:31.2,lng:121.8,name:'Шанхай',kind:'port',note:'Порт Китая.'},
+        {lat:35.44,lng:139.65,name:'Иокогама',kind:'port',perm:true,note:'Порт Японии.'},
+        {lat:35.65,lng:139.8,name:'Токио',kind:'port',note:'Порт Японии.'}
+      ]
+    },
+
+    C10: {
+      code: 'C10', name: 'Китай–Япония: транстихоокеанский круг', shortName: 'Китай–Япония · Тихий океан', weight: '35%', nm: 11000, vessel: 'Capesize 182 000 dwt', color: '#4ea3ff',
+      desc: 'Тайм-чартерный маршрут BCI: из диапазона Китай–Япония транстихоокеанский круг через западное побережье Северной Америки с редиливери в Китае–Японии.',
+      chain: 'Циндао / Шанхай / Иокогама → Восточно-Китайское море → Тихий океан → западное побережье США (Лос-Анджелес, Лонг-Бич, Сиэтл) → Тихий океан → Циндао / Шанхай / Иокогама',
+      alt: 'Варианты портов: Лос-Анджелес, Лонг-Бич, Сиэтл; выход в океан — через Корейский или Сангарский пролив.',
+      fit: [[10,115],[52,245]],
+      path: [
+        [36.06,120.38],[31.2,121.8],[35.44,139.65],[37.0,145.0],[42.0,160.0],[45.0,178.0],
+        [45.0,-179.0],[44.0,-160.0],[40.0,-140.0],[33.74,-118.2],[30.0,-124.0],[25.0,-140.0],
+        [22.0,-160.0],[22.0,-179.0],[22.0,179.0],[26.0,155.0],[30.0,135.0],[35.44,139.65],
+        [31.2,121.8]
+      ],
+      points: [
+        {lat:36.06,lng:120.38,name:'Циндао',kind:'range',perm:true,note:'Диапазон доставки Китай–Япония.'},
+        {lat:31.2,lng:121.8,name:'Шанхай',kind:'range',perm:true,note:'Диапазон доставки Китай–Япония.'},
+        {lat:35.44,lng:139.65,name:'Иокогама',kind:'range',perm:true,note:'Диапазон доставки Китай–Япония.'},
+        {lat:29.0,lng:126.0,name:'Восточно-Китайское море',kind:'sea',note:'Акватория.'},
+        {lat:42.0,lng:-170.0,name:'Тихий океан (север)',kind:'sea',note:'Северная часть маршрута.'},
+        {lat:45.0,lng:-179.5,name:'Линия перемены дат',kind:'sea',note:'Переход через 180-й меридиан.'},
+        {lat:33.74,lng:-118.2,name:'Лос-Анджелес / Лонг-Бич',kind:'port',perm:true,note:'Порт западного побережья США.'},
+        {lat:21.3,lng:-157.8,name:'Гонолулу',kind:'port',note:'Бункерный вариант (Гавайи).'},
+        {lat:22.0,lng:-160.0,name:'Тихий океан (юг)',kind:'sea',note:'Южная часть обратного хода.'}
+      ]
+    },
+
+    C14: {
+      code: 'C14', name: 'Циндао: круг через Бразилию', shortName: 'Циндао · Бразилия', weight: '25%', nm: 22000, vessel: 'Capesize 182 000 dwt', color: '#ffb84d',
+      desc: 'Тайм-чартерный маршрут BCI: доставка в Циндао (возможна ретроспектива до 15 суток после отхода), круг через Бразилию, редиливери в Китае–Японии. Основной путь — мыс Доброй Надежды.',
+      chain: 'Циндао → Южно-Китайское море → Малаккский пролив → Индийский океан → мыс Доброй Надежды → Южная Атлантика → Бразилия (Тубаран, Итагуаи, Понта-да-Мадейра) → Южная Атлантика → мыс Доброй Надежды → Индийский океан → Малаккский пролив → Южно-Китайское море → Китай–Япония',
+      alt: 'Порты Бразилии: Тубаран, Итагуаи, Понта-да-Мадейра. Альтернативный путь — Суэцкий канал (более длинный).',
+      fit: [[-37,-45],[37,141]],
+      path: [
+        [36.06,120.38],[31.2,121.8],[24.5,119.5],[15.0,115.0],[5.7,95.3],[1.25,103.8],
+        [-10.0,85.0],[-20.16,57.5],[-30.0,30.0],[-34.36,18.47],[-30.0,0.0],[-22.0,-25.0],
+        [-20.3,-40.3],[-22.85,-43.85],[-25.0,-30.0],[-34.36,18.47],[-25.0,45.0],[-10.0,70.0],
+        [1.25,103.8],[15.0,115.0],[24.5,119.5],[31.2,121.8],[35.44,139.65]
+      ],
+      points: [
+        {lat:36.06,lng:120.38,name:'Циндао',kind:'range',perm:true,note:'Доставка в Циндао; редиливери — Китай–Япония.'},
+        {lat:31.2,lng:121.8,name:'Шанхай',kind:'port',note:'Порт Китая.'},
+        {lat:35.44,lng:139.65,name:'Иокогама',kind:'range',perm:true,note:'Диапазон редиливери Китай–Япония.'},
+        {lat:24.5,lng:119.5,name:'Тайваньский пролив',kind:'strait',note:'Пролив.'},
+        {lat:15.0,lng:115.0,name:'Южно-Китайское море',kind:'sea',note:'Акватория.'},
+        {lat:5.7,lng:95.3,name:'Малаккский пролив',kind:'strait',note:'Пролив.'},
+        {lat:1.25,lng:103.8,name:'Сингапур',kind:'port',note:'Промежуточный порт.'},
+        {lat:-20.16,lng:57.5,name:'Порт-Луи (Маврикий)',kind:'port',note:'Промежуточный порт на Индийском океане.'},
+        {lat:-34.36,lng:18.47,name:'мыс Доброй Надежды',kind:'cape',perm:true,note:'Главный транзитный мыс.'},
+        {lat:-33.92,lng:18.42,name:'Кейптаун',kind:'port',note:'Порт у мыса Доброй Надежды.'},
+        {lat:-20.3,lng:-40.3,name:'Тубаран',kind:'port',perm:true,note:'Бразилия, железная руда.'},
+        {lat:-22.85,lng:-43.85,name:'Итагуаи',kind:'port',note:'Бразилия.'},
+        {lat:-2.5,lng:-44.4,name:'Понта-да-Мадейра',kind:'port',note:'Бразилия: вариант порта.'},
+        {lat:-25.0,lng:-30.0,name:'Южная Атлантика',kind:'sea',note:'Акватория.'},
+        {lat:-10.0,lng:70.0,name:'Индийский океан',kind:'sea',note:'Акватория.'}
+      ]
+    },
+
+    C16: {
+      code: 'C16', name: 'Северный Китай–Южная Япония: рейс через Австралию', shortName: 'Китай–Япония · Австралия', weight: '12,5%', nm: 7500, vessel: 'Capesize 182 000 dwt', color: '#ff6b8b',
+      desc: 'Тайм-чартерный маршрут BCI: доставка в диапазоне Северный Китай–Южная Япония, рейс через Австралию, Индонезию или западное побережье США; в справке основной вариант — через Австралию.',
+      chain: 'Циндао / Шанхай / Иокогама → Восточно-Китайское море → Южно-Китайское море → Малаккский пролив → Сингапур → Индонезия → Западная Австралия (Порт-Хедленд, Дампир) → обратно → Китай–Япония',
+      alt: 'Альтернативы: через Индонезию (основной вариант на карте) или через западное побережье США (вариант в методике).',
+      fit: [[-22,94],[37,142]],
+      path: [
+        [36.06,120.38],[31.2,121.8],[24.5,119.5],[15.0,115.0],[5.7,95.3],[1.25,103.8],
+        [-2.5,109.5],[-5.0,111.0],[-8.7,115.7],[-15.0,115.0],[-20.31,118.58],[-20.64,116.7],
+        [-15.0,112.0],[-8.7,115.7],[-5.0,111.0],[-2.5,109.5],[1.25,103.8],[5.7,95.3],[15.0,115.0],
+        [24.5,119.5],[31.2,121.8],[36.06,120.38],[35.44,139.65]
+      ],
+      points: [
+        {lat:36.06,lng:120.38,name:'Циндао',kind:'range',perm:true,note:'Диапазон доставки Северный Китай–Южная Япония.'},
+        {lat:31.2,lng:121.8,name:'Шанхай',kind:'range',perm:true,note:'Диапазон доставки.'},
+        {lat:35.44,lng:139.65,name:'Иокогама',kind:'range',perm:true,note:'Диапазон доставки.'},
+        {lat:24.5,lng:119.5,name:'Тайваньский пролив',kind:'strait',note:'Пролив.'},
+        {lat:15.0,lng:115.0,name:'Южно-Китайское море',kind:'sea',note:'Акватория.'},
+        {lat:5.7,lng:95.3,name:'Малаккский пролив',kind:'strait',note:'Пролив.'},
+        {lat:1.25,lng:103.8,name:'Сингапур',kind:'port',note:'Промежуточный порт.'},
+        {lat:-2.5,lng:109.5,name:'пролив Каримата',kind:'strait',note:'Пролив в Индонезии.'},
+        {lat:-5.0,lng:111.0,name:'Яванское море',kind:'sea',note:'Акватория.'},
+        {lat:-8.7,lng:115.7,name:'пролив Ломбок',kind:'strait',note:'Пролив в Индонезии.'},
+        {lat:-15.0,lng:115.0,name:'Индийский океан',kind:'sea',note:'Акватория.'},
+        {lat:-20.31,lng:118.58,name:'Порт-Хедленд',kind:'port',perm:true,note:'Западная Австралия, железная руда.'},
+        {lat:-20.64,lng:116.7,name:'Дампир',kind:'port',note:'Западная Австралия.'},
+        {lat:-6.2,lng:106.8,name:'Джакарта',kind:'port',note:'Порт Индонезии.'},
+        {lat:-7.2,lng:112.7,name:'Сурабая',kind:'port',note:'Порт Индонезии.'}
+      ]
+    }
+  };
+
+  var ORDER = ['C8','C9','C10','C14','C16'];
+  var KINDS = {
+    start: {c:'#2DE1C2', r:7, label:'старт'},
+    end: {c:'#f0b24a', r:7, label:'финиш'},
+    range: {c:'#f0b24a', r:6, label:'диапазон доставки / редиливери'},
+    port: {c:'#9945FF', r:4.5, label:'порт'},
+    strait: {c:'#7dd3fc', r:4.5, label:'пролив'},
+    cape: {c:'#7dd3fc', r:4.5, label:'мыс'},
+    canal: {c:'#59c2ff', r:5, label:'канал'},
+    sea: {c:'#6b7280', r:4, label:'акватория'}
+  };
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function kmOf(nm) { return Math.round(nm * 1.852 / 10) * 10; }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  var map = L.map('map', {scrollWheelZoom:true, minZoom:2, maxZoom:14, worldCopyJump:true}).setView([20,30],2);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5wcv_1_e493f17b103116e97ce2e044', {
+  maxZoom: 20,
+  subdomains: 'abcd',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> | Leaflet'
+}).addTo(map);
+
+  function splitAntimeridian(points) {
+    var segments = [], current = [], i, prev, cur, sign, latCross;
+    for (i = 0; i < points.length; i++) {
+      cur = points[i];
+      if (!current.length) { current.push(cur); continue; }
+      prev = current[current.length - 1];
+      if (Math.abs(cur[1] - prev[1]) > 180) {
+        sign = prev[1] > 0 ? 180 : -180;
+        latCross = prev[0] + (cur[0] - prev[0]) * ((sign - prev[1]) / (cur[1] - prev[1]));
+        current.push([latCross, sign]);
+        segments.push(current);
+        current = [[latCross, -sign], cur];
+      } else {
+        current.push(cur);
+      }
+    }
+    if (current.length) segments.push(current);
+    return segments;
+  }
+
+  function pointStyle(kind) {
+    return KINDS[kind] || KINDS.port;
+  }
+
+  var layers = {};
+  function buildRouteLayer(code) {
+    var route = DATA[code];
+    var group = L.layerGroup();
+    var segs = splitAntimeridian(route.path);
+    var i, j;
+
+    for (i = 0; i < segs.length; i++) {
+      L.polyline(segs[i], {color:'#000000', weight:9, opacity:.38, lineCap:'round', lineJoin:'round'}).addTo(group);
+      var line = L.polyline(segs[i], {color:route.color, weight:4, opacity:.95, lineCap:'round', lineJoin:'round'}).addTo(group);
+      line.bindPopup('<b>' + esc(code) + ' — ' + esc(route.name) + '</b><br>' + esc(route.desc) + '<br><br>≈ ' + fmt(route.nm) + ' nm · ≈ ' + fmt(kmOf(route.nm)) + ' км');
+      line.on('click', function () { setActive(code); });
+    }
+
+    for (j = 0; j < route.points.length; j++) {
+      var p = route.points[j];
+      var st = pointStyle(p.kind);
+      var m = L.circleMarker([p.lat, p.lng], {
+        radius: st.r,
+        fillColor: st.c,
+        color: '#0a0b0e',
+        weight: 1.5,
+        opacity: 1,
+        fillOpacity: 0.95
+      }).addTo(group);
+
+      m.bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.note || '') + '<br><span style="color:#98a1b3">' + esc(st.label) + '</span>');
+      if (p.perm) {
+        m.bindTooltip(p.name, {permanent:true, direction:'top', offset:[0,-7], className:'perm-label', opacity:0.95});
+      } else {
+        m.bindTooltip(p.name, {direction:'top', offset:[0,-6], opacity:0.95});
+      }
+    }
+    return group;
+  }
+
+  var i, code;
+  for (i = 0; i < ORDER.length; i++) {
+    code = ORDER[i];
+    layers[code] = buildRouteLayer(code);
+  }
+
+  function buildButtons() {
+    var html = '<button type="button" class="route-btn all-btn is-active" data-route="all" aria-pressed="true">' +
+      '<span class="rb-top"><span class="rb-code">ВСЕ</span><span class="rb-weight">5 маршрутов</span></span>' +
+      '<span class="rb-name">Показать все маршруты BCI 5TC</span>' +
+      '<span class="rb-dist">C8 · C9 · C10 · C14 · C16</span></button>';
+    for (var k = 0; k < ORDER.length; k++) {
+      var d = DATA[ORDER[k]];
+      html += '<button type="button" class="route-btn" data-route="' + d.code + '" style="--c:' + d.color + '" aria-pressed="false">' +
+        '<span class="rb-top"><span class="rb-code">' + d.code + '</span><span class="rb-weight">вес ' + d.weight + '</span></span>' +
+        '<span class="rb-name">' + esc(d.name) + '</span>' +
+        '<span class="rb-dist">≈ ' + fmt(d.nm) + ' nm · ≈ ' + fmt(kmOf(d.nm)) + ' км</span></button>';
+    }
+    document.getElementById('route-list').innerHTML = html;
+  }
+
+  function infoAll() {
+    var h = '<div class="rd-kicker">BCI 5TC · 5 маршрутов</div><div class="rd-title">Все маршруты</div>' +
+      '<p>Показаны все пять тайм-чартерных маршрутов корзины. Выберите код слева или кликните по линии на карте.</p><ol>';
+    for (var k = 0; k < ORDER.length; k++) {
+      var d = DATA[ORDER[k]];
+      h += '<li><b>' + d.code + '</b> — ' + esc(d.name) + ' <span style="color:#98a1b3">(' + d.weight + '; ≈ ' + fmt(d.nm) + ' nm)</span></li>';
+    }
+    h += '</ol><p class="rd-alt">Клик по линии или маркеру открывает подпись.</p>';
+    return h;
+  }
+
+  function infoRoute(code) {
+    var d = DATA[code];
+    return '<div class="rd-kicker">BCI 5TC · вес ' + d.weight + '</div>' +
+      '<div class="rd-title">' + d.code + ' — ' + esc(d.name) + '</div>' +
+      '<div class="rd-metrics"><span>≈ ' + fmt(d.nm) + ' nm</span><span>≈ ' + fmt(kmOf(d.nm)) + ' км</span><span>' + esc(d.vessel) + '</span></div>' +
+      '<p><b>Что это:</b> ' + esc(d.desc) + '</p>' +
+      '<p><b>Цепочка:</b> ' + esc(d.chain) + '</p>' +
+      '<p class="rd-alt">' + esc(d.alt) + '</p>';
+  }
+
+  var active = 'all';
+
+  function setActive(code) {
+    active = code;
+    var k;
+    for (k = 0; k < ORDER.length; k++) {
+      var c = ORDER[k];
+      if (code === 'all' || c === code) {
+        if (!map.hasLayer(layers[c])) map.addLayer(layers[c]);
+      } else {
+        if (map.hasLayer(layers[c])) map.removeLayer(layers[c]);
+      }
+    }
+
+    var btns = document.querySelectorAll('.route-btn');
+    for (k = 0; k < btns.length; k++) {
+      var is = btns[k].getAttribute('data-route') === code;
+      btns[k].className = btns[k].className.replace(' is-active', '');
+      if (is) btns[k].className += ' is-active';
+      btns[k].setAttribute('aria-pressed', is ? 'true' : 'false');
+    }
+
+    var box = document.getElementById('route-info');
+    if (code === 'all') {
+      box.innerHTML = infoAll();
+      map.setView([20,30],2);
+    } else {
+      box.innerHTML = infoRoute(code);
+      map.fitBounds(DATA[code].fit, {padding:[24,24], maxZoom:5});
+    }
+  }
+
+  buildButtons();
+
+  var list = document.getElementById('route-list');
+  list.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== list && !el.getAttribute('data-route')) el = el.parentNode;
+    if (el && el !== list) setActive(el.getAttribute('data-route'));
+  });
+
+  /* Summary table */
+  var tbody = document.getElementById('summary-body');
+  var rows = '';
+  for (i = 0; i < ORDER.length; i++) {
+    var r = DATA[ORDER[i]];
+    rows += '<tr><td><a class="sum-code" href="#summary" data-summary-code="' + r.code + '">' + r.code + '</a></td>' +
+      '<td>' + esc(r.name) + '</td>' +
+      '<td>' + r.weight + '</td>' +
+      '<td>' + esc(r.vessel) + '</td>' +
+      '<td>' + fmt(r.nm) + '</td>' +
+      '<td>' + fmt(kmOf(r.nm)) + '</td></tr>';
+  }
+  tbody.innerHTML = rows;
+
+  function summaryClick(ev) {
+    var a = ev.target;
+    if (!a || !a.getAttribute || !a.getAttribute('data-summary-code')) return;
+    ev.preventDefault();
+    setActive(a.getAttribute('data-summary-code'));
+    document.getElementById('map').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  document.getElementById('summary-body').addEventListener('click', summaryClick);
+
+  /* initial state */
+  setActive('all');
+
+  var btn = document.getElementById('printBtn');
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Личная энциклопедическая справка: все коды индексов и физических маршрутов — BCI, BPI, BSI, BHSI, WCI, SCFI, FBX, ERAI и активные коды Baltic Exchange.">
+<title>Коды индексов и маршрутов: словарь-справочник — RightNow</title>
+<style>
+:root{
+  --bg:#0a0b0e;
+  --panel:#111318;
+  --line:#232733;
+  --text:#e8eaf0;
+  --muted:#98a1b3;
+  --accent:#9945FF;
+  --accent-2:#2DE1C2;
+  --warn:#f0b24a;
+  --radius:16px;
+  --topbar-h:96px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(153,69,255,.16), transparent 60%),
+    radial-gradient(700px 460px at 100% 0, rgba(45,225,194,.09), transparent 55%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;text-decoration:none}
+.skip:focus{left:0}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,11,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1140px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.logo{display:block;width:80px;height:80px;object-fit:contain;border-radius:14px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.01em;color:var(--text)}
+.brand-meta{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tools{display:flex;align-items:center;gap:10px}
+.progress{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.print-btn{font:inherit;font-size:12px;color:var(--text);background:#151821;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+.wrap{max-width:1140px;margin:0 auto;padding:30px 22px 70px}
+.kicker{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent-2)}
+.page-title{margin:0 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em}
+.lead{margin:0;max-width:880px;font-size:18px;color:#cfd5e1}
+.note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);font-size:14px;color:#d7dbe6}
+.note strong{color:var(--text)}
+.search-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.search-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.search-panel input{flex:1 1 260px;min-width:0;font:inherit;font-size:14px;color:var(--text);background:#0f1218;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.search-panel input::placeholder{color:#6f7787}
+.search-panel input:focus{border-color:var(--accent)}
+#found{font-size:12px;color:var(--muted);white-space:nowrap}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.filter-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.filter-btn{font:inherit;font-size:12px;color:var(--muted);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.filter-btn:hover{color:var(--text);border-color:rgba(153,69,255,.6)}
+.filter-btn.is-active{color:#0a0b0e;background:var(--accent-2);border-color:var(--accent-2);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;text-decoration:none}
+.toc a:hover{color:var(--text);border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.1)}
+section{scroll-margin-top:calc(var(--topbar-h) + 18px)}
+.code-entry[id]{scroll-margin-top:calc(var(--topbar-h) + 20px)}
+.section-title{margin:44px 0 6px;font-size:clamp(22px,2.5vw,29px);letter-spacing:-.01em;line-height:1.2}
+.section-sub{margin:0 0 12px;max-width:880px;color:var(--muted);font-size:14px}
+.hint{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.small-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+
+.alpha-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:6px;margin-top:10px}
+.alpha-index a{display:flex;align-items:baseline;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);color:var(--text);font-size:12px;text-decoration:none}
+.alpha-index a:hover{border-color:var(--accent);background:rgba(153,69,255,.08)}
+.alpha-index b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.03em;color:var(--accent-2);flex:0 0 auto}
+.alpha-index span{color:var(--muted);font-size:11px;line-height:1.3}
+
+.code-group{margin-top:44px}
+.code-group > .section-title{margin-top:0}
+.group-count{font-size:13px;color:var(--muted);font-weight:400;white-space:nowrap}
+.code-entry{margin-top:10px;padding:12px 14px 11px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%)}
+.code-entry:target{border-color:var(--accent-2);box-shadow:0 0 0 1px rgba(45,225,194,.28)}
+.code-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.code-badge{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.02em;color:#0a0b0e;background:var(--accent-2);border-radius:7px;padding:2px 8px;line-height:1.4;white-space:nowrap}
+.code-expand{margin:0;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
+.cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 16px;margin:8px 0 0;font-size:13px}
+.cf div{min-width:0}
+.cf .wide{grid-column:1 / -1}
+.cf dt{margin:0 0 1px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.cf dd{margin:0;color:#cfd5e1;line-height:1.4}
+.cf dd a{word-break:break-word}
+.tag{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:6px;font-size:11px;color:var(--muted);margin-right:4px}
+.tag.hot{color:var(--accent-2);border-color:rgba(45,225,194,.35)}
+.code-group.is-hidden{display:none !important}
+.code-entry.is-hidden{display:none !important}
+
+.source-list{margin:10px 0 0;padding-left:22px}
+.source-list li{margin:6px 0;font-size:14px}
+.source-list a{word-break:break-word}
+.footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.footer p{margin:0 0 8px}
+.is-hidden{display:none !important}
+
+@media (max-width:640px){
+  :root{--topbar-h:72px}
+  .topbar-inner{padding:8px 14px}
+  .logo{width:56px;height:56px}
+  .brand-name{font-size:18px}
+  .brand-meta{font-size:9.5px}
+  .wrap{padding:22px 14px 48px}
+  .lead{font-size:16px}
+  #found{white-space:normal}
+  .code-entry{padding:12px}
+  .cf{grid-template-columns:1fr}
+  .code-group{margin-top:34px}
+}
+@media (max-width:520px){.progress{display:none}}
+@media print{
+  :root{--bg:#ffffff;--panel:#ffffff;--line:#b9b9b9;--text:#111111;--muted:#555555;--accent:#5b2ea6;--accent-2:#0e6e63}
+  html{scroll-behavior:auto}
+  body{background:#fff !important;color:#111}
+  .topbar,.no-print,.toc,.progress,.search-panel,.filter-row,.skip{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .code-entry{border:1px solid #999;background:#fff;break-inside:avoid;padding:10px 12px}
+  .note{background:#fff;border-color:#bbb}
+  a{color:#111;text-decoration:none}
+  .code-badge{background:#eee;color:#111;border:1px solid #999}
+  .code-expand{font-size:12pt}
+  .page-title{font-size:26pt}
+  .alpha-index{grid-template-columns:repeat(3,1fr)}
+  .alpha-index a{color:#111}
+  .alpha-index b{color:#111}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="80" height="80">
+      <div class="brand-text">
+        <h1 class="brand-name">RightNow</h1>
+        <span class="brand-meta">личная энциклопедия · кодовая книга</span>
+      </div>
+    </div>
+    <div class="tools no-print">
+      <span class="progress" id="progress" aria-live="polite">изучено 0 из 0</span>
+      <button class="print-btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="kicker">Личное пользование · справочное издание</p>
+  <h2 class="page-title">Коды индексов и маршрутов: словарь-справочник</h2>
+  <p class="lead">Все коды из серии справок: индексные и субиндексные обозначения, коды корзин, C-, P-, S- и HS-коды Baltic Exchange, маршрутные коды WCI и SCFI, официальные коды FBX и 16 физических маршрутов ERAI. Компактно: код → расшифровка → тип → семейство → что это → где применяется → единица → статус → источник → см. также.</p>
+
+  <div class="note">
+    <strong>Легенда статусов.</strong> «В корзине» — код входит в состав 5TC / 4TC / 10TC / 7TC. «Вне корзины» — активный код Baltic Exchange, который не входит в соответствующую корзину и используется как отдельная оценка. «Служебный» — код этой справки для удобства ссылки, а не официальный код биржи/платформы. Термины (TCE, FEU, NVOCC и т. п.) в эту справку не включены — только коды.
+  </div>
+
+  <div class="search-panel no-print">
+    <label class="search-label" for="q">Поиск по коду</label>
+    <input id="q" type="search" placeholder="Например: C10, HS5, WCI-4, SCFI-USWC, FBX11, ERAI-W-01…" autocomplete="off">
+    <span id="found" aria-live="polite">Коды: —</span>
+  </div>
+
+  <div class="filter-row no-print" id="filters" role="group" aria-label="Фильтр по типу кода"></div>
+
+  <nav class="toc" aria-label="Разделы справочника">
+    <a href="#alpha">Алфавитный указатель</a>
+    <a href="#group-index">Индексы</a>
+    <a href="#group-basket">Корзины</a>
+    <a href="#group-capesize">C-коды</a>
+    <a href="#group-panamax">P-коды</a>
+    <a href="#group-supramax">S-коды</a>
+    <a href="#group-handysize">HS-коды</a>
+    <a href="#group-wci">WCI</a>
+    <a href="#group-scfi">SCFI</a>
+    <a href="#group-fbx">FBX</a>
+    <a href="#group-erai">ERAI</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="alpha" aria-labelledby="alpha-title">
+    <h2 class="section-title" id="alpha-title">Алфавитный указатель</h2>
+    <p class="section-sub">Все коды в одном списке — от BDI до WCI-8. Нажмите на код, чтобы перейти к статье.</p>
+    <div class="alpha-index" id="alpha-index"></div>
+  </section>
+
+  <div id="code-groups"></div>
+
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 class="section-title" id="sources-title">Источники и методология</h2>
+    <p class="section-sub">Первоисточники, по которым сверялись коды и названия. Дата сборки: 28.12.2026.</p>
+    <ol class="source-list">
+      <li><a href="https://www.balticexchange.com/en/data-services/market-information0/indices.html" target="_blank" rel="noopener">Baltic Exchange — Indices</a> — формулы BDI, BCI, BPI, BSI, BHSI.</li>
+      <li><a href="https://www.balticexchange.com/en/data-services/routes.html" target="_blank" rel="noopener">Baltic Exchange — Interactive Map of Routes</a> — описания C-, P-, S-, HS-кодов.</li>
+      <li><a href="https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry — World Container Index</a> — 8 маршрутов WCI.</li>
+      <li><a href="https://www.sse.net.cn/index/singleIndex?indexType=scfi" target="_blank" rel="noopener">Shanghai Shipping Exchange — SCFI</a> — направления SCFI.</li>
+      <li><a href="https://app.terminal.freightos.com/fbx?ticker=FBX&amp;frequency=%22weekly%22" target="_blank" rel="noopener">Freightos Terminal — FBX</a> — коды FBX.</li>
+      <li><a href="https://www.freightos.com/" target="_blank" rel="noopener">Freightos</a> — Freightos Air Index (FAX).</li>
+      <li><a href="https://index1520.com/" target="_blank" rel="noopener">Index1520 — ERAI</a> — 16 физических маршрутов и направления ERAI.</li>
+    </ol>
+    <p class="small-note">Коды WCI-1…WCI-8, SCFI-…, ERAI-W-… и ERAI-E-… — служебные обозначения этой справки: у исходных индексов коротких официальных кодов нет. Они нужны для ссылок и поиска.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>Правовая оговорка.</strong> Личная справочная. Это не официальный документ, не юридическая и не финансовая консультация и не оферта. Данные взяты из открытых источников и могут меняться.</p>
+    <p>Названия индексов, сервисов и товарные знаки принадлежат их правообладателям; памятка с ними не связана. По вопросам правообладателей: info@rightnow-finance.ru.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var SRC = {
+    balticIdx:{label:'Baltic Exchange — Indices',href:'https://www.balticexchange.com/en/data-services/market-information0/indices.html'},
+    balticRoutes:{label:'Baltic Exchange — Interactive Map of Routes',href:'https://www.balticexchange.com/en/data-services/routes.html'},
+    drewry:{label:'Drewry — World Container Index',href:'https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry'},
+    sse:{label:'Shanghai Shipping Exchange — SCFI',href:'https://www.sse.net.cn/index/singleIndex?indexType=scfi'},
+    fbx:{label:'Freightos Terminal — FBX',href:'https://app.terminal.freightos.com/fbx?ticker=FBX&frequency=%22weekly%22'},
+    freightos:{label:'Freightos — Freightos Air Index',href:'https://www.freightos.com/'},
+    idx1520:{label:'Index1520 — ERAI',href:'https://index1520.com/'}
+  };
+
+  var CODES = [];
+  function addCode(group, code, expand, type, family, what, where, unit, status, src, see) {
+    CODES.push({group:group, code:code, expand:expand, type:type, family:family, what:what, where:where, unit:unit, status:status, src:src, see:see});
+  }
+
+  /* ===== INDEX CODES ===== */
+  addCode('index','BDI','Baltic Dry Index — Балтийский индекс сухих грузов','Индекс','Baltic Exchange · сухие грузы',
+    'Сводный индекс фрахта сухогрузов-балкеров (dry bulk: уголь, железная руда, зерно).',
+    'Композит: BCI 40% + BPI 30% + BSI 30%; BHSI не входит',
+    'пункты; база — TCE, $/сутки','действует','balticIdx','BCI · BPI · BSI · BHSI');
+  addCode('index','BCI','Baltic Capesize Index — Балтийский индекс Capesize','Субиндекс','BDI · Capesize',
+    'Субиндекс BDI для судов Capesize (180 000 dwt).','BCI 5TC · входит в BDI (40%)',
+    'пункты; TCE $/сутки','действует · входит в BDI','balticIdx','BDI · BCI 5TC · C8 · C9 · C10 · C14 · C16');
+  addCode('index','BPI','Baltic Panamax Index — Балтийский индекс Panamax','Субиндекс','BDI · Panamax',
+    'Субиндекс BDI для судов Panamax / Kamsarmax.','BPI 4TC · входит в BDI (30%)',
+    'пункты; TCE $/сутки','действует · входит в BDI','balticIdx','BDI · BPI 4TC · P1A · P2A · P3A · P4');
+  addCode('index','BSI','Baltic Supramax Index — Балтийский индекс Supramax','Субиндекс','BDI · Supramax',
+    'Субиндекс BDI для судов Supramax / Ultramax.','BSI 10TC · входит в BDI (30%)',
+    'пункты; TCE $/сутки','действует · входит в BDI','balticIdx','BDI · BSI 10TC · S1B … S10');
+  addCode('index','BHSI','Baltic Handysize Index — Балтийский индекс Handysize','Индекс (самостоятельный)','Baltic Exchange · Handysize',
+    'Самостоятельный индекс для судов Handysize.','BHSI 7TC · в BDI не входит',
+    'пункты; TCE $/сутки','действует · вне BDI','balticIdx','HS1 · HS2 · HS3 · HS4 · HS5 · HS6 · HS7');
+  addCode('index','WCI','World Container Index — Мировой контейнерный индекс','Индекс','Drewry · контейнерные',
+    'Еженедельная оценка спотовых ставок за 40-футовый контейнер (FEU) по 8 маршрутам Восток—Запад.',
+    'WCI · WCI-1 … WCI-8; композит — средневзвешенный по объёмам','USD/FEU','действует','drewry','WCI-1 · WCI-2 · WCI-3 · WCI-4 · WCI-5 · WCI-6 · WCI-7 · WCI-8');
+  addCode('index','SCFI','Shanghai Containerized Freight Index — Шанхайский контейнерный индекс','Индекс','Shanghai Shipping Exchange · контейнерные',
+    'Экспортные спотовые ставки из Шанхая по 13–15 направлениям.',
+    'SCFI · сводный SCFI; SCFI-* — маршрутные индексы','USD/TEU; США — USD/FEU','действует','sse','SCFI Composite · SCFI-EU · SCFI-USWC');
+  addCode('index','SCFI Composite','SCFI Composite — сводный индекс SCFI (Comprehensive Index)','Композит','SCFI · Shanghai Shipping Exchange',
+    'Сводный (композитный) индекс SCFI по всем направлениям.','SCFI','пункты','действует','sse','SCFI · SCFI-EU · SCFI-USWC');
+  addCode('index','FBX','Freightos Baltic Index','Индекс','Freightos + Baltic Exchange · контейнерные',
+    '12 морских маршрутных контейнерных индексов; стандарт IOSCO.','FBX · FBX01…FBX26 (12 кодов)',
+    'USD/FEU','действует','fbx','FBX01 · FBX03 · FBX11 · FBX13 · FBX21');
+  addCode('index','FAX','Freightos Air Index','Индекс','Freightos · авиа',
+    'Авиационный индекс Freightos; отдельный продукт, не субиндекс FBX.','Авиамаршруты Freightos',
+    'USD/кг','действует · вне FBX','freightos','FBX');
+  addCode('index','ERAI','Eurasian Rail Alliance Index — Индекс Евразийского железнодорожного альянса','Индекс','Index1520 · железнодорожные',
+    'Индекс железнодорожных контейнерных перевозок по колее 1520 мм на направлении Китай—Европа—Китай.',
+    '16 физических маршрутов; ERAI East / ERAI West / ERAI Composite','USD/FEU','действует','idx1520','ERAI East · ERAI West · ERAI Composite');
+  addCode('index','ERAI East','Eurasian Rail Alliance Index — East','Субиндекс','ERAI · направление',
+    'Восточное направление: Европа → Китай.','ERAI','USD/FEU','действует · входит в ERAI','idx1520','ERAI · ERAI West · ERAI-E-01');
+  addCode('index','ERAI West','Eurasian Rail Alliance Index — West','Субиндекс','ERAI · направление',
+    'Западное направление: Китай → Европа.','ERAI','USD/FEU','действует · входит в ERAI','idx1520','ERAI · ERAI East · ERAI-W-01');
+  addCode('index','ERAI Composite','Eurasian Rail Alliance Index — Composite','Композит','ERAI',
+    'Сводный индекс по двум направлениям ERAI.','ERAI','USD/FEU','действует','idx1520','ERAI · ERAI East · ERAI West');
+  addCode('index','Index1520','Index1520 — платформа индекса ERAI','Платформа','ERAI · железнодорожные перевозки',
+    'Платформа, которая рассчитывает и публикует индекс ERAI.','ERAI · ERAI East · ERAI West · ERAI Composite',
+    '—','действует','idx1520','ERAI');
+
+  /* ===== BASKET CODES ===== */
+  addCode('basket','BCI 5TC','BCI 5TC — Capesize Time Charter Average (5 маршрутов)','Корзина','BCI · Capesize',
+    'Взвешенная средняя пяти тайм-чартерных маршрутов: C8 15%, C9 12,5%, C10 35%, C14 25%, C16 12,5%.',
+    'BCI','$/сутки (TCE)','действует','balticIdx','C8 · C9 · C10 · C14 · C16');
+  addCode('basket','BPI 4TC','BPI 4TC — Panamax Time Charter Average (4 маршрута)','Корзина','BPI · Panamax',
+    'Средняя четырёх тайм-чартерных маршрутов: P1A, P2A, P3A, P4.','BPI',
+    '$/сутки (TCE)','действует','balticIdx','P1A · P2A · P3A · P4');
+  addCode('basket','BSI 10TC','BSI 10TC — Supramax Time Charter Average (10 маршрутов)','Корзина','BSI · Supramax',
+    'Средняя десяти тайм-чартерных маршрутов: S1B, S1C, S2, S3, S4A, S4B, S5, S8, S9, S10.','BSI',
+    '$/сутки (TCE)','действует','balticIdx','S1B · S1C · S2 · S3 · S4A · S4B · S5 · S8 · S9 · S10');
+  addCode('basket','BHSI 7TC','BHSI 7TC — Handysize Time Charter Average (7 маршрутов)','Корзина','BHSI · Handysize',
+    'Взвешенная средняя семи маршрутов: HS1 12,5%, HS2 12,5%, HS3 12,5%, HS4 12,5%, HS5 20%, HS6 20%, HS7 10%.',
+    'BHSI; в BDI не входит','$/сутки (TCE)','действует','balticIdx','HS1 · HS2 · HS3 · HS4 · HS5 · HS6 · HS7');
+
+  /* ===== ROUTE CODE HELPER ===== */
+  var GF = {capesize:'BCI · Capesize',panamax:'BPI · Panamax',supramax:'BSI · Supramax',handysize:'BHSI · Handysize',wci:'WCI · Drewry',scfi:'SCFI · Shanghai Shipping Exchange',fbx:'FBX · Freightos Baltic',erai:'ERAI · Index1520'};
+  function addRoute(group, code, expand, what, where, unit, status, see) {
+    var src = group === 'wci' ? 'drewry' : group === 'scfi' ? 'sse' : group === 'fbx' ? 'fbx' : group === 'erai' ? 'idx1520' : 'balticRoutes';
+    var type = (group === 'wci' || group === 'scfi' || group === 'erai') ? 'Маршрутный код (служебный)' : 'Маршрутный код';
+    addCode(group, code, expand, type, GF[group], what, where, unit, status, src, see);
+  }
+
+  /* ===== CAPESIZE C-CODES ===== */
+  addRoute('capesize','C2','C2 — Tubarao → Rotterdam (Capesize voyage)','Voyage-маршрут Capesize: железная руда, Тубаран (Бразилия) → Роттердам, 160 000 т.','BCI · вне 5TC','$/тонна','действует · вне корзины','BCI · C3 · C5');
+  addRoute('capesize','C3','C3 — Tubarao → Qingdao (Capesize voyage)','Voyage-маршрут Capesize: железная руда, Тубаран → Циндао.','BCI · вне 5TC','$/тонна','действует · вне корзины','BCI · C2 · C5');
+  addRoute('capesize','C5','C5 — West Australia → Qingdao (Capesize voyage)','Voyage-маршрут Capesize: железная руда, Западная Австралия (Дампир/Порт-Хедленд) → Циндао.','BCI · вне 5TC','$/тонна','действует · вне корзины','BCI · C3 · C17');
+  addRoute('capesize','C7','C7 — Bolivar → Rotterdam (Capesize voyage)','Voyage-маршрут Capesize: уголь, Боливар (Колумбия) → Роттердам.','BCI · вне 5TC','$/тонна','действует · вне корзины','BCI · C2 · C8');
+  addRoute('capesize','C8','C8 — Гибралтар–Гамбург: трансатлантический круг (Capesize time charter)','Тайм-чартер: Гибралтар–Гамбург, трансатлантический круг.','BCI 5TC · вес 15%','$/сутки (TCE)','в корзине BCI 5TC','BCI 5TC · BCI · C9');
+  addRoute('capesize','C9','C9 — ARA / Пассеро → Китай–Япония (Capesize time charter)','Тайм-чартер: Амстердам–Роттердам–Антверпен / Пассеро → Китай–Япония.','BCI 5TC · вес 12,5%','$/сутки (TCE)','в корзине BCI 5TC','BCI 5TC · BCI · C8');
+  addRoute('capesize','C10','C10 — Китай–Япония: транстихоокеанский круг (Capesize time charter)','Тайм-чартер: Китай–Япония, транстихоокеанский круг через западное побережье США.','BCI 5TC · вес 35%','$/сутки (TCE)','в корзине BCI 5TC','BCI 5TC · BCI · C14');
+  addRoute('capesize','C14','C14 — Циндао: круг через Бразилию (Capesize time charter)','Тайм-чартер: Циндао, круг через Бразилию, редиливери Китай–Япония.','BCI 5TC · вес 25%','$/сутки (TCE)','в корзине BCI 5TC','BCI 5TC · BCI · C10');
+  addRoute('capesize','C16','C16 — Северный Китай–Южная Япония: рейс через Австралию (Capesize time charter)','Тайм-чартер: Северный Китай–Южная Япония, рейс через Австралию/Индонезию/США.','BCI 5TC · вес 12,5%','$/сутки (TCE)','в корзине BCI 5TC','BCI 5TC · BCI · C8');
+  addRoute('capesize','C17','C17 — Saldanha Bay → Qingdao (Capesize voyage)','Voyage-маршрут Capesize: железная руда, Салданья-Бей (ЮАР) → Циндао, 170 000 т.','BCI · вне 5TC','$/тонна','действует · вне корзины','BCI · C5 · C3');
+
+  /* ===== PANAMAX P-CODES ===== */
+  addRoute('panamax','P1A','P1A — Skaw–Gibraltar: трансатлантический круг (Panamax time charter)','Тайм-чартер: Скаген–Гибралтар, трансатлантический круг.','BPI 4TC','$/сутки (TCE)','в корзине BPI 4TC','BPI 4TC · BPI · P2A');
+  addRoute('panamax','P2A','P2A — Skaw–Gibraltar → Тайвань–Япония (Panamax time charter)','Тайм-чартер: Скаген–Гибралтар → Тайвань–Япония (через ECSA/USG/USEC).','BPI 4TC','$/сутки (TCE)','в корзине BPI 4TC','BPI 4TC · BPI · P1A');
+  addRoute('panamax','P3A','P3A — Япония–Южная Корея: транстихоокеанский круг (Panamax time charter)','Тайм-чартер: Япония–Южная Корея, транстихоокеанский круг.','BPI 4TC','$/сутки (TCE)','в корзине BPI 4TC','BPI 4TC · BPI · P4');
+  addRoute('panamax','P4','P4 — Дальний Восток/Северная Пацифика/Австралия → Skaw–Passero (Panamax time charter)','Тайм-чартер: Дальний Восток / Северная Пацифика / Австралия → Скаген–Пассеро.','BPI 4TC','$/сутки (TCE)','в корзине BPI 4TC','BPI 4TC · BPI · P3A');
+  addRoute('panamax','P5','P5 — Panamax China/Hong Kong (внекорзинный)','Активный внекорзинный маршрут Panamax; в обзорах Baltic Exchange — China/Hong Kong.','BPI · вне 4TC','$/сутки (TCE)','действует · вне корзины','BPI · P6');
+  addRoute('panamax','P6','P6 — Panamax Singapore–Far East (внекорзинный)','Активный внекорзинный маршрут Panamax; в обзорах Baltic Exchange — Singapore/Far East.','BPI · вне 4TC','$/сутки (TCE)','действует · вне корзины','BPI · P5');
+
+  /* ===== SUPRAMAX S-CODES ===== */
+  addRoute('supramax','S1B','S1B — Чанаккале → Китай–Южная Корея (Supramax time charter)','Supramax: Чанаккале, рейс через Средиземное или Чёрное море → Китай–Южная Корея.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S1C');
+  addRoute('supramax','S1C','S1C — Мексиканский залив США → Китай–Южная Япония (Supramax time charter)','Supramax: Мексиканский залив США → Китай–Южная Япония.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S1B');
+  addRoute('supramax','S2','S2 — Северный Китай: австралийский/тихоокеанский круг (Supramax time charter)','Supramax: Северный Китай, австралийский или тихоокеанский круг.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S3');
+  addRoute('supramax','S3','S3 — Северный Китай → Западная Африка (Supramax time charter)','Supramax: Северный Китай → Западная Африка.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S2');
+  addRoute('supramax','S4A','S4A — Мексиканский залив США → Skaw–Passero (Supramax time charter)','Supramax: Мексиканский залив США → Скаген–Пассеро.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S4B');
+  addRoute('supramax','S4B','S4B — Skaw–Passero → Мексиканский залив США (Supramax time charter)','Supramax: Скаген–Пассеро → Мексиканский залив США.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S4A');
+  addRoute('supramax','S5','S5 — Западная Африка → ECSA → Северный Китай (Supramax time charter)','Supramax: Западная Африка → восточное побережье Южной Америки → Северный Китай.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S9');
+  addRoute('supramax','S8','S8 — Южный Китай → Индонезия → Восточная Индия (Supramax time charter)','Supramax: Южный Китай → Индонезия → восточное побережье Индии.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S10');
+  addRoute('supramax','S9','S9 — Западная Африка → ECSA → Skaw–Passero (Supramax time charter)','Supramax: Западная Африка → ECSA → Скаген–Пассеро.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S5');
+  addRoute('supramax','S10','S10 — Южный Китай → Индонезия → Южный Китай (Supramax time charter)','Supramax: Южный Китай → Индонезия → Южный Китай.','BSI 10TC','$/сутки (TCE)','в корзине BSI 10TC','BSI 10TC · BSI · S8');
+  addRoute('supramax','S15_63','S15_63 — дополнительный маршрут BSI 63 500 dwt','Дополнительный тайм-чартерный маршрут индекса BSI 63 500 dwt; в корзину 10TC не входит.','BSI 63 · вне 10TC','$/сутки (TCE)','действует · вне корзины','BSI · BSI 10TC');
+
+  /* ===== HANDYSIZE HS-CODES ===== */
+  addRoute('handysize','HS1','HS1 — Skaw–Passero → Рекалада–Рио-де-Жанейро (Handysize time charter)','Handysize: Скаген–Пассеро → Рекалада–Рио-де-Жанейро.','BHSI 7TC · вес 12,5%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS2');
+  addRoute('handysize','HS2','HS2 — Skaw–Passero → Бостон–Галвестон (Handysize time charter)','Handysize: Скаген–Пассеро → Бостон–Галвестон.','BHSI 7TC · вес 12,5%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS1');
+  addRoute('handysize','HS3','HS3 — Рекалада–Рио-де-Жанейро → Skaw–Passero (Handysize time charter)','Handysize: Рекалада–Рио-де-Жанейро → Скаген–Пассеро.','BHSI 7TC · вес 12,5%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS1');
+  addRoute('handysize','HS4','HS4 — Мексиканский залив США → Skaw–Passero (Handysize time charter)','Handysize: Мексиканский залив США → Скаген–Пассеро.','BHSI 7TC · вес 12,5%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS2');
+  addRoute('handysize','HS5','HS5 — Юго-Восточная Азия → через Австралию → Сингапур–Япония (Handysize time charter)','Handysize: Юго-Восточная Азия → через Австралию → Сингапур–Япония.','BHSI 7TC · вес 20%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS6');
+  addRoute('handysize','HS6','HS6 — Северный Китай–Южная Корея–Япония: круговой рейс (Handysize time charter)','Handysize: Северный Китай–Южная Корея–Япония, круговой рейс.','BHSI 7TC · вес 20%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS5');
+  addRoute('handysize','HS7','HS7 — дополнительный тихоокеанский маршрут (Handysize time charter)','Handysize: дополнительный пасификский маршрут BHSI.','BHSI 7TC · вес 10%','$/сутки (TCE)','в корзине BHSI 7TC','BHSI 7TC · BHSI · HS5');
+
+  /* ===== WCI INTERNAL CODES ===== */
+  var WCI_ROUTES = [
+    ['WCI-1','Шанхай — Роттердам'],['WCI-2','Шанхай — Генуя'],['WCI-3','Шанхай — Лос-Анджелес'],['WCI-4','Шанхай — Нью-Йорк'],
+    ['WCI-5','Роттердам — Шанхай'],['WCI-6','Лос-Анджелес — Шанхай'],['WCI-7','Роттердам — Нью-Йорк'],['WCI-8','Нью-Йорк — Роттердам']
+  ];
+  for (var wi = 0; wi < WCI_ROUTES.length; wi++) {
+    addRoute('wci', WCI_ROUTES[wi][0], WCI_ROUTES[wi][0] + ' — ' + WCI_ROUTES[wi][1], 'Маршрутная оценка WCI: ' + WCI_ROUTES[wi][1] + '.', 'WCI · маршрутная оценка', 'USD/FEU', 'действует', 'WCI');
+  }
+
+  /* ===== SCFI INTERNAL CODES ===== */
+  var SCFI_ROUTES = [
+    ['SCFI-EU','Европа (базовый порт)','USD/TEU'],['SCFI-MED','Средиземноморье (базовый порт)','USD/TEU'],
+    ['SCFI-USWC','Западное побережье США (базовый порт)','USD/FEU'],['SCFI-USEC','Восточное побережье США (базовый порт)','USD/FEU'],
+    ['SCFI-PG','Персидский залив (Дубай)','USD/TEU'],['SCFI-AUNZ','Австралия / Новая Зеландия','USD/TEU'],
+    ['SCFI-WAF','Западная Африка (Лагос)','USD/TEU'],['SCFI-SAF','Южная Африка (Дурбан)','USD/TEU'],
+    ['SCFI-SAM','Южная Америка (Сантус)','USD/TEU'],['SCFI-CAM-WC','Центральная / Южная Америка, западное побережье (Мансанильо)','USD/FEU'],
+    ['SCFI-WJP','Западная Япония','USD/TEU'],['SCFI-EJP','Восточная Япония','USD/TEU'],
+    ['SCFI-KR','Южная Корея','USD/TEU'],['SCFI-SEA','Юго-Восточная Азия','USD/TEU']
+  ];
+  for (var si = 0; si < SCFI_ROUTES.length; si++) {
+    addRoute('scfi', SCFI_ROUTES[si][0], SCFI_ROUTES[si][0] + ' — ' + SCFI_ROUTES[si][1], 'Маршрутный индекс SCFI: Шанхай — ' + SCFI_ROUTES[si][1] + '.', 'SCFI · маршрутный индекс', SCFI_ROUTES[si][2], 'действует', 'SCFI');
+  }
+
+  /* ===== FBX OFFICIAL CODES ===== */
+  var FBX_ROUTES = [
+    ['FBX01','China/East Asia → North America West Coast'],['FBX02','North America West Coast → China/East Asia'],
+    ['FBX03','China/East Asia → North America East Coast'],['FBX04','North America East Coast → China/East Asia'],
+    ['FBX11','China/East Asia → North Europe'],['FBX12','North Europe → China/East Asia'],
+    ['FBX13','China/East Asia → Mediterranean'],['FBX14','Mediterranean → China/East Asia'],
+    ['FBX21','North America East Coast → Europe'],['FBX22','Europe → North America East Coast'],
+    ['FBX24','Europe → South America East Coast'],['FBX26','Europe → South America West Coast']
+  ];
+  for (var fbi = 0; fbi < FBX_ROUTES.length; fbi++) {
+    addRoute('fbx', FBX_ROUTES[fbi][0], FBX_ROUTES[fbi][0] + ' — ' + FBX_ROUTES[fbi][1], 'Маршрутный индекс FBX: ' + FBX_ROUTES[fbi][1] + '.', 'FBX · 12 маршрутов', 'USD/FEU', 'действует', 'FBX');
+  }
+
+  /* ===== ERAI INTERNAL CODES ===== */
+  var ER_EXIT = ['Достык','Алтынколь'];
+  var ER_ENTRY = ['Брест','Малашевичи','Дорогуск','Славкув'];
+  var erN = 0;
+  for (var ex = 0; ex < ER_EXIT.length; ex++) {
+    for (var en = 0; en < ER_ENTRY.length; en++) {
+      erN++;
+      var wnum = erN < 10 ? '0' + erN : '' + erN;
+      addRoute('erai', 'ERAI-W-' + wnum, 'ERAI-W-' + wnum + ' — ' + ER_EXIT[ex] + ' → ' + ER_ENTRY[en], 'Физический маршрут ERAI западного направления: ' + ER_EXIT[ex] + ' → ' + ER_ENTRY[en] + '.', 'ERAI West', 'USD/FEU', 'входит в ERAI West', 'ERAI · ERAI West');
+    }
+  }
+  erN = 0;
+  for (var en2 = 0; en2 < ER_ENTRY.length; en2++) {
+    for (var ex2 = 0; ex2 < ER_EXIT.length; ex2++) {
+      erN++;
+      var enumx = erN < 10 ? '0' + erN : '' + erN;
+      addRoute('erai', 'ERAI-E-' + enumx, 'ERAI-E-' + enumx + ' — ' + ER_ENTRY[en2] + ' → ' + ER_EXIT[ex2], 'Физический маршрут ERAI восточного направления: ' + ER_ENTRY[en2] + ' → ' + ER_EXIT[ex2] + '.', 'ERAI East', 'USD/FEU', 'входит в ERAI East', 'ERAI · ERAI East');
+    }
+  }
+
+  /* ===== GROUPS ===== */
+  var GROUPS = [
+    {key:'index', title:'Индексные коды и субиндексы', nav:'Индексы', desc:'Коды индексов, субиндексов, композитов и платформ: BDI, BCI, BPI, BSI, BHSI, WCI, SCFI, FBX, FAX, ERAI.'},
+    {key:'basket', title:'Коды корзин', nav:'Корзины', desc:'Обозначения корзин и способ их чтения: BCI 5TC, BPI 4TC, BSI 10TC, BHSI 7TC.'},
+    {key:'capesize', title:'Capesize — C-коды Baltic Exchange', nav:'C-коды', desc:'Все активные C-коды: 5 входят в BCI 5TC, остальные — активные внекорзинные оценки.'},
+    {key:'panamax', title:'Panamax — P-коды Baltic Exchange', nav:'P-коды', desc:'P1A–P4 входят в BPI 4TC; P5–P6 — внекорзинные активные коды.'},
+    {key:'supramax', title:'Supramax — S-коды Baltic Exchange', nav:'S-коды', desc:'10 кодов входят в BSI 10TC; S15_63 — вне корзины.'},
+    {key:'handysize', title:'Handysize — HS-коды Baltic Exchange', nav:'HS-коды', desc:'HS1–HS7 входят в BHSI 7TC.'},
+    {key:'wci', title:'WCI — служебные коды маршрутов', nav:'WCI', desc:'WCI-1…WCI-8 — обозначения этой справки; официальных коротких кодов у WCI нет.'},
+    {key:'scfi', title:'SCFI — служебные коды направлений', nav:'SCFI', desc:'SCFI-… — обозначения этой справки; официальные названия направлений — в расшифровке.'},
+    {key:'fbx', title:'FBX — официальные коды маршрутов', nav:'FBX', desc:'12 действующих кодов FBX: FBX01, 02, 03, 04, 11, 12, 13, 14, 21, 22, 24, 26.'},
+    {key:'erai', title:'ERAI — служебные коды 16 физических маршрутов', nav:'ERAI', desc:'ERAI-W-01…08 — западное направление, ERAI-E-01…08 — восточное. Коды служебные.'}
+  ];
+
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function linkSee(s) {
+    if (!s) return '';
+    var parts = String(s).split(' · '), out = [], i;
+    for (i = 0; i < parts.length; i++) {
+      out.push('<a href="#code-' + slug(parts[i]) + '">' + esc(parts[i]) + '</a>');
+    }
+    return out.join(' · ');
+  }
+  function codeEntry(e) {
+    var id = 'code-' + slug(e.code);
+    return '<article class="code-entry" id="' + id + '" data-group="' + e.group + '" aria-labelledby="' + id + '-title">' +
+      '<div class="code-head"><span class="code-badge">' + esc(e.code) + '</span><h3 class="code-expand" id="' + id + '-title">' + esc(e.expand) + '</h3></div>' +
+      '<dl class="cf">' +
+      '<div><dt>Тип</dt><dd>' + esc(e.type) + '</dd></div>' +
+      '<div><dt>Семейство</dt><dd>' + esc(e.family) + '</dd></div>' +
+      '<div class="wide"><dt>Что это</dt><dd>' + esc(e.what) + '</dd></div>' +
+      '<div class="wide"><dt>Где применяется</dt><dd>' + esc(e.where) + '</dd></div>' +
+      '<div><dt>Единица</dt><dd>' + esc(e.unit) + '</dd></div>' +
+      '<div><dt>Статус</dt><dd>' + esc(e.status) + '</dd></div>' +
+      '<div><dt>Источник</dt><dd><a href="' + SRC[e.src].href + '" target="_blank" rel="noopener">' + esc(SRC[e.src].label) + '</a></dd></div>' +
+      '<div><dt>См. также</dt><dd>' + linkSee(e.see) + '</dd></div>' +
+      '</dl></article>';
+  }
+
+  var container = document.getElementById('code-groups');
+  var ghtml = '', gi, gj, g, list, cnt;
+  for (gi = 0; gi < GROUPS.length; gi++) {
+    g = GROUPS[gi];
+    list = CODES.filter(function (x) { return x.group === g.key; });
+    cnt = list.length;
+    ghtml += '<section class="code-group" id="group-' + g.key + '" data-group-block="' + g.key + '">' +
+      '<h2 class="section-title">' + esc(g.title) + ' <span class="group-count">(' + cnt + ')</span></h2>' +
+      '<p class="section-sub">' + esc(g.desc) + '</p>';
+    for (gj = 0; gj < list.length; gj++) ghtml += codeEntry(list[gj]);
+    ghtml += '</section>';
+  }
+  container.innerHTML = ghtml;
+
+  /* Alphabetical index */
+  var sorted = CODES.slice(0);
+  sorted.sort(function (a, b) { return a.code.toUpperCase().localeCompare(b.code.toUpperCase(), 'en', {numeric:true}); });
+  var ahtml = '', ai;
+  for (ai = 0; ai < sorted.length; ai++) {
+    ahtml += '<a href="#code-' + slug(sorted[ai].code) + '"><b>' + esc(sorted[ai].code) + '</b><span>' + esc(sorted[ai].expand) + '</span></a>';
+  }
+  document.getElementById('alpha-index').innerHTML = ahtml;
+
+  /* Filter buttons */
+  var filters = document.getElementById('filters');
+  var fhtml = '<span class="filter-label">Тип кода:</span><button type="button" class="filter-btn is-active" data-filter="all">Все</button>';
+  for (gi = 0; gi < GROUPS.length; gi++) {
+    fhtml += '<button type="button" class="filter-btn" data-filter="' + GROUPS[gi].key + '">' + esc(GROUPS[gi].nav) + '</button>';
+  }
+  filters.innerHTML = fhtml;
+
+  var q = document.getElementById('q');
+  var found = document.getElementById('found');
+  var entries = document.querySelectorAll('.code-entry');
+  var groups = document.querySelectorAll('.code-group');
+  var activeGroup = 'all';
+  var fbtns = document.querySelectorAll('.filter-btn');
+  function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  function applyView() {
+    var query = norm(q ? q.value : '').trim();
+    var n = 0, i;
+    for (i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var match = (activeGroup === 'all' || e.getAttribute('data-group') === activeGroup);
+      if (match && query) match = norm(e.textContent).indexOf(query) !== -1;
+      if (match) { e.className = e.className.replace(/\s*is-hidden/g, ''); n++; }
+      else if (e.className.indexOf('is-hidden') === -1) e.className += ' is-hidden';
+    }
+    for (i = 0; i < groups.length; i++) {
+      var gk = groups[i].getAttribute('data-group-block');
+      var visible = groups[i].querySelectorAll('.code-entry:not(.is-hidden)').length;
+      if ((activeGroup !== 'all' && gk !== activeGroup) || (query && visible === 0)) {
+        if (groups[i].className.indexOf('is-hidden') === -1) groups[i].className += ' is-hidden';
+      } else {
+        groups[i].className = groups[i].className.replace(/\s*is-hidden/g, '');
+      }
+    }
+    if (found) found.textContent = query ? ('Найдено: ' + n) : ('Коды: ' + n);
+  }
+
+  for (i = 0; i < fbtns.length; i++) {
+    fbtns[i].addEventListener('click', function () {
+      var j2;
+      activeGroup = this.getAttribute('data-filter');
+      for (j2 = 0; j2 < fbtns.length; j2++) fbtns[j2].className = fbtns[j2].className.replace(' is-active', '');
+      this.className += ' is-active';
+      applyView();
+    });
+  }
+  if (q) q.addEventListener('input', applyView);
+  applyView();
+
+  /* Progress */
+  var KEY = 'rn_codebook_v1';
+  var boxes = document.querySelectorAll('.code-entry input[type="checkbox"]');
+  /* add per-entry checkboxes only if needed */
+  var btn = document.getElementById('printBtn');
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
