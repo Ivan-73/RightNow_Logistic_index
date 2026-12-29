@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>BPI 4TC — учебный калькулятор TC и TCE</title>
+<style>
+:root{
+  --bg:#07080b;
+  --panel:#0f1116;
+  --panel-2:#13161d;
+  --line:#232733;
+  --text:#eef0f5;
+  --muted:#9099aa;
+  --accent:#2DE1C2;
+  --accent-2:#9945FF;
+  --gold:#c9a96e;
+  --warn:#f0b24a;
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(153,69,255,.17), transparent 55%),
+    radial-gradient(900px 500px at 100% 0, rgba(45,225,194,.09), transparent 55%),
+    linear-gradient(180deg,#07080b 0%,#0b0d12 45%,#07080b 100%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:rgba(45,225,194,.22)}
+code{
+  padding:1px 6px;border:1px solid var(--line);border-radius:6px;
+  background:rgba(255,255,255,.04);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+  white-space:normal;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.topbar{
+  position:sticky;top:0;z-index:500;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(7,8,11,.84);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1220px;margin:0 auto;padding:10px var(--pad,20px);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  display:block;width:60px;height:60px;object-fit:contain;border-radius:13px;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.08);background:#0a0b0e;
+  box-shadow:0 0 0 1px rgba(45,225,194,.06), 0 14px 40px rgba(0,0,0,.5);
+}
+.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+.brand-sub{margin-top:3px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.topbar-note{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap}
+.back:hover{color:var(--accent)}
+
+.wrap{max-width:1220px;margin:0 auto;padding:0 var(--pad,20px) 70px}
+.kicker{margin:0 0 10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(46px,7vw,82px);line-height:.95;letter-spacing:-.04em}
+.lead{margin:16px 0 0;max-width:820px;color:var(--muted);font-size:16px;line-height:1.6}
+.note{
+  margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);
+  font-size:13.5px;color:#d7dbe6;
+}
+.note strong{color:var(--text)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:20px 0 0;font-size:12px;color:var(--muted)}
+.chain span{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.chain b{color:var(--accent);font-weight:600}
+.chain i{font-style:normal;color:var(--gold)}
+
+.mode-panel{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(135deg,rgba(45,225,194,.06),rgba(153,69,255,.05));
+}
+.mode-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.segmented{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#0e1117;gap:3px}
+.mode-btn{
+  font:inherit;font-size:13px;font-weight:600;color:var(--muted);
+  border:0;background:transparent;border-radius:999px;padding:9px 16px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.mode-btn.is-active{background:var(--accent);color:#07080b}
+.mode-desc{flex:1;min-width:260px;margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.top-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);padding:18px;
+}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:25px;letter-spacing:-.01em}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tag.hot{color:var(--accent)}
+
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field .fl{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.field .fi{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#0e1117;overflow:hidden;transition:border-color .2s}
+.field .fi:focus-within{border-color:rgba(45,225,194,.55)}
+.field input{
+  flex:1;width:100%;min-width:0;height:38px;padding:0 10px;
+  border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;
+}
+.field .fu{font-size:11px;color:var(--muted);padding-right:8px;white-space:nowrap}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+
+.rate-big .fi{border-color:rgba(201,169,110,.35)}
+.rate-big input{font-size:20px;font-family:Georgia,"Times New Roman",serif;height:46px}
+.converter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.conv-out{margin-top:6px;font-size:13px;color:var(--accent);font-weight:600;min-height:20px}
+.small-help{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+
+.kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kpi-num{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5vw,68px);line-height:1;color:var(--text)}
+.kpi-unit{font-size:13px;color:var(--muted);margin-left:4px}
+.kpi-rub{font-size:13px;color:var(--accent);margin-top:4px}
+.kpi-note{font-size:11px;color:var(--muted);max-width:320px;text-align:right}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bar-val{font-size:10px;color:var(--muted);min-height:13px;white-space:nowrap}
+.bar-track{width:100%;height:112px;display:flex;align-items:flex-end;background:rgba(255,255,255,.035);border-radius:8px;overflow:hidden}
+.bar-fill{width:100%;min-height:2px;border-radius:7px 7px 0 0;transition:height .25s}
+.bar-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--text)}
+.bar-w{font-size:10px;color:var(--muted)}
+
+.mini-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.mini-table th{text-align:left;font-weight:600;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mini-table td{padding:7px 8px;border-bottom:1px solid var(--line);color:#cfd5e1}
+.mini-table tr:last-child td{border-bottom:none}
+.mini-table .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.num-right{text-align:right!important;font-variant-numeric:tabular-nums}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:44px 0 4px}
+.section-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(29px,3.3vw,40px);letter-spacing:-.02em;line-height:1.15}
+.section-sub{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.route-card{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);overflow:hidden}
+.route-card summary{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 42px 14px 16px;cursor:pointer;list-style:none}
+.route-card summary::-webkit-details-marker{display:none}
+.route-card summary:after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+.route-card[open] summary:after{content:"－";color:var(--accent)}
+.route-card[open] summary{border-bottom:1px solid var(--line);background:rgba(45,225,194,.04)}
+.route-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;font-weight:700;color:var(--accent)}
+.route-name{font-size:14px;font-weight:600;line-height:1.3}
+.route-meta{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.route-meta b{color:var(--text);font-weight:600}
+.route-body{padding:16px 16px 18px}
+.route-topnote{margin:0 0 12px;font-size:12px;color:var(--muted)}
+
+.calc-block{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.calc-block:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.calc-block h3{margin:0 0 4px;font-size:16px;letter-spacing:-.01em}
+.formula-small{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px 10px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.res-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(255,255,255,.02)}
+.res-label{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.res-val{display:block;font-size:14px;margin-top:2px;color:var(--text)}
+.res-val.accent{color:var(--accent)}
+.res-val.gold{color:var(--gold)}
+.result-line{margin-top:10px;padding:10px 12px;border:1px solid rgba(45,225,194,.28);border-radius:9px;background:rgba(45,225,194,.06);font-size:13px}
+.result-line b{color:var(--accent)}
+
+body.mode-freight .only-tc{display:none!important}
+body.mode-tc .only-freight{display:none!important}
+
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.theory-card{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:16px 18px}
+.theory-card.wide{grid-column:1/-1}
+.theory-card h3{margin:0 0 7px;font-size:17px;letter-spacing:-.01em}
+.theory-card p{margin:0 0 8px;font-size:13.5px;color:#cfd5e1;line-height:1.55}
+.theory-card p:last-child{margin-bottom:0}
+.theory-list{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;margin:8px 0 0;font-size:13px}
+.theory-list dt{padding:7px 10px 7px 0;color:var(--text);font-weight:600;border-top:1px solid var(--line)}
+.theory-list dd{padding:7px 0;margin:0;color:var(--muted);border-top:1px solid var(--line);line-height:1.45}
+
+.footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+
+@media (max-width:950px){
+  .top-grid{grid-template-columns:1fr}
+  .theory-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar-inner{padding:9px 14px}
+  .logo{width:48px;height:48px;border-radius:11px}
+  .brand-name{font-size:17px}
+  .brand-sub{font-size:8px}
+  .topbar-note,.back{display:none}
+  .wrap{padding:0 14px 44px}
+  h1{font-size:clamp(42px,14vw,60px)}
+  .lead{font-size:15px}
+  .panel{padding:14px}
+  .converter{grid-template-columns:1fr}
+  .chart{grid-template-columns:repeat(4,1fr);gap:4px}
+  .bar-track{height:82px}
+  .bar-val{font-size:8.5px}
+  .bar-code{font-size:11px}
+  .route-card summary{grid-template-columns:56px minmax(0,1fr);padding:12px 38px 12px 14px}
+  .route-meta{grid-column:2;white-space:normal}
+  .route-code{font-size:16px}
+  .route-name{font-size:13px}
+  .route-body{padding:14px}
+  .field-grid{grid-template-columns:1fr 1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .theory-list{grid-template-columns:1fr}
+  .theory-list dt{border-bottom:0;padding-bottom:0}
+  .theory-list dd{padding-top:2px;border-top:0}
+  .mini-table{font-size:11px}
+  .kpi-note{text-align:left;max-width:none}
+  .mode-panel{padding:13px}
+  .mode-desc{min-width:0}
+}
+@media (max-width:380px){
+  .field-grid,.res-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.back{display:none}
+  .panel,.route-card,.theory-card{border-color:#999;background:#fff;box-shadow:none;break-inside:avoid}
+  .bar-track{background:#eee}
+  .bar-fill{background:#444!important}
+  a{color:#111}
+  .lead,.route-topnote,.theory-card p,.theory-list dd{color:#333}
+}
+</style>
+</head>
+<body class="mode-freight">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="60" height="60">
+      <div>
+        <div class="brand-name">RightNow</div>
+        <div class="brand-sub">учебный калькулятор · BPI 4TC</div>
+      </div>
+    </div>
+    <div class="topbar-note">Учебный пример · 29.12.2026</div>
+    <a class="back" href="index.html">← Каталог</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker">BDI → BPI → BPI 4TC · TC и TCE</p>
+  <h1>Калькулятор BPI 4TC</h1>
+  <p class="lead">Один глобальный переключатель — два способа задать TCE маршрута. Всё, что вы меняете, сразу меняет вклад маршрута и итоговый BPI 4TC.</p>
+  <div class="note"><strong>Учебные цифры.</strong> Значения условные и нужны только для понимания формул. Курс USD/RUB тоже вводится вручную. Теория к каждому полю — внизу карточки.</div>
+  <div class="chain">
+    <span><b>BDI</b></span><i>→</i><span>BPI — 30% BDI</span><i>→</i><span>BPI 4TC</span><i>→</i><span>P1A · P2A · P3A · P4</span>
+  </div>
+
+  <section class="mode-panel" aria-label="Способ задания TCE">
+    <div>
+      <div class="mode-label">Способ задания TCE</div>
+      <div class="segmented" role="group" aria-label="Режим расчёта">
+        <button type="button" class="mode-btn is-active" data-mode="freight">От фрахта</button>
+        <button type="button" class="mode-btn" data-mode="tc">От TC-ставки</button>
+      </div>
+    </div>
+    <p class="mode-desc" id="modeDesc">Считаем рейсовую выручку и расходы → получаем TCE → взвешиваем по BPI 4TC. Поля TC-ставки скрыты.</p>
+  </section>
+
+  <div class="top-grid">
+
+    <section class="panel" aria-labelledby="currency-title">
+      <div class="panel-head"><h2 id="currency-title">Курс USD/RUB</h2><span class="tag hot">редактируется</span></div>
+      <label class="field rate-big">
+        <span class="fl">Курс: 1 USD =</span>
+        <span class="fi"><input id="rate" type="number" step="any" inputmode="decimal" value="92.5"><span class="fu">₽</span></span>
+      </label>
+      <div class="converter">
+        <label class="field">
+          <span class="fl">Рубли → доллары</span>
+          <span class="fi"><input id="rubAmount" type="number" step="any" inputmode="decimal" value="100000"><span class="fu">₽</span></span>
+          <span class="conv-out" id="usdFromRub">—</span>
+        </label>
+        <label class="field">
+          <span class="fl">Доллары → рубли</span>
+          <span class="fi"><input id="usdAmount" type="number" step="any" inputmode="decimal" value="1000"><span class="fu">$</span></span>
+          <span class="conv-out" id="rubFromUsd">—</span>
+        </label>
+      </div>
+      <p class="small-help">Курс — условный. Поменяйте его — все суммы в рублях пересчитаются автоматически.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-title">
+      <div class="panel-head"><h2 id="summary-title">BPI 4TC — результат</h2><span class="tag">Σ TCE × вес</span></div>
+      <div class="kpi">
+        <div>
+          <div class="kpi-num"><span id="bpi4tc">0</span><span class="kpi-unit">$ / сутки</span></div>
+          <div class="kpi-rub">≈ <span id="bpi4tcRub">0</span> ₽ / сутки по текущему курсу</div>
+        </div>
+        <div class="kpi-note">Сумма вкладов четырёх маршрутов. Веса: P1A 25%, P2A 25%, P3A 25%, P4 25%.</div>
+      </div>
+      <div class="chart" id="bar-chart" aria-label="Вклад маршрутов в BPI 4TC"></div>
+      <table class="mini-table">
+        <thead>
+          <tr><th>Код</th><th class="num-right">Вес</th><th class="num-right">TCE, $/сут</th><th class="num-right">Вклад, $/сут</th><th class="num-right">Доля</th></tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section aria-labelledby="routes-title">
+    <div class="section-head">
+      <h2 class="section-title" id="routes-title">Маршруты BPI 4TC</h2>
+      <span class="section-sub">разверните код маршрута</span>
+    </div>
+    <div id="routes"></div>
+  </section>
+
+  <section id="theory" aria-labelledby="theory-title">
+    <div class="section-head">
+      <h2 class="section-title" id="theory-title">Теория: что означает каждое поле</h2>
+      <span class="section-sub">простыми словами · без интернета</span>
+    </div>
+
+    <div class="theory-grid">
+      <article class="theory-card" id="theory-bdi">
+        <h3>BDI → BPI → BPI 4TC</h3>
+        <p><strong>BDI (Baltic Dry Index)</strong> — сводный индекс перевозки сухих массовых грузов. Он собирается из трёх субиндексов: <strong>BCI — 40%</strong>, <strong>BPI — 30%</strong>, <strong>BSI — 30%</strong>. BHSI (Handysize) в BDI не входит.</p>
+        <p><strong>BPI</strong> — субиндекс для судов Panamax / Kamsarmax. Его главная корзина — <strong>BPI 4TC</strong>: средняя четырёх тайм-чартерных маршрутов. В этой карточке считается именно она, в <code>$/сутки</code>.</p>
+        <p>BPI 4TC = <code>(P1A + P2A + P3A + P4) / 4</code>. Вес каждого маршрута — 25%.</p>
+      </article>
+
+      <article class="theory-card" id="theory-modes">
+        <h3>Два режима: «От фрахта» и «От TC-ставки»</h3>
+        <p><strong>От фрахта</strong> — TCE маршрута считается снизу вверх: ставка $/т → валовая выручка → рейсовые расходы → TCE → × вес.</p>
+        <p><strong>От TC-ставки</strong> — вы сразу задаёте рыночную ставку тайм-чартера $/сут. В этом режиме <code>TCE маршрута = TC-ставка</code>, а <code>TC-стоимость = TC-ставка × дни рейса</code>. Дальше TCE × вес → вклад → BPI 4TC.</p>
+        <p>В каждый момент работает только один режим — переключатель сверху. Поля скрытого режима не участвуют в расчёте.</p>
+      </article>
+
+      <article class="theory-card" id="theory-tc">
+        <h3>TC — Time Charter (тайм-чартер)</h3>
+        <p><strong>TC</strong> — аренда судна на время. Фрахтователь платит судовладельцу ставку за сутки, а судовладелец несёт расходы по эксплуатации судна.</p>
+        <p>Формула: <code>TC-стоимость = TC-ставка × дни рейса</code>.</p>
+        <p>В режиме «От TC-ставки» эта ставка одновременно является TCE маршрута: она напрямую входит в <code>вклад = TC-ставка × вес</code>.</p>
+      </article>
+
+      <article class="theory-card" id="theory-tce">
+        <h3>TCE — Time Charter Equivalent</h3>
+        <p><strong>TCE (тайм-чартерный эквивалент)</strong> — сколько судно зарабатывает в сутки после вычета рейсовых расходов. Это приведённая ставка, а не фактическая аренда.</p>
+        <p><code>TCE = (валовая выручка − рейсовые расходы) / дни рейса</code>.</p>
+        <p>В рейсовые расходы здесь входят бункер, портовые/канальные расходы и комиссия. TCE позволяет сравнивать разные маршруты между собой.</p>
+      </article>
+
+      <article class="theory-card" id="theory-currency">
+        <h3>Курс USD/RUB и конвертер</h3>
+        <p><strong>Курс</strong> — сколько рублей стоит 1 доллар. В поле можно вписать любое значение. Все долларовые результаты показываются и в рублях по этому курсу.</p>
+        <p><code>Рубли → доллары: сумма ₽ / курс</code>.<br><code>Доллары → рубли: сумма $ × курс</code>.</p>
+      </article>
+
+      <article class="theory-card wide" id="theory-fields">
+        <h3>Поля расчёта — построчно</h3>
+        <dl class="theory-list">
+          <dt>Расстояние, nm</dt><dd>Длина морского перехода по маршруту в морских милях. <code>1 nm = 1,852 км</code>. Влияет на ходовые сутки и расход топлива.</dd>
+          <dt>Скорость, узлы</dt><dd>1 узел = 1 морская миля в час. Например, 13 узлов = 312 миль в сутки.</dd>
+          <dt>Ходовые сутки</dt><dd>Время в море: <code>расстояние / (скорость × 24)</code>.</dd>
+          <dt>Портовые сутки</dt><dd>Время стоянки в портах погрузки и выгрузки. Входят в дни рейса, но не тратят ходовое топливо.</dd>
+          <dt>Дни рейса</dt><dd><code>ходовые сутки + портовые сутки</code>. Это делитель в формуле TCE и база для «TC-стоимости».</dd>
+          <dt>Груз, т</dt><dd>Количество груза в тоннах. Для примера — 80 000 т (Panamax / Kamsarmax).</dd>
+          <dt>Ставка фрахта, $/т</dt><dd>Цена перевозки одной тонны. <code>валовая выручка = груз × ставка</code>.</dd>
+          <dt>Валовая выручка</dt><dd>Деньги до вычета рейсовых расходов и комиссии.</dd>
+          <dt>Комиссия, %</dt><dd>Брокерская комиссия от валовой выручки. В примере — 3,75%.</dd>
+          <dt>VLSFO: расход и цена</dt><dd>Судовое топливо с низким содержанием серы. <code>расход т/сут × цена $/т</code>.</dd>
+          <dt>MGO: расход и цена</dt><dd>Морской газойль. Считается так же: <code>расход × цена</code>.</dd>
+          <dt>Бункерные расходы</dt><dd><code>ходовые сутки × (VLSFO т/сут × цена + MGO т/сут × цена)</code>.</dd>
+          <dt>Портовые и канальные расходы</dt><dd>Сборы портов, лоцмана, каналов и прочие фиксированные расходы рейса, $.</dd>
+          <dt>Рейсовые расходы</dt><dd><code>бункер + портовые/канальные + комиссия</code>.</dd>
+          <dt>TCE, $/сутки</dt><dd>В режиме «От фрахта»: <code>(валовая выручка − рейсовые расходы) / дни рейса</code>. В режиме «От TC-ставки»: <code>TCE = TC-ставка</code>.</dd>
+          <dt>Вес маршрута</dt><dd>Доля данного маршрута в корзине BPI 4TC: P1A — 25%, P2A — 25%, P3A — 25%, P4 — 25%.</dd>
+          <dt>Вклад маршрута</dt><dd><code>TCE × вес</code>. Сумма вкладов четырёх маршрутов = BPI 4TC.</dd>
+          <dt>TC-ставка</dt><dd>Ставка аренды судна, $/сут. Видна только в режиме «От TC-ставки». Она равна TCE маршрута и напрямую меняет его вклад в BPI 4TC.</dd>
+          <dt>TC-стоимость</dt><dd><code>TC-ставка × дни рейса</code>. Показывает, сколько стоит аренда судна на этот рейс.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Учебный пример. Цифры условные; формулы — для понимания механики. Не официальные данные Baltic Exchange. <a href="index.html">← Каталог</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROUTES = [
+    {code:'P1A', name:'Skaw–Gibraltar: трансатлантический круг', weight:25, distance:9000,  freight:16.5, tcRate:19000, color:'#2DE1C2'},
+    {code:'P2A', name:'Skaw–Gibraltar → Тайвань–Япония (через ECSA)', weight:25, distance:16500, freight:28, tcRate:20000, color:'#9945FF'},
+    {code:'P3A', name:'Япония–Южная Корея: транстихоокеанский круг', weight:25, distance:9500, freight:17.5, tcRate:20500, color:'#4ea3ff'},
+    {code:'P4',  name:'Дальний Восток / Северная Пацифика / Австралия → Skaw–Passero', weight:25, distance:11000, freight:19, tcRate:19000, color:'#ffb84d'}
+  ];
+
+  var DEF = {
+    speed:13, portDays:4, cargo:80000,
+    vlsfo:25, mgo:2, vlsfoPrice:600, mgoPrice:600,
+    portCosts:150000, commission:3.75
+  };
+
+  function num(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/\s/g, '').replace(',', '.');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('ru-RU', {minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+  }
+  function field(code, name, label, value, unit) {
+    return '<label class="field"><span class="fl">' + label + '</span>' +
+      '<span class="fi"><input type="number" inputmode="decimal" step="any" data-code="' + code + '" data-field="' + name + '" value="' + value + '"><span class="fu">' + unit + '</span></span></label>';
+  }
+  function res(label, key, code, cls) {
+    return '<div class="res-card"><span class="res-label">' + label + '</span><span class="res-val ' + (cls||'') + '" data-out="' + key + '-' + code + '">—</span></div>';
+  }
+
+  function routeHTML(r, idx) {
+    return '<details class="route-card" data-route="' + r.code + '"' + (idx === 0 ? ' open' : '') + '>' +
+      '<summary>' +
+        '<span class="route-code">' + r.code + '</span>' +
+        '<span class="route-name">' + r.name + '</span>' +
+        '<span class="route-meta">вес ' + fmt(r.weight,0) + '% · TCE <b data-out="tce-' + r.code + '">—</b> $/сут · вклад <b data-out="contrib-' + r.code + '">—</b> $/сут</span>' +
+      '</summary>' +
+      '<div class="route-body">' +
+        '<p class="route-topnote">Маршрут ' + r.code + '. Общие поля задают дни рейса; дальше работает выбранный сверху режим.</p>' +
+
+        '<div class="calc-block">' +
+          '<h3>Дни рейса</h3>' +
+          '<p class="formula-small">Используются в обоих режимах: и для TCE, и для TC-стоимости.</p>' +
+          '<div class="field-grid">' +
+            field(r.code, 'distance', 'Расстояние', r.distance, 'nm') +
+            field(r.code, 'speed', 'Скорость', DEF.speed, 'узлы') +
+            field(r.code, 'portDays', 'Портовые сутки', DEF.portDays, 'дней') +
+          '</div>' +
+          '<div class="res-grid">' +
+            res('Ходовые сутки', 'sea', r.code) +
+            res('Дни рейса', 'days', r.code) +
+          '</div>' +
+        '</div>' +
+
+        '<div class="calc-block only-freight">' +
+          '<h3>От фрахта → TCE</h3>' +
+          '<p class="formula-small"><code>TCE = (валовая выручка − рейсовые расходы) / дни рейса</code></p>' +
+          '<div class="field-grid">' +
+            field(r.code, 'cargo', 'Груз', DEF.cargo, 'т') +
+            field(r.code, 'freight', 'Ставка фрахта', r.freight, '$/т') +
+            field(r.code, 'vlsfo', 'VLSFO расход', DEF.vlsfo, 'т/сут') +
+            field(r.code, 'vlsfoPrice', 'Цена VLSFO', DEF.vlsfoPrice, '$/т') +
+            field(r.code, 'mgo', 'MGO расход', DEF.mgo, 'т/сут') +
+            field(r.code, 'mgoPrice', 'Цена MGO', DEF.mgoPrice, '$/т') +
+            field(r.code, 'portCosts', 'Портовые/канальные', DEF.portCosts, '$') +
+            field(r.code, 'commission', 'Комиссия', DEF.commission, '%') +
+          '</div>' +
+          '<div class="res-grid">' +
+            res('Валовая выручка', 'gross', r.code) +
+            res('Комиссия', 'comm', r.code) +
+            res('Бункер', 'bunker', r.code) +
+            res('Рейсовые расходы', 'voyage', r.code) +
+            res('Чистая выручка', 'net', r.code) +
+          '</div>' +
+        '</div>' +
+
+        '<div class="calc-block only-tc">' +
+          '<h3>От TC-ставки</h3>' +
+          '<p class="formula-small"><code>TC-стоимость = TC-ставка × дни рейса</code> · <code>TCE = TC-ставка</code></p>' +
+          '<div class="field-grid">' +
+            field(r.code, 'tcRate', 'TC-ставка', r.tcRate, '$/сут') +
+          '</div>' +
+          '<div class="res-grid">' +
+            res('TC-стоимость', 'tcCost', r.code) +
+            res('TC-стоимость в рублях', 'tcCostRub', r.code) +
+          '</div>' +
+        '</div>' +
+
+        '<div class="result-line"><b>TCE маршрута:</b> <span data-out="tce-' + r.code + '">—</span> $/сут · <b>вклад:</b> <span data-out="contrib-' + r.code + '">—</span> $/сут</div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  var routesEl = document.getElementById('routes');
+  var html = '';
+  for (var i = 0; i < ROUTES.length; i++) html += routeHTML(ROUTES[i], i);
+  routesEl.innerHTML = html;
+
+  var rateEl = document.getElementById('rate');
+  var rubEl = document.getElementById('rubAmount');
+  var usdEl = document.getElementById('usdAmount');
+  var usdFromRub = document.getElementById('usdFromRub');
+  var rubFromUsd = document.getElementById('rubFromUsd');
+  var bpiEl = document.getElementById('bpi4tc');
+  var bpiRubEl = document.getElementById('bpi4tcRub');
+  var chartEl = document.getElementById('bar-chart');
+  var summaryBody = document.getElementById('summary-body');
+  var modeDesc = document.getElementById('modeDesc');
+  var modeButtons = document.querySelectorAll('.mode-btn');
+
+  var MODE = 'freight';
+
+  function getField(code, name) {
+    var el = document.querySelector('input[data-code="' + code + '"][data-field="' + name + '"]');
+    return el ? num(el.value) : 0;
+  }
+  function setOut(name, val) {
+    var els = document.querySelectorAll('[data-out="' + name + '"]');
+    for (var j = 0; j < els.length; j++) els[j].textContent = val;
+  }
+
+  function recalc() {
+    var rate = num(rateEl.value);
+
+    usdFromRub.textContent = rate > 0 ? fmt(num(rubEl.value) / rate) + ' $' : '—';
+    rubFromUsd.textContent = fmt(num(usdEl.value) * rate) + ' ₽';
+
+    var total = 0, maxContrib = 0, rows = '', bars = '', res = Object.create(null), k;
+
+    for (k = 0; k < ROUTES.length; k++) {
+      var r = ROUTES[k], c = r.code;
+      var distance = getField(c, 'distance');
+      var speed = getField(c, 'speed');
+      var portDays = getField(c, 'portDays');
+      var cargo = getField(c, 'cargo');
+      var freight = getField(c, 'freight');
+      var vlsfo = getField(c, 'vlsfo');
+      var vlsfoPrice = getField(c, 'vlsfoPrice');
+      var mgo = getField(c, 'mgo');
+      var mgoPrice = getField(c, 'mgoPrice');
+      var portCosts = getField(c, 'portCosts');
+      var commission = getField(c, 'commission');
+      var tcRate = getField(c, 'tcRate');
+
+      var seaDays = speed > 0 ? distance / (speed * 24) : 0;
+      var days = seaDays + portDays;
+      var gross = cargo * freight;
+      var commissionCost = gross * commission / 100;
+      var bunker = seaDays * (vlsfo * vlsfoPrice + mgo * mgoPrice);
+      var voyageCosts = bunker + portCosts + commissionCost;
+      var net = gross - voyageCosts;
+      var tceFreight = days > 0 ? net / days : 0;
+      var tce = MODE === 'tc' ? tcRate : tceFreight;
+      var contribution = tce * r.weight / 100;
+      var tcCost = tcRate * days;
+
+      res[c] = {tce:tce, contribution:contribution};
+      total += contribution;
+      if (contribution > maxContrib) maxContrib = contribution;
+
+      setOut('sea-' + c, fmt(seaDays, 1));
+      setOut('days-' + c, fmt(days, 1));
+      setOut('gross-' + c, fmt(gross) + ' $');
+      setOut('comm-' + c, fmt(commissionCost) + ' $');
+      setOut('bunker-' + c, fmt(bunker) + ' $');
+      setOut('voyage-' + c, fmt(voyageCosts) + ' $');
+      setOut('net-' + c, fmt(net) + ' $');
+      setOut('tcCost-' + c, fmt(tcCost) + ' $');
+      setOut('tcCostRub-' + c, fmt(tcCost * rate) + ' ₽');
+      setOut('tce-' + c, fmt(Math.round(tce)));
+      setOut('contrib-' + c, fmt(Math.round(contribution)));
+
+      rows += '<tr><td><span class="dot" style="background:' + r.color + '"></span>' + c + '</td>' +
+        '<td class="num-right">' + fmt(r.weight,0) + '%</td>' +
+        '<td class="num-right">' + fmt(Math.round(tce)) + '</td>' +
+        '<td class="num-right">' + fmt(Math.round(contribution)) + '</td>' +
+        '<td class="num-right">' + (total !== 0 ? fmt(contribution / total * 100, 1) + '%' : '—') + '</td></tr>';
+    }
+
+    bpiEl.textContent = fmt(Math.round(total));
+    bpiRubEl.textContent = fmt(Math.round(total * rate));
+    summaryBody.innerHTML = rows;
+
+    for (k = 0; k < ROUTES.length; k++) {
+      var rr = ROUTES[k], cc = rr.code;
+      var h = maxContrib > 0 ? Math.max(0, res[cc].contribution / maxContrib * 100) : 0;
+      bars += '<div class="bar-col">' +
+        '<span class="bar-val">' + fmt(Math.round(res[cc].contribution)) + '</span>' +
+        '<div class="bar-track"><div class="bar-fill" style="height:' + h.toFixed(1) + '%;background:' + rr.color + '"></div></div>' +
+        '<span class="bar-code">' + cc + '</span>' +
+        '<span class="bar-w">' + fmt(rr.weight,0) + '%</span>' +
+        '</div>';
+    }
+    chartEl.innerHTML = bars;
+  }
+
+  function setMode(mode) {
+    MODE = mode;
+    document.body.className = document.body.className.replace(/\bmode-(freight|tc)\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    document.body.className += ' mode-' + mode;
+
+    for (var i2 = 0; i2 < modeButtons.length; i2++) {
+      var is = modeButtons[i2].getAttribute('data-mode') === mode;
+      modeButtons[i2].className = modeButtons[i2].className.replace(' is-active', '');
+      if (is) modeButtons[i2].className += ' is-active';
+    }
+
+    modeDesc.textContent = mode === 'tc'
+      ? 'Задаём TC-ставку напрямую: TCE маршрута = TC-ставка, TC-стоимость = TC-ставка × дни рейса. Поля фрахта и бункера скрыты.'
+      : 'Считаем рейсовую выручку и расходы → получаем TCE → взвешиваем по BPI 4TC. Поля TC-ставки скрыты.';
+
+    recalc();
+  }
+
+  for (var b = 0; b < modeButtons.length; b++) {
+    modeButtons[b].addEventListener('click', function () {
+      setMode(this.getAttribute('data-mode'));
+    });
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.matches('input[data-field], #rate, #rubAmount, #usdAmount')) recalc();
+  });
+
+  setMode('freight');
+})();
+</script>
+</body>
+</html>

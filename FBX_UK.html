@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>FBX — учебный калькулятор контейнерного индекса</title>
+<style>
+:root{
+  --bg:#07080b;
+  --panel:#0f1116;
+  --panel-2:#13161d;
+  --line:#232733;
+  --text:#eef0f5;
+  --muted:#9099aa;
+  --accent:#2DE1C2;
+  --accent-2:#9945FF;
+  --gold:#c9a96e;
+  --warn:#f0b24a;
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(153,69,255,.17), transparent 55%),
+    radial-gradient(900px 500px at 100% 0, rgba(45,225,194,.09), transparent 55%),
+    linear-gradient(180deg,#07080b 0%,#0b0d12 45%,#07080b 100%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:rgba(45,225,194,.22)}
+code{
+  padding:1px 6px;border:1px solid var(--line);border-radius:6px;
+  background:rgba(255,255,255,.04);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+  white-space:normal;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.topbar{
+  position:sticky;top:0;z-index:500;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(7,8,11,.84);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1220px;margin:0 auto;padding:10px var(--pad,20px);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  display:block;width:60px;height:60px;object-fit:contain;border-radius:13px;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.08);background:#0a0b0e;
+  box-shadow:0 0 0 1px rgba(45,225,194,.06), 0 14px 40px rgba(0,0,0,.5);
+}
+.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+.brand-sub{margin-top:3px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.topbar-note{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap}
+.back:hover{color:var(--accent)}
+
+.wrap{max-width:1220px;margin:0 auto;padding:0 var(--pad,20px) 70px}
+.kicker{margin:0 0 10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(46px,7vw,82px);line-height:.95;letter-spacing:-.04em}
+.lead{margin:16px 0 0;max-width:820px;color:var(--muted);font-size:16px;line-height:1.6}
+.note{
+  margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;background:rgba(153,69,255,.08);
+  font-size:13.5px;color:#d7dbe6;
+}
+.note strong{color:var(--text)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:20px 0 0;font-size:12px;color:var(--muted)}
+.chain span{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.chain b{color:var(--accent);font-weight:600}
+.chain i{font-style:normal;color:var(--gold)}
+
+.top-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;margin-top:20px;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);padding:18px;
+}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:25px;letter-spacing:-.01em}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tag.hot{color:var(--accent)}
+
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field .fl{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.field .fi{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#0e1117;overflow:hidden;transition:border-color .2s}
+.field .fi:focus-within{border-color:rgba(45,225,194,.55)}
+.field input{
+  flex:1;width:100%;min-width:0;height:38px;padding:0 10px;
+  border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;
+}
+.field .fu{font-size:11px;color:var(--muted);padding-right:8px;white-space:nowrap}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+
+.rate-big .fi{border-color:rgba(201,169,110,.35)}
+.rate-big input{font-size:20px;font-family:Georgia,"Times New Roman",serif;height:46px}
+.converter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.conv-out{margin-top:6px;font-size:13px;color:var(--accent);font-weight:600;min-height:20px}
+.small-help{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+
+.kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kpi-num{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5vw,68px);line-height:1;color:var(--text)}
+.kpi-unit{font-size:13px;color:var(--muted);margin-left:4px}
+.kpi-rub{font-size:13px;color:var(--accent);margin-top:4px}
+.kpi-note{font-size:11px;color:var(--muted);max-width:380px;text-align:right}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bar-val{font-size:9px;color:var(--muted);min-height:12px;white-space:nowrap;text-align:center}
+.bar-track{width:100%;height:90px;display:flex;align-items:flex-end;background:rgba(255,255,255,.035);border-radius:8px;overflow:hidden}
+.bar-fill{width:100%;min-height:2px;border-radius:7px 7px 0 0;transition:height .25s}
+.bar-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;color:var(--text);white-space:nowrap}
+.bar-w{font-size:9px;color:var(--muted)}
+
+.mini-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.mini-table th{text-align:left;font-weight:600;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mini-table td{padding:7px 8px;border-bottom:1px solid var(--line);color:#cfd5e1}
+.mini-table tr:last-child td{border-bottom:none}
+.mini-table .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.num-right{text-align:right!important;font-variant-numeric:tabular-nums}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:44px 0 4px}
+.section-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(29px,3.3vw,40px);letter-spacing:-.02em;line-height:1.15}
+.section-sub{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.route-card{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#10131a 0%,#0c0e13 100%);overflow:hidden}
+.route-card summary{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 42px 14px 16px;cursor:pointer;list-style:none}
+.route-card summary::-webkit-details-marker{display:none}
+.route-card summary:after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+.route-card[open] summary:after{content:"－";color:var(--accent)}
+.route-card[open] summary{border-bottom:1px solid var(--line);background:rgba(45,225,194,.04)}
+.route-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:700;color:var(--accent)}
+.route-name{font-size:14px;font-weight:600;line-height:1.3}
+.route-meta{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.route-meta b{color:var(--text);font-weight:600}
+.route-body{padding:16px 16px 18px}
+.route-topnote{margin:0 0 12px;font-size:12px;color:var(--muted)}
+
+.calc-block{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.calc-block:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.calc-block h3{margin:0 0 4px;font-size:16px;letter-spacing:-.01em}
+.formula-small{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px 10px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.res-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(255,255,255,.02)}
+.res-label{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.res-val{display:block;font-size:14px;margin-top:2px;color:var(--text)}
+.res-val.accent{color:var(--accent)}
+.res-val.gold{color:var(--gold)}
+.result-line{margin-top:10px;padding:10px 12px;border:1px solid rgba(45,225,194,.28);border-radius:9px;background:rgba(45,225,194,.06);font-size:13px}
+.result-line b{color:var(--accent)}
+
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.theory-card{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:16px 18px}
+.theory-card.wide{grid-column:1/-1}
+.theory-card h3{margin:0 0 7px;font-size:17px;letter-spacing:-.01em}
+.theory-card p{margin:0 0 8px;font-size:13.5px;color:#cfd5e1;line-height:1.55}
+.theory-card p:last-child{margin-bottom:0}
+.theory-list{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;margin:8px 0 0;font-size:13px}
+.theory-list dt{padding:7px 10px 7px 0;color:var(--text);font-weight:600;border-top:1px solid var(--line)}
+.theory-list dd{padding:7px 0;margin:0;color:var(--muted);border-top:1px solid var(--line);line-height:1.45}
+
+.footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+
+@media (max-width:950px){
+  .top-grid{grid-template-columns:1fr}
+  .theory-grid{grid-template-columns:1fr}
+  .chart{grid-template-columns:repeat(6,1fr);row-gap:14px}
+}
+@media (max-width:640px){
+  .topbar-inner{padding:9px 14px}
+  .logo{width:48px;height:48px;border-radius:11px}
+  .brand-name{font-size:17px}
+  .brand-sub{font-size:8px}
+  .topbar-note,.back{display:none}
+  .wrap{padding:0 14px 44px}
+  h1{font-size:clamp(42px,14vw,60px)}
+  .lead{font-size:15px}
+  .panel{padding:14px}
+  .converter{grid-template-columns:1fr}
+  .chart{grid-template-columns:repeat(4,1fr);gap:4px}
+  .bar-track{height:72px}
+  .bar-val{font-size:8px}
+  .bar-code{font-size:10px}
+  .route-card summary{grid-template-columns:52px minmax(0,1fr);padding:12px 38px 12px 14px}
+  .route-meta{grid-column:2;white-space:normal}
+  .route-code{font-size:15px}
+  .route-name{font-size:13px}
+  .route-body{padding:14px}
+  .field-grid{grid-template-columns:1fr 1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .theory-list{grid-template-columns:1fr}
+  .theory-list dt{border-bottom:0;padding-bottom:0}
+  .theory-list dd{padding-top:2px;border-top:0}
+  .mini-table{font-size:11px}
+  .kpi-note{text-align:left;max-width:none}
+}
+@media (max-width:380px){
+  .field-grid,.res-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.back{display:none}
+  .panel,.route-card,.theory-card{border-color:#999;background:#fff;box-shadow:none;break-inside:avoid}
+  .bar-track{background:#eee}
+  .bar-fill{background:#444!important}
+  a{color:#111}
+  .lead,.route-topnote,.theory-card p,.theory-list dd{color:#333}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="RightNow" width="60" height="60">
+      <div>
+        <div class="brand-name">RightNow</div>
+        <div class="brand-sub">учебный калькулятор · FBX</div>
+      </div>
+    </div>
+    <div class="topbar-note">Учебный пример · 29.12.2026</div>
+    <a class="back" href="index.html">← Каталог</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker">FBX · Freightos Baltic Index · контейнерные спотовые ставки</p>
+  <h1>Калькулятор FBX</h1>
+  <p class="lead">Двенадцать маршрутных оценок FBX: ставка за 40-футовый контейнер (USD/FEU), вес маршрута и вклад в композит. Меняете ставки или веса — FBX пересчитывается сразу.</p>
+  <div class="note"><strong>Важно.</strong> FBX — контейнерный спотовый индекс, а не тайм-чартерный. TC/TCE к нему не применяются: здесь считаем средневзвешенную ставку <code>$/FEU</code>. Цифры условные; курс USD/RUB вводится вручную.</div>
+  <div class="chain">
+    <span><b>FBX</b></span><i>→</i><span>12 маршрутных оценок</span><i>→</i><span>FBX01 … FBX26</span><i>→</i><span>композит FBX</span>
+  </div>
+
+  <div class="top-grid">
+
+    <section class="panel" aria-labelledby="currency-title">
+      <div class="panel-head"><h2 id="currency-title">Курс USD/RUB</h2><span class="tag hot">редактируется</span></div>
+      <label class="field rate-big">
+        <span class="fl">Курс: 1 USD =</span>
+        <span class="fi"><input id="rate" type="number" step="any" inputmode="decimal" value="92.5"><span class="fu">₽</span></span>
+      </label>
+      <div class="converter">
+        <label class="field">
+          <span class="fl">Рубли → доллары</span>
+          <span class="fi"><input id="rubAmount" type="number" step="any" inputmode="decimal" value="100000"><span class="fu">₽</span></span>
+          <span class="conv-out" id="usdFromRub">—</span>
+        </label>
+        <label class="field">
+          <span class="fl">Доллары → рубли</span>
+          <span class="fi"><input id="usdAmount" type="number" step="any" inputmode="decimal" value="1000"><span class="fu">$</span></span>
+          <span class="conv-out" id="rubFromUsd">—</span>
+        </label>
+      </div>
+      <p class="small-help">Курс — условный. Поменяйте его — все суммы в рублях пересчитаются автоматически.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-title">
+      <div class="panel-head"><h2 id="summary-title">FBX — результат</h2><span class="tag">Σ ставка × вес</span></div>
+      <div class="kpi">
+        <div>
+          <div class="kpi-num"><span id="fbx">0</span><span class="kpi-unit">$ / FEU</span></div>
+          <div class="kpi-rub">≈ <span id="fbxRub">0</span> ₽ / FEU по текущему курсу</div>
+        </div>
+        <div class="kpi-note">Сумма весов: <span id="sumWeight">100</span>%. Веса нормализуются автоматически: FBX = Σ(ставка × вес) / Σ весов. По умолчанию — равные доли 8,33% (учебный пример).</div>
+      </div>
+      <div class="chart" id="bar-chart" aria-label="Вклад маршрутов в FBX"></div>
+      <table class="mini-table">
+        <thead>
+          <tr><th>Код</th><th>Маршрут</th><th class="num-right">Ставка, $/FEU</th><th class="num-right">Вес, %</th><th class="num-right">Доля, %</th><th class="num-right">Вклад, $/FEU</th></tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section aria-labelledby="routes-title">
+    <div class="section-head">
+      <h2 class="section-title" id="routes-title">Маршруты FBX</h2>
+      <span class="section-sub">разверните код маршрута</span>
+    </div>
+    <div id="routes"></div>
+  </section>
+
+  <section id="theory" aria-labelledby="theory-title">
+    <div class="section-head">
+      <h2 class="section-title" id="theory-title">Теория: что означает каждое поле</h2>
+      <span class="section-sub">простыми словами · без интернета</span>
+    </div>
+
+    <div class="theory-grid">
+      <article class="theory-card" id="theory-fbx">
+        <h3>FBX — что это</h3>
+        <p><strong>FBX (Freightos Baltic Index)</strong> — оценка спотовых ставок на перевозку 40-футового контейнера (FEU) по 12 маршрутам. Совместный продукт Freightos и Baltic Exchange: оценки выходят ежедневно по рабочим дням, недельные значения — раз в неделю.</p>
+        <p>FBX состоит из <strong>12 маршрутных оценок</strong> и <strong>композита</strong>. Композит — средневзвешенная величина по объёмам перевозок. Прямые плечи из Азии — FBX01, FBX03, FBX11, FBX13; обратные — FBX02, FBX04, FBX12, FBX14; Атлантика — FBX21, FBX22; Южная Америка — FBX24, FBX26.</p>
+        <p>Это данные транзакций платформы Freightos, а не опрос; стандарт IOSCO, на FBX торгуются фьючерсы (CME, SGX). FBX не является тайм-чартерным индексом: <strong>TC/TCE здесь не применяются</strong>. Не путать с WCI (8 маршрутов, опрос) и SCFI (экспорт из Шанхая, USD/TEU).</p>
+      </article>
+
+      <article class="theory-card" id="theory-formula">
+        <h3>Формула композита FBX</h3>
+        <p><code>FBX = Σ(ставка_i × вес_i) / Σ весов</code>.</p>
+        <p>Ставка_i — ставка маршрута в <code>$/FEU</code>. Вес_i — его доля объёма перевозок (в учебном примере — равные 8,33%). Если изменить любой вес, сумма весов пересчитается и доли нормализуются автоматически.</p>
+        <p>Сумма вкладов всех маршрутов равна композиту FBX.</p>
+      </article>
+
+      <article class="theory-card" id="theory-rate">
+        <h3>Ставка FBX, $/FEU</h3>
+        <p><strong>FEU (40-футовый эквивалент)</strong> — один 40-футовый контейнер. Ставка FBX показывает, сколько долларов стоит перевезти один такой контейнер по конкретному маршруту.</p>
+        <p>Ставка в рублях: <code>ставка $/FEU × курс USD/RUB</code>. Пересчёт в TEU (20 футов) — обычно «пополам»: <code>ставка FEU / 2</code>. Это оценка, а не официальная формула.</p>
+      </article>
+
+      <article class="theory-card" id="theory-weight">
+        <h3>Вес и доля</h3>
+        <p><strong>Вес</strong> — вклад маршрута в композит: в методике FBX он пропорционален объёму перевозок. В примере стоят равные веса 8,33%.</p>
+        <p><strong>Доля</strong> — вес после нормализации: <code>вес_i / сумма весов × 100%</code>. Если все веса равны, доля = 8,33%. Если поменять один вес, доли остальных пересчитаются пропорционально.</p>
+      </article>
+
+      <article class="theory-card" id="theory-contribution">
+        <h3>Вклад в FBX</h3>
+        <p><code>вклад = ставка × доля</code>. Это часть композита FBX, которую даёт маршрут.</p>
+        <p>Сумма вкладов двенадцати маршрутов = итоговый FBX в <code>$/FEU</code>. Если ставка маршрута выше средней, его вклад растёт; если ниже — падает.</p>
+      </article>
+
+      <article class="theory-card" id="theory-party">
+        <h3>Стоимость партии</h3>
+        <p><strong>FEU в партии</strong> — сколько 40-футовых контейнеров вы отправляете.</p>
+        <p><code>стоимость партии = FEU × ставка FBX</code> — это ориентировочная стоимость перевозки партии по маршруту. Рубли: <code>стоимость $ × курс USD/RUB</code>.</p>
+      </article>
+
+      <article class="theory-card" id="theory-currency">
+        <h3>Курс USD/RUB и конвертер</h3>
+        <p><strong>Курс</strong> — сколько рублей стоит 1 доллар. В поле можно вписать любое значение. Все долларовые результаты показываются и в рублях по этому курсу.</p>
+        <p><code>Рубли → доллары: сумма ₽ / курс</code>.<br><code>Доллары → рубли: сумма $ × курс</code>.</p>
+      </article>
+
+      <article class="theory-card wide" id="theory-codes">
+        <h3>Коды маршрутов FBX</h3>
+        <dl class="theory-list">
+          <dt>FBX01</dt><dd>Китай/Восточная Азия — Западное побережье США</dd>
+          <dt>FBX02</dt><dd>Западное побережье США — Китай/Восточная Азия</dd>
+          <dt>FBX03</dt><dd>Китай/Восточная Азия — Восточное побережье США</dd>
+          <dt>FBX04</dt><dd>Восточное побережье США — Китай/Восточная Азия</dd>
+          <dt>FBX11</dt><dd>Китай/Восточная Азия — Северная Европа</dd>
+          <dt>FBX12</dt><dd>Северная Европа — Китай/Восточная Азия</dd>
+          <dt>FBX13</dt><dd>Китай/Восточная Азия — Средиземноморье</dd>
+          <dt>FBX14</dt><dd>Средиземноморье — Китай/Восточная Азия</dd>
+          <dt>FBX21</dt><dd>Восточное побережье США — Северная Европа</dd>
+          <dt>FBX22</dt><dd>Северная Европа — Восточное побережье США</dd>
+          <dt>FBX24</dt><dd>Европа — Восточное побережье Южной Америки</dd>
+          <dt>FBX26</dt><dd>Европа — Западное побережье Южной Америки</dd>
+        </dl>
+      </article>
+
+      <article class="theory-card wide" id="theory-fields">
+        <h3>Поля расчёта — построчно</h3>
+        <dl class="theory-list">
+          <dt>Ставка FBX, $/FEU</dt><dd>Стоимость перевозки одного 40-футового контейнера по маршруту. Вводится вручную; это основа композита.</dd>
+          <dt>Вес, %</dt><dd>Учебная доля маршрута в композите. В реальном FBX веса пропорциональны объёмам перевозок; здесь по умолчанию 8,33% на маршрут.</dd>
+          <dt>Доля, %</dt><dd>Нормализованный вес: <code>вес_i / сумма весов × 100</code>. Сумма долей всегда 100%.</dd>
+          <dt>Вклад, $/FEU</dt><dd><code>ставка × доля</code>. Сумма вкладов всех маршрутов = FBX.</dd>
+          <dt>FBX</dt><dd>Композитный индекс: <code>Σ(ставка_i × вес_i) / Σ весов</code>.</dd>
+          <dt>Ставка в рублях</dt><dd><code>ставка $/FEU × курс USD/RUB</code>.</dd>
+          <dt>FEU в партии</dt><dd>Количество 40-футовых контейнеров в вашей отправке.</dd>
+          <dt>Стоимость партии</dt><dd><code>FEU × ставка FBX</code> в долларах; в рублях — умножить на курс.</dd>
+          <dt>Курс USD/RUB</dt><dd>Сколько рублей стоит 1 доллар. Используется для пересчёта всех долларовых значений в рубли.</dd>
+          <dt>Сумма весов</dt><dd>Сумма введённых весов. Если она отличается от 100%, доли всё равно нормализуются до 100%.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Учебный пример. Цифры условные; формулы — для понимания механики. Не официальные данные Freightos / Baltic Exchange. Freightos Baltic Index (FBX) — обозначение индекса Freightos и Baltic Exchange; страница с ними не связана. Материал справочный и не является юридической консультацией. <a href="index.html">← Каталог</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROUTES = [
+    {code:'FBX01', name:'Китай/Восточная Азия — Западное побережье США', weight:8.33, ratePerFeu:7393, color:'#2DE1C2'},
+    {code:'FBX02', name:'Западное побережье США — Китай/Восточная Азия', weight:8.33, ratePerFeu:354, color:'#9945FF'},
+    {code:'FBX03', name:'Китай/Восточная Азия — Восточное побережье США', weight:8.33, ratePerFeu:9111, color:'#4ea3ff'},
+    {code:'FBX04', name:'Восточное побережье США — Китай/Восточная Азия', weight:8.33, ratePerFeu:496, color:'#ffb84d'},
+    {code:'FBX11', name:'Китай/Восточная Азия — Северная Европа', weight:8.33, ratePerFeu:4763, color:'#ff6b8b'},
+    {code:'FBX12', name:'Северная Европа — Китай/Восточная Азия', weight:8.33, ratePerFeu:345, color:'#c084fc'},
+    {code:'FBX13', name:'Китай/Восточная Азия — Средиземноморье', weight:8.33, ratePerFeu:7446, color:'#22d3ee'},
+    {code:'FBX14', name:'Средиземноморье — Китай/Восточная Азия', weight:8.33, ratePerFeu:354, color:'#a3e635'},
+    {code:'FBX21', name:'Восточное побережье США — Северная Европа', weight:8.33, ratePerFeu:996, color:'#fb923c'},
+    {code:'FBX22', name:'Северная Европа — Восточное побережье США', weight:8.33, ratePerFeu:3188, color:'#f472b6'},
+    {code:'FBX24', name:'Европа — Восточное побережье Южной Америки', weight:8.33, ratePerFeu:1127, color:'#60a5fa'},
+    {code:'FBX26', name:'Европа — Западное побережье Южной Америки', weight:8.33, ratePerFeu:2244, color:'#34d399'}
+  ];
+
+  var DEF = {feu:100};
+
+  function num(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/\s/g, '').replace(',', '.');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    return Number(n).toLocaleString('ru-RU', {minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+  }
+  function field(code, name, label, value, unit) {
+    return '<label class="field"><span class="fl">' + label + '</span>' +
+      '<span class="fi"><input type="number" inputmode="decimal" step="any" data-code="' + code + '" data-field="' + name + '" value="' + value + '"><span class="fu">' + unit + '</span></span></label>';
+  }
+  function res(label, key, code, cls) {
+    return '<div class="res-card"><span class="res-label">' + label + '</span><span class="res-val ' + (cls||'') + '" data-out="' + key + '-' + code + '">—</span></div>';
+  }
+
+  function routeHTML(r, idx) {
+    return '<details class="route-card" data-route="' + r.code + '"' + (idx === 0 ? ' open' : '') + '>' +
+      '<summary>' +
+        '<span class="route-code">' + r.code + '</span>' +
+        '<span class="route-name">' + r.name + '</span>' +
+        '<span class="route-meta">ставка <b data-out="rate-' + r.code + '">—</b> $/FEU · вес <b data-out="weight-' + r.code + '">—</b>%</span>' +
+      '</summary>' +
+      '<div class="route-body">' +
+        '<p class="route-topnote">Маршрутная оценка FBX. Меняйте ставку, вес и количество контейнеров — всё пересчитается.</p>' +
+
+        '<div class="calc-block">' +
+          '<h3>Ставка и вес маршрута</h3>' +
+          '<p class="formula-small">Вклад в FBX = <code>ставка × доля</code>; доля = <code>вес / сумма весов</code>.</p>' +
+          '<div class="field-grid">' +
+            field(r.code, 'ratePerFeu', 'Ставка FBX', r.ratePerFeu, '$/FEU') +
+            field(r.code, 'weight', 'Вес (объём)', r.weight, '%') +
+          '</div>' +
+          '<div class="res-grid">' +
+            res('Ставка в рублях', 'rateRub', r.code) +
+            res('Доля (норм.)', 'share', r.code, 'accent') +
+            res('Вклад в FBX', 'contrib', r.code, 'gold') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="calc-block">' +
+          '<h3>Стоимость партии</h3>' +
+          '<p class="formula-small"><code>FEU × ставка FBX</code> — ориентировочная стоимость перевозки.</p>' +
+          '<div class="field-grid">' +
+            field(r.code, 'feu', 'FEU в партии', DEF.feu, 'FEU') +
+          '</div>' +
+          '<div class="res-grid">' +
+            res('Стоимость партии, $', 'partyUsd', r.code) +
+            res('Стоимость партии, ₽', 'partyRub', r.code) +
+          '</div>' +
+        '</div>' +
+
+        '<div class="result-line"><b>Ставка:</b> <span data-out="rate-' + r.code + '">—</span> $/FEU · <b>вклад в FBX:</b> <span data-out="contrib-' + r.code + '">—</span> $/FEU</div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  var routesEl = document.getElementById('routes');
+  var html = '';
+  for (var i = 0; i < ROUTES.length; i++) html += routeHTML(ROUTES[i], i);
+  routesEl.innerHTML = html;
+
+  var rateEl = document.getElementById('rate');
+  var rubEl = document.getElementById('rubAmount');
+  var usdEl = document.getElementById('usdAmount');
+  var usdFromRub = document.getElementById('usdFromRub');
+  var rubFromUsd = document.getElementById('rubFromUsd');
+  var fbxEl = document.getElementById('fbx');
+  var fbxRubEl = document.getElementById('fbxRub');
+  var sumWeightEl = document.getElementById('sumWeight');
+  var chartEl = document.getElementById('bar-chart');
+  var summaryBody = document.getElementById('summary-body');
+
+  function getField(code, name) {
+    var el = document.querySelector('input[data-code="' + code + '"][data-field="' + name + '"]');
+    return el ? num(el.value) : 0;
+  }
+  function setOut(name, val) {
+    var els = document.querySelectorAll('[data-out="' + name + '"]');
+    for (var j = 0; j < els.length; j++) els[j].textContent = val;
+  }
+
+  function recalc() {
+    var usdRub = num(rateEl.value);
+
+    usdFromRub.textContent = usdRub > 0 ? fmt(num(rubEl.value) / usdRub) + ' $' : '—';
+    rubFromUsd.textContent = fmt(num(usdEl.value) * usdRub) + ' ₽';
+
+    var sumWeights = 0, k;
+    for (k = 0; k < ROUTES.length; k++) sumWeights += getField(ROUTES[k].code, 'weight');
+    if (sumWeightEl) sumWeightEl.textContent = fmt(sumWeights, 1);
+
+    var total = 0, maxContrib = 0, rows = '', bars = '', res = Object.create(null);
+
+    for (k = 0; k < ROUTES.length; k++) {
+      var r = ROUTES[k], c = r.code;
+      var rate = getField(c, 'ratePerFeu');
+      var weight = getField(c, 'weight');
+      var feu = getField(c, 'feu');
+      var share = sumWeights > 0 ? weight / sumWeights * 100 : 0;
+      var contribution = sumWeights > 0 ? rate * weight / sumWeights : 0;
+      var partyUsd = feu * rate;
+
+      res[c] = {rate:rate, share:share, contribution:contribution};
+      total += contribution;
+      if (contribution > maxContrib) maxContrib = contribution;
+
+      setOut('rate-' + c, fmt(rate));
+      setOut('weight-' + c, fmt(weight, 1));
+      setOut('share-' + c, fmt(share, 1) + '%');
+      setOut('contrib-' + c, fmt(contribution, 0));
+      setOut('rateRub-' + c, fmt(rate * usdRub) + ' ₽');
+      setOut('partyUsd-' + c, fmt(partyUsd) + ' $');
+      setOut('partyRub-' + c, fmt(partyUsd * usdRub) + ' ₽');
+
+      rows += '<tr>' +
+        '<td><span class="dot" style="background:' + r.color + '"></span>' + c + '</td>' +
+        '<td>' + r.name + '</td>' +
+        '<td class="num-right">' + fmt(rate) + '</td>' +
+        '<td class="num-right">' + fmt(weight,1) + '%</td>' +
+        '<td class="num-right">' + fmt(share,1) + '%</td>' +
+        '<td class="num-right">' + fmt(contribution) + '</td>' +
+        '</tr>';
+    }
+
+    fbxEl.textContent = fmt(total);
+    fbxRubEl.textContent = fmt(total * usdRub);
+    summaryBody.innerHTML = rows;
+
+    for (k = 0; k < ROUTES.length; k++) {
+      var rr = ROUTES[k], cc = rr.code;
+      var h = maxContrib > 0 ? Math.max(0, res[cc].contribution / maxContrib * 100) : 0;
+      bars += '<div class="bar-col">' +
+        '<span class="bar-val">' + fmt(res[cc].contribution, 0) + '</span>' +
+        '<div class="bar-track"><div class="bar-fill" style="height:' + h.toFixed(1) + '%;background:' + rr.color + '"></div></div>' +
+        '<span class="bar-code">' + cc + '</span>' +
+        '<span class="bar-w">' + fmt(res[cc].share, 1) + '%</span>' +
+        '</div>';
+    }
+    chartEl.innerHTML = bars;
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.matches('input[data-field], #rate, #rubAmount, #usdAmount')) recalc();
+  });
+
+  recalc();
+})();
+</script>
+</body>
+</html>
