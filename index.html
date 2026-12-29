@@ -32,7 +32,7 @@ body{
   padding-bottom:calc(92px + env(safe-area-inset-bottom));
   background:
     radial-gradient(1100px 600px at 8% -10%, rgba(153,69,255,.18), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(45,225,194,.11), transparent 55%),
+    radial-gradient(900px 500px at 100% 0, rgba(45,225,194,.11), transparent 55%),
     linear-gradient(180deg,#07080b 0%,#0b0d12 40%,#07080b 100%);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
@@ -210,6 +210,25 @@ h1{
 .map-card .arrow{font-size:18px;color:var(--accent);padding-left:4px}
 .map-card:active{border-color:rgba(45,225,194,.6);background:rgba(45,225,194,.08)}
 
+/* Калькуляторы */
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.calc-card{
+  position:relative;display:flex;flex-direction:column;gap:5px;
+  min-height:96px;padding:16px 40px 14px 16px;
+  border:1px solid var(--line);border-radius:14px;
+  background:rgba(153,69,255,.05);
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+  touch-action:manipulation;
+}
+.calc-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:19px;font-weight:700;letter-spacing:.01em;color:var(--accent-2);
+}
+.calc-title{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.calc-sub{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+.calc-card .arrow{position:absolute;right:14px;top:50%;margin:0;padding:0;transform:translateY(-50%);color:var(--accent-2);font-size:18px}
+.calc-card:active{border-color:rgba(153,69,255,.6);background:rgba(153,69,255,.13)}
+
 /* Footer */
 .footer{
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
@@ -232,12 +251,18 @@ h1{
     transform:translateY(-2px);border-color:rgba(45,225,194,.55);
     background:rgba(45,225,194,.07);box-shadow:0 16px 40px rgba(0,0,0,.35);
   }
+  .calc-card:hover{
+    transform:translateY(-2px);border-color:rgba(153,69,255,.55);
+    background:rgba(153,69,255,.10);box-shadow:0 16px 40px rgba(0,0,0,.35);
+  }
+  .calc-card:hover .arrow{transform:translateY(-50%) translateX(4px)}
   .chip:hover{color:var(--text);border-color:rgba(153,69,255,.55)}
 }
 
 @media (max-width:900px){
   .doc-grid{grid-template-columns:1fr}
   .map-grid{grid-template-columns:repeat(2,1fr)}
+  .calc-grid{grid-template-columns:repeat(2,1fr)}
   .hero{grid-template-columns:1fr}
   .hero-stat{
     flex-direction:row;align-items:baseline;gap:14px;
@@ -268,6 +293,10 @@ h1{
   .map-card{padding:14px 14px;min-height:68px}
   .map-code{flex-basis:70px;font-size:17px}
   .map-title{font-size:14px}
+  .calc-grid{grid-template-columns:1fr;gap:8px}
+  .calc-card{min-height:0;padding:14px 40px 14px 14px}
+  .calc-code{font-size:17px}
+  .calc-title{font-size:13.5px}
   .filter-row{flex-direction:column;align-items:stretch;gap:6px}
   #count{text-align:left;font-size:10.5px}
   .filters{padding-bottom:4px}
@@ -286,7 +315,8 @@ h1{
   .mobile-nav a{
     flex:1;display:flex;align-items:center;justify-content:center;
     min-height:44px;border-radius:11px;
-    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;
+    white-space:nowrap;
     color:var(--muted);text-decoration:none;
   }
   .mobile-nav a:first-child{background:rgba(45,225,194,.11);color:var(--accent)}
@@ -308,8 +338,8 @@ h1{
   body{background:#fff;color:#111;padding:0}
   .topbar,.toolbar,.footer,.mobile-nav{display:none!important}
   .page{max-width:none;padding:0}
-  .doc-card,.map-card{border:1px solid #aaa;background:#fff;box-shadow:none}
-  .doc-desc,.map-sub,.group-note{color:#555}
+  .doc-card,.map-card,.calc-card{border:1px solid #aaa;background:#fff;box-shadow:none}
+  .doc-desc,.map-sub,.calc-sub,.group-note{color:#555}
   .group-title,.brand-name,h1{color:#111}
 }
 
@@ -327,7 +357,7 @@ h1{
         <div class="brand-sub">справочники по ВЭД</div>
       </div>
     </div>
-    <div class="topbar-note">Индекс · 13 материалов</div>
+    <div class="topbar-note">Индекс · 21 материал</div>
   </div>
 </header>
 
@@ -337,11 +367,11 @@ h1{
     <div>
       <p class="kicker">Библиотека · индексы · маршруты</p>
       <h1>Логистика</h1>
-      <p class="lead">Справочники, кодовые книги и интерактивные карты для работы с морскими, железнодорожными и авиационными индексами. Выберите нужный материал ниже.</p>
+      <p class="lead">Справочники, кодовые книги, интерактивные карты и учебные калькуляторы для работы с морскими, железнодорожными и авиационными индексами. Выберите нужный материал ниже.</p>
     </div>
     <div class="hero-stat">
-      <b>13</b>
-      <span>материалов<br>в библиотеке</span>
+      <b>21</b>
+      <span>файлов<br>в библиотеке</span>
     </div>
   </section>
 
@@ -359,8 +389,9 @@ h1{
         <button type="button" class="chip is-active" data-filter="all">Все</button>
         <button type="button" class="chip" data-filter="doc">Справочники</button>
         <button type="button" class="chip" data-filter="map">Карты</button>
+        <button type="button" class="chip" data-filter="calc">Калькуляторы</button>
       </div>
-      <span id="count" aria-live="polite">Показано: 13 из 13</span>
+      <span id="count" aria-live="polite">Показано: 21 из 21</span>
     </div>
   </div>
 
@@ -441,6 +472,63 @@ h1{
     </div>
   </section>
 
+  <section class="group" id="calc" data-group="calc">
+    <div class="group-head">
+      <h2 class="group-title"><span class="group-num">03</span> Калькуляторы</h2>
+      <span class="group-note">8 файлов · учебные калькуляторы</span>
+    </div>
+    <div class="calc-grid">
+      <a class="calc-card card-link" data-kind="calc" href="BCI 5TC_UK.html">
+        <span class="calc-code">BCI 5TC</span>
+        <span class="calc-title">Capesize</span>
+        <span class="calc-sub">5 маршрутов · TC → TCE</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="BPI 4TC_UK.html">
+        <span class="calc-code">BPI 4TC</span>
+        <span class="calc-title">Panamax</span>
+        <span class="calc-sub">4 маршрута · TC → TCE</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="BSI 10TC_UK.html">
+        <span class="calc-code">BSI 10TC</span>
+        <span class="calc-title">Supramax</span>
+        <span class="calc-sub">10 маршрутов · TC → TCE</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="BHSI 7TC_UK.html">
+        <span class="calc-code">BHSI 7TC</span>
+        <span class="calc-title">Handysize</span>
+        <span class="calc-sub">7 маршрутов · TC → TCE</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="WCI_UK.html">
+        <span class="calc-code">WCI</span>
+        <span class="calc-title">World Container Index</span>
+        <span class="calc-sub">Drewry · 8 маршрутов · USD/FEU</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="SCFI_UK.html">
+        <span class="calc-code">SCFI</span>
+        <span class="calc-title">Shanghai Containerized Freight Index</span>
+        <span class="calc-sub">14 направлений · USD/TEU</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="FBX_UK.html">
+        <span class="calc-code">FBX</span>
+        <span class="calc-title">Freightos Baltic Index</span>
+        <span class="calc-sub">12 маршрутов · USD/FEU</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="calc-card card-link" data-kind="calc" href="ERAI_UK.html">
+        <span class="calc-code">ERAI</span>
+        <span class="calc-title">Eurasian Rail Alliance Index</span>
+        <span class="calc-sub">West &amp; East · 16 маршрутов · USD/FEU</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
   <footer class="footer">
     <span>RightNow · справочники по ВЭД · 2026</span>
     <span>Личный каталог · <a href="Сервисы.html">сервисы</a></span>
@@ -452,6 +540,7 @@ h1{
   <a href="#top">Наверх</a>
   <a href="#docs">Справочники</a>
   <a href="#maps">Карты</a>
+  <a href="#calc">Калькуляторы</a>
 </nav>
 
 <script>
@@ -485,7 +574,7 @@ h1{
     for (j = 0; j < groups.length; j++) {
       var group = groups[j];
       var any = group.querySelectorAll('.card-link:not(.is-hidden)').length;
-      if (query && any === 0) {
+      if (any === 0) {
         if (group.className.indexOf('is-hidden') === -1) group.className += ' is-hidden';
       } else {
         group.className = group.className.replace(/\s*is-hidden/g, '');
